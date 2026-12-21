@@ -3,7 +3,7 @@ const DB = require('./riskuj.json');
 
 const SCALE = Number(process.env.TIME_SCALE || 1);
 const T = Object.fromEntries(Object.entries({
-  pick: 15000, buzz: 8000, rebuzz: 6000, answer: 15000, reveal: 5500, bet: 15000, riskujAnswer: 20000,
+  pick: 15000, answer: 20000, steal: 15000, reveal: 5500, bet: 15000, riskujAnswer: 20000,
   finalBet: 20000, finalAnswer: 30000, finalReveal: 9000, intro: 2500, msg: 2200,
 }).map(([k, v]) => [k, v * SCALE]));
 const COLORS = ['#e63946', '#1d7fd6', '#2a9d4b', '#f4a41c'];
@@ -80,9 +80,11 @@ class RiskujGame {
     return p;
   }
   addBot() { const n = this.players.filter((p) => p.isBot).length; return this.addPlayer({ id: 'bot-' + Math.random().toString(36).slice(2, 8), name: BOT_NAMES[n % 4], avatar: BOT_AVATARS[n % 4], isBot: true }); }
-  removePlayer(id) {
+  removePlayer(id, leaving = false) {
     const p = this.player(id); if (!p) return;
-    if (this.phase === 'lobby') { this.players = this.players.filter((x) => x.id !== id); this.assignColors(); } else p.connected = false;
+    if (this.phase === 'lobby') { this.players = this.players.filter((x) => x.id !== id); this.assignColors(); }
+    else if (leaving) { p.isBot = true; p.accountId = null; p.name = p.name.replace(/ \(odešel\)$/, '') + ' (odešel)'; if (this.waiter) this.bots(this.waiter, this.runId); }
+    else p.connected = false;
     if (this.hostId === id) { const h = this.players.find((x) => !x.isBot && x.connected); this.hostId = h ? h.id : null; }
     this.addLog(`${p.name} odešel/odešla.`);
     if (!this.players.some((x) => !x.isBot && x.connected)) this.onEmpty(this);
@@ -136,6 +138,11 @@ class RiskujGame {
     if (!w.allowed.includes(pid) || w.result) return;
     w.result = pid; w.done();
   }
+  // „Nevím – pustit dál“ při přebírání otázky
+  pass(pid) {
+    const w = this.waiter; if (!w || w.kind !== 'answer' || w.pid !== pid || !w.canPass) return;
+    w.passed = true; w.done();
+  }
   answer(pid, text) {
     const w = this.waiter; if (!w) return;
     text = String(text ?? '').slice(0, 80);
@@ -160,7 +167,7 @@ class RiskujGame {
     const r = this.reveal; if (byId !== this.hostId || !r) return;
     const at = r.attempts[index | 0]; if (!at || at.ok || at.text === null) return;
     const p = this.player(at.pid); if (!p) return;
-    at.ok = true; at.overturned = true; p.score += 2 * at.stake;
+    at.ok = true; at.overturned = true; p.score += at.stake + (at.gain ?? at.stake);
     if (r.kind === 'tile') this.pickerId = p.id;
     this.addLog(`👑 Zakladatel uznal odpověď hráče ${p.name}.`);
     this.action.attempts = r.attempts; this.changed();
@@ -184,11 +191,13 @@ class RiskujGame {
       const free = []; this.board.used.forEach((c, ci) => c.forEach((u, ri) => { if (!u) free.push([ci, ri]); }));
       const [c, r] = rnd(free); this.pickTile(w.pid, c, r);
     });
-    if (w.kind === 'buzz') for (const pid of w.allowed) {
-      const p = this.player(pid); if (!p.isBot) continue;
-      if (Math.random() < 0.55) later(600 + Math.random() * 3500, () => this.buzz(pid));
-    }
-    if (w.kind === 'answer' && this.player(w.pid).isBot) later(1500 + Math.random() * 3000, () => this.answer(w.pid, Math.random() < 0.6 ? display(w.correct) : rnd(['nevím', 'Praha', 'Karel', '42'])));
+    if (w.kind === 'answer' && this.player(w.pid).isBot) later(2000 + Math.random() * 3000, () => {
+      const r = Math.random();
+      if (!w.canPass) this.answer(w.pid, r < 0.6 ? display(w.correct) : rnd(['nevím', 'Praha', 'Karel', '42']));
+      else if (r < 0.4) this.answer(w.pid, display(w.correct));
+      else if (r < 0.6) this.answer(w.pid, rnd(['Praha', 'Karel', '42']));
+      else this.pass(w.pid);
+    });
     if (w.kind === 'bet' && auto(w.pid)) later(1500, () => this.bet(w.pid, Math.max(w.min, Math.round(w.max * (0.3 + Math.random() * 0.4) / 100) * 100)));
     if (w.kind === 'finalBet') for (const pid of w.allowed) if (this.player(pid).isBot) later(1500 + Math.random() * 3000, () => this.bet(pid, Math.round(this.player(pid).score * Math.random() * 0.7 / 100) * 100));
     if (w.kind === 'final') for (const pid of w.allowed) if (this.player(pid).isBot) later(3000 + Math.random() * 6000, () => this.answer(pid, Math.random() < 0.5 ? display(w.correct) : 'nevím'));
@@ -241,31 +250,34 @@ class RiskujGame {
     }
   }
 
+  // pořadí od hráče, který otázku vybral (odpojení se přeskakují)
+  seatOrderFrom(pid) {
+    const ps = this.players.filter((p) => p.connected || p.isBot);
+    const i = Math.max(0, ps.findIndex((p) => p.id === pid));
+    return ps.slice(i).concat(ps.slice(0, i)).map((p) => p.id);
+  }
+
   async normalTile(tile, runId) {
-    const attempts = [], tried = new Set();
-    const base = { type: 'question', category: tile.category, value: tile.value, text: tile.text, attempts };
-    const reading = Math.min(5000, 1500 + tile.text.length * 35) * SCALE;
-    this.action = { ...base, stage: 'reading', deadline: Date.now() + reading, total: reading };
-    this.changed(); await this.pause(reading, runId);
-    let first = true;
-    while (true) {
-      const allowed = this.players.filter((p) => !tried.has(p.id) && (p.connected || p.isBot)).map((p) => p.id);
-      if (!allowed.length) break;
-      const ms = first ? T.buzz : T.rebuzz; first = false;
-      this.action = { ...base, stage: 'open', allowed, deadline: Date.now() + ms, total: ms };
+    const attempts = [];
+    const order = this.seatOrderFrom(this.pickerId);
+    const base = { type: 'question', category: tile.category, value: tile.value, text: tile.text, attempts, order };
+    let winner = null;
+    for (const [k, pid] of order.entries()) {
+      const first = k === 0, ms = first ? T.answer : T.steal;
+      this.action = { ...base, stage: 'answering', steal: !first, answeringId: pid, deadline: Date.now() + ms, total: ms };
       this.changed();
-      const bw = await this.wait({ kind: 'buzz', allowed }, ms, runId);
-      if (!bw.result) break;
-      const pid = bw.result; tried.add(pid);
-      this.action = { ...base, stage: 'answering', answeringId: pid, deadline: Date.now() + T.answer, total: T.answer };
-      this.changed();
-      const aw = await this.wait({ kind: 'answer', pid, correct: tile.answer }, T.answer, runId);
-      const text = aw.result ?? null, ok = text !== null && isCorrect(text, tile.answer);
+      const aw = await this.wait({ kind: 'answer', pid, correct: tile.answer, canPass: !first }, ms, runId);
       const p = this.player(pid);
-      attempts.push({ pid, text, ok, stake: tile.value });
-      if (ok) { p.score += tile.value; this.pickerId = pid; break; }
-      p.score -= tile.value;
+      if (aw.passed) { attempts.push({ pid, text: null, pass: true, ok: false, stake: 0, gain: tile.value }); continue; }
+      const text = aw.result ?? null, ok = text !== null && isCorrect(text, tile.answer);
+      // vybírající platí plnou částku, přebírající jen polovinu
+      const stake = ok ? tile.value : first ? tile.value : Math.round(tile.value / 2);
+      attempts.push({ pid, text, ok, stake, gain: tile.value });
+      if (ok) { p.score += tile.value; winner = pid; break; }
+      p.score -= stake;
     }
+    // když nikdo neodpověděl správně, vybírá další hráč v pořadí
+    this.pickerId = winner || order[1] || order[0];
     await this.showReveal(tile, attempts, 'tile', runId);
   }
 
@@ -285,13 +297,15 @@ class RiskujGame {
     const aw = await this.wait({ kind: 'answer', pid, correct: tile.answer }, T.riskujAnswer, runId);
     const text = aw.result ?? null, ok = text !== null && isCorrect(text, tile.answer);
     p.score += ok ? stake : -stake;
-    attempts.push({ pid, text, ok, stake });
+    attempts.push({ pid, text, ok, stake, gain: stake });
+    if (!ok) this.pickerId = this.seatOrderFrom(pid)[1] || pid;
     await this.showReveal({ ...tile, value: stake, riskuj: true }, attempts, 'tile', runId);
   }
 
   async showReveal(tile, attempts, kind, runId) {
     this.reveal = { attempts, kind };
-    const msg = attempts.find((a) => a.ok) ? `${this.player(attempts.find((a) => a.ok).pid).name} má pravdu! +${tile.value.toLocaleString('cs-CZ')}` : attempts.length ? 'Nikdo neodpověděl správně.' : 'Nikdo se nepřihlásil.';
+    const okAt = attempts.find((a) => a.ok);
+    const msg = okAt ? `${this.player(okAt.pid).name} má pravdu! +${tile.value.toLocaleString('cs-CZ')}` : `Nikdo neodpověděl správně. Vybírá ${this.player(this.pickerId).name}.`;
     this.action = { type: 'reveal', category: tile.category, value: tile.value, riskuj: !!tile.riskuj, text: tile.text, answer: display(tile.answer), attempts, message: msg, deadline: Date.now() + T.reveal, total: T.reveal };
     this.changed(); await this.pause(T.reveal, runId);
     this.reveal = null;
@@ -316,7 +330,7 @@ class RiskujGame {
     const attempts = eligible.map((pid) => {
       const p = this.player(pid), stake = bets[pid] ?? 0, text = aw.results[pid] ?? null, ok = text !== null && isCorrect(text, fq.a);
       const before = p.score; p.score += ok ? stake : -stake;
-      return { pid, text, ok, stake, before };
+      return { pid, text, ok, stake, gain: stake, before };
     }).sort((a, b) => a.before - b.before);
     this.reveal = { attempts, kind: 'final' };
     this.action = { type: 'reveal', final: true, category: fq.c, value: 0, text: fq.q, answer: display(fq.a), attempts, message: 'Finále vyhodnoceno!', deadline: Date.now() + T.finalReveal, total: T.finalReveal };

@@ -134,7 +134,7 @@ io.on('connection', (socket) => {
     if (!g.hostId) g.hostId = playerId;
     attach(g, playerId);
   });
-  socket.on('leave', () => { if (game && me) { game.removePlayer(me); socket.leave(game.code); game = null; me = null; } });
+  socket.on('leave', () => { if (game && me) { game.removePlayer(me, true); socket.leave(game.code); game = null; me = null; } });
 
   socket.on('addBot', () => { try { if (game && me === game.hostId) game.addBot(); } catch (e) { fail(e); } });
   socket.on('kick', (pid) => { if (game && me === game.hostId && game.phase === 'lobby' && pid !== me) game.removePlayer(pid); });
@@ -147,6 +147,7 @@ io.on('connection', (socket) => {
   const rk = () => (game && game.type === 'riskuj' ? game : null);
   socket.on('rk:pick', ({ col, row } = {}) => rk() && rk().pickTile(me, col, row));
   socket.on('rk:buzz', () => rk() && rk().buzz(me));
+  socket.on('rk:pass', () => rk() && rk().pass(me));
   socket.on('rk:answer', (text) => rk() && rk().answer(me, text));
   socket.on('rk:bet', (amount) => rk() && rk().bet(me, amount));
   socket.on('rk:override', (i) => rk() && rk().override(me, i));

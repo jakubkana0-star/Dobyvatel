@@ -82,11 +82,15 @@ class Game {
     const id = 'bot-' + Math.random().toString(36).slice(2, 8);
     return this.addPlayer({ id, name: BOT_NAMES[n % BOT_NAMES.length], avatar: BOT_AVATARS[n % BOT_AVATARS.length], isBot: true });
   }
-  removePlayer(id) {
+  removePlayer(id, leaving = false) {
     const p = this.player(id); if (!p) return;
     if (this.phase === 'lobby') {
       this.players = this.players.filter((x) => x.id !== id);
       this.assignColors();
+    } else if (leaving) {
+      // odchod během hry: za hráče dohraje bot (mince za tuhle hru nedostane)
+      p.isBot = true; p.accountId = null; p.name = p.name.replace(/ \(odešel\)$/, '') + ' (odešel)';
+      if (this.waiter) this.scheduleBots(this.waiter, this.runId); // když se právě čeká na něj, bot hned zahraje
     } else {
       p.connected = false;
     }
@@ -124,6 +128,7 @@ class Game {
       action: this.action ? { ...(this.currentAttack && !this.action.attack ? { attack: this.currentAttack } : {}), ...this.action, remaining: this.action.deadline ? Math.max(0, this.action.deadline - Date.now()) : undefined, _secret: undefined } : null,
       log: this.log.slice(-6),
       final: this.final,
+      turnNow: this.turnNow || null, queue: (this.queue || []).filter((id) => { const p = this.player(id); return p && p.alive; }).slice(0, 10),
     };
   }
   scores() { const s = {}; for (const t of Object.values(this.territories)) if (t.owner) s[t.owner] = (s[t.owner] || 0) + t.value; return s; }
@@ -297,7 +302,9 @@ class Game {
     this.phase = 'base';
     this.addLog('Každý si vybere kraj pro svůj hrad.');
     await this.intro('🏰 Stavba hradů', 'Každý si postupně vybere kraj pro svůj hrad. Hrad má 3 věže – kdo je všechny zboří, hrad dobude.', runId);
-    for (const p of shuffle(this.players)) {
+    const baseOrder = shuffle(this.players);
+    for (const [i, p] of baseOrder.entries()) {
+      this.turnNow = p.id; this.queue = baseOrder.slice(i + 1).map((x) => x.id);
       // hrad nesmí sousedit s jiným hradem, pokud to jde
       const taken = Object.keys(this.territories).filter((id) => this.territories[id].owner);
       const near = this.neighborsOf(taken);
@@ -313,22 +320,27 @@ class Game {
   }
 
   async phaseExpand(runId) {
-    this.phase = 'expand';
+    this.phase = 'expand'; this.turnNow = null; this.queue = [];
     await this.intro('🗺️ Rozšiřování', 'Všichni tipují číslo. Nejpřesnější si vybere 2 kraje, druhý 1 kraj. Při stejné odchylce vyhrává rychlejší.', runId);
     let round = 0;
     while (this.freeIds().length) {
       round++; this.round = round;
       const parts = this.players.map((p) => p.id);
+      this.turnNow = null; this.queue = [];
       const res = await this.askEstimate(parts, runId, `Rozšiřování – kolo ${round}`);
       this.checkRun(runId);
       const quotas = parts.length >= 3 ? [2, 1] : [2, 1];
       const r1 = this.player(res.ranking[0].pid), r2 = res.ranking[1] && this.player(res.ranking[1].pid);
       const msg = `${r1.name} byl(a) nejpřesnější a bere ${quotas[0]} kraje` + (r2 ? `, ${r2.name} bere 1.` : '.');
       await this.revealEstimate(res, `Rozšiřování – kolo ${round}`, msg, runId);
+      const pickList = [];
+      quotas.forEach((q, i) => { if (res.ranking[i]) for (let k = 0; k < q; k++) pickList.push(res.ranking[i].pid); });
+      let pickNo = 0;
       for (let i = 0; i < quotas.length && i < res.ranking.length; i++) {
         const p = this.player(res.ranking[i].pid);
         for (let k = 0; k < quotas[i]; k++) {
           const free = this.freeIds(); if (!free.length) break;
+          this.turnNow = p.id; this.queue = pickList.slice(++pickNo);
           const near = this.neighborsOf(this.ownedIds(p.id));
           let allowed = free.filter((id) => near.has(id));
           if (!allowed.length) allowed = free;
@@ -355,9 +367,12 @@ class Game {
       const order = this.alivePlayers().map((p) => p.id);
       // každé kolo začíná někdo jiný
       for (let i = 0; i < r - 1; i++) order.push(order.shift());
-      for (const attackerId of order) {
+      for (const [j, attackerId] of order.entries()) {
         if (this.alivePlayers().length < 2) return;
         const att = this.player(attackerId); if (!att.alive) continue;
+        // pořadí tahů: zbytek tohoto kola + celé další kolo
+        const next = this.alivePlayers().map((p) => p.id); for (let i = 0; i < r; i++) next.push(next.shift());
+        this.turnNow = att.id; this.queue = order.slice(j + 1).concat(r < rounds ? next : []);
         const mine = this.ownedIds(att.id);
         const near = this.neighborsOf(mine);
         let targets = Object.keys(this.territories).filter((id) => this.territories[id].owner && this.territories[id].owner !== att.id && near.has(id));
@@ -365,17 +380,19 @@ class Game {
         if (!targets.length) continue;
         const label = elim ? `Boj – kolo ${r}` : `Boj – kolo ${r}/${rounds}`;
         const target = await this.askPick(att.id, targets, 'attack', runId, { label });
-        await this.duel(att, target, runId, label);
+        // útok na hrad pokračuje, dokud útočník neprohraje nebo hrad nepadne
+        let outcome = await this.duel(att, target, runId, label, false);
+        while (outcome === 'hit' && att.alive) outcome = await this.duel(att, target, runId, label, true);
       }
     }
   }
 
-  async duel(att, target, runId, label) {
+  async duel(att, target, runId, label, cont) {
     const t = this.territories[target];
     const def = this.player(t.owner);
-    const where = MAP.regions[target].label + (t.base ? ' (hrad)' : '');
-    this.addLog(`${att.name} útočí na ${def.name} – ${where}!`);
-    this.action = { type: 'message', text: `${att.avatar} ${att.name} útočí na ${def.avatar} ${def.name}`, sub: where, attack: { from: att.id, to: def.id, target }, deadline: Date.now() + TIMES.short, total: TIMES.short };
+    const where = MAP.regions[target].label + (t.base ? ` (hrad – ${t.lives === 1 ? 'zbývá 1 věž' : `zbývají ${t.lives} věže`})` : '');
+    this.addLog(cont ? `${att.name} útočí dál na hrad hráče ${def.name}!` : `${att.name} útočí na ${def.name} – ${where}!`);
+    this.action = { type: 'message', text: cont ? `🔥 ${att.avatar} ${att.name} útočí dál!` : `${att.avatar} ${att.name} útočí na ${def.avatar} ${def.name}`, sub: where, attack: { from: att.id, to: def.id, target }, deadline: Date.now() + TIMES.short, total: TIMES.short };
     this.changed(); await sleep(TIMES.short); this.checkRun(runId);
 
     const extra = { attack: { from: att.id, to: def.id, target } };
@@ -399,18 +416,20 @@ class Game {
       await this.revealEstimate(er, label + ' – rozstřel', `${wn} byl(a) blíž` + (er.ranking[0].diff === er.ranking[1].diff ? ' a rychlejší.' : '.'), runId);
     }
 
+    let outcome = winner === att.id ? 'won' : 'lost';
     if (winner === att.id) {
       if (t.base) {
+        outcome = 'hit';
         t.lives -= 1;
         if (t.lives > 0) {
           const zb = t.lives === 1 ? 'Zbývá 1 věž' : `Zbývají ${t.lives} věže`;
           this.addLog(`${att.name} poškodil(a) hrad hráče ${def.name}. ${zb}.`);
-          this.action = { type: 'message', text: `💥 Hrad zasažen!`, sub: `${def.name}: ${zb.toLowerCase()}`, deadline: Date.now() + TIMES.short, total: TIMES.short };
+          this.action = { type: 'message', text: `💥 Hrad zasažen!`, sub: `${def.name}: ${zb.toLowerCase()}. ${att.name} útočí dál, dokud neprohraje!`, deadline: Date.now() + TIMES.short, total: TIMES.short };
         } else {
           // hrad padl – útočník bere celé území poraženého
           for (const id of this.ownedIds(def.id)) this.territories[id].owner = att.id;
           Object.assign(t, { base: false, lives: 0 });
-          def.alive = false; def.outAt = Date.now();
+          def.alive = false; def.outAt = Date.now(); outcome = 'fell';
           this.addLog(`🏰 ${att.name} dobyl(a) hrad! ${def.name} vypadává a všechna jeho/její území připadají dobyvateli.`);
           this.action = { type: 'message', big: true, text: `🏰 Hrad dobyt!`, sub: `${att.name} zničil(a) hrad hráče ${def.name}, který(á) vypadává. Všechna jeho/její území připadají dobyvateli.`, deadline: Date.now() + TIMES.short * 1.6, total: TIMES.short * 1.6 };
         }
@@ -425,10 +444,11 @@ class Game {
       this.action = { type: 'message', text: `🛡️ ${def.name} ubránil(a) ${MAP.regions[target].label}`, sub: `Hodnota kraje +${VALUES.defendBonus}`, deadline: Date.now() + TIMES.short, total: TIMES.short };
     }
     this.changed(); await sleep(this.action.total); this.currentAttack = null; this.checkRun(runId);
+    return outcome;
   }
 
   finish() {
-    this.currentAttack = null;
+    this.currentAttack = null; this.turnNow = null; this.queue = [];
     this.phase = 'end';
     const s = this.scores();
     const ranking = this.players.map((p) => ({ id: p.id, score: s[p.id] || 0, alive: p.alive, outAt: p.outAt || 0 }))

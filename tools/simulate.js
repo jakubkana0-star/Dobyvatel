@@ -65,7 +65,12 @@ function client(name) {
     A.s.emit('settings', { battleRounds: Number(process.env.SIM_ROUNDS ?? 2) }); await sleep(100);
     const coinsBefore = A.account.coins;
     A.s.emit('start');
+    await until(() => A.state.phase === 'battle', 60000);
+    B.s.emit('leave'); await until(() => A.state.players.some((p) => p.name === 'Bob (host) (odešel)'), 5000);
+    check('odchod během hry: za hráče hraje bot', A.state.players.find((p) => p.name.endsWith('(odešel)')).isBot);
+    const logs = new Set(); A.s.on('state', (st) => st.log.forEach((l) => logs.add(l)));
     await until(() => A.state.phase === 'end', 600000);
+    if (process.env.SIM_ROUNDS === '0') { const cont = [...logs].filter((l) => l.includes('útočí dál')).length; console.log('Pokračujících útoků na hrad:', cont); check('útok na hrad pokračuje po zásahu', cont > 0); }
     if (process.env.SIM_ROUNDS === '0') { const alive = A.state.players.filter((p) => p.alive).length; console.log('Přeživší hráči:', alive, '| kol boje:', A.state.round); check('hra skončila zničením hradů (nebo pojistkou 30 kol)', alive === 1 || A.state.round >= 30); }
     const myRank = A.state.final.ranking.find((r) => r.id === A.id);
     await until(() => A.account.coins === coinsBefore + myRank.coins, 5000);

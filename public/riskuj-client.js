@@ -52,11 +52,11 @@ function rkAttempts(list, reveal, stakeSign = true) {
   if (!list || !list.length) return '';
   return `<ul class="rk-attempts">${list.map((at, i) => {
     const p = P(at.pid);
-    const txt = at.text === null ? '<i>nestihl(a) odpovědět</i>' : `„${esc(at.text)}“`;
-    const mark = at.ok ? '✅' : '❌';
-    const stake = stakeSign && reveal ? `<span class="${at.ok ? 'plus' : 'minus'}">${at.ok ? '+' : '−'}${nf(at.stake)}</span>` : '';
+    const txt = at.pass ? '<i>pustil(a) dál</i>' : at.text === null ? '<i>nestihl(a) odpovědět</i>' : `„${esc(at.text)}“`;
+    const mark = at.pass ? '⏭️' : at.ok ? '✅' : '❌';
+    const stake = at.pass ? '' : stakeSign && reveal ? `<span class="${at.ok ? 'plus' : 'minus'}">${at.ok ? '+' : '−'}${nf(at.stake)}</span>` : '';
     const over = reveal && isHost() && !at.ok && at.text !== null && S.action.deadline ? `<button class="btn small over" data-i="${i}">👑 Uznat</button>` : '';
-    return `<li style="border-color:${cssColor(p.color)}">${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}</span><span class="t">${txt}${at.overturned ? ' <small>(uznáno)</small>' : ''}</span>${reveal ? mark : '❌'} ${stake}${over}</li>`;
+    return `<li style="border-color:${cssColor(p.color)}">${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}</span><span class="t">${txt}${at.overturned ? ' <small>(uznáno)</small>' : ''}</span>${reveal || at.pass ? mark : '❌'} ${stake}${over}</li>`;
   }).join('')}</ul>`;
 }
 
@@ -112,18 +112,19 @@ function renderRkPanel() {
   }
 
   if (a.type === 'question') {
-    const allowed = a.allowed || [];
-    let ctl = '';
-    if (a.stage === 'reading') ctl = '<button class="buzz" disabled>Čtěte otázku…</button>';
-    else if (a.stage === 'open') ctl = allowed.includes(myId) ? '<button class="buzz live" id="buzzBtn">🔔 HLÁSÍM SE!</button><div class="hint center">Na PC stačí mezerník</div>'
-      : '<div class="waiting">Tuhle otázku už jsi zkoušel(a) – čekej.</div>';
-    else if (a.stage === 'answering') {
-      const p = P(a.answeringId);
-      ctl = a.answeringId === myId ? `<div class="rk-you">Odpovídáš ty!</div>${rkAnswerBox('Napiš odpověď…')}` : `<div class="waiting big">${avHtml(p.avatar, p.frame)} ${esc(p.name)} odpovídá…</div>`;
-    }
-    body.innerHTML = head() + `<div class="qtext rk-q">${esc(a.text)}</div>` + ctl + rkAttempts(a.attempts, false);
-    const bb = $('#buzzBtn'); if (bb) bb.onclick = () => { socket.emit('rk:buzz'); bb.disabled = true; bb.textContent = '…'; };
-    if (a.stage === 'answering' && a.answeringId === myId) { bindAnswer('rk:answer'); if (newStage) setTimeout(() => $('#rkAnswer') && $('#rkAnswer').focus(), 50); }
+    const p = P(a.answeringId), mine = a.answeringId === myId;
+    let ctl;
+    if (a.riskuj) ctl = mine ? `<div class="rk-you">Odpovídáš ty – vsadil(a) jsi ${nf(a.value)}</div>${rkAnswerBox('Napiš odpověď…')}` : `<div class="waiting big">${avHtml(p.avatar, p.frame)} ${esc(p.name)} odpovídá…</div>`;
+    else if (!a.steal) ctl = mine ? `<div class="rk-you">Odpovídáš ty – vybral(a) jsi otázku</div><div class="hint center">Správně +${nf(a.value)} · špatně −${nf(a.value)}</div>${rkAnswerBox('Napiš odpověď…')}`
+      : `<div class="waiting big">${avHtml(p.avatar, p.frame)} ${esc(p.name)} odpovídá…</div><div class="hint center">Když se splete, můžete otázku přebrat.</div>`;
+    else ctl = mine ? `<div class="rk-you steal">Můžeš otázku přebrat!</div><div class="hint center">Správně +${nf(a.value)} · špatně −${nf(Math.round(a.value / 2))} · Nevím = 0</div>${rkAnswerBox('Napiš odpověď…')}<button id="rkPass" class="btn big pass">🤷 Nevím – pustit dál</button>`
+      : `<div class="waiting big">${avHtml(p.avatar, p.frame)} ${esc(p.name)} může otázku přebrat…</div>`;
+    // pořadí, kdo ještě přijde na řadu
+    const queue = (a.order || []).filter((id) => !a.attempts.some((x) => x.pid === id) && id !== a.answeringId);
+    const q = !a.riskuj && queue.length ? `<div class="rk-queue">Pak přebírá: ${queue.map((id) => `${avHtml(P(id).avatar, P(id).frame)} ${esc(P(id).name)}`).join(' › ')}</div>` : '';
+    body.innerHTML = head() + `<div class="qtext rk-q">${esc(a.text)}</div>` + ctl + rkAttempts(a.attempts, false) + q;
+    if (mine) { bindAnswer('rk:answer'); if (newStage) setTimeout(() => $('#rkAnswer') && $('#rkAnswer').focus(), 50); }
+    const ps = $('#rkPass'); if (ps) ps.onclick = () => { socket.emit('rk:pass'); ps.disabled = true; };
     return;
   }
 
@@ -156,10 +157,3 @@ function renderRkPanel() {
   }
 }
 
-// mezerník = hlásím se
-document.addEventListener('keydown', (e) => {
-  if (view !== 'rgame' || !S || !S.action) return;
-  if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
-    const b = $('#buzzBtn'); if (b && !b.disabled) { e.preventDefault(); b.click(); }
-  }
-});

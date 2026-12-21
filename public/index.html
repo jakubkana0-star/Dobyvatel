@@ -48,7 +48,7 @@
       <div class="lbl">Založit novou hru</div>
       <div class="game-pick">
         <button class="gamebtn" data-type="dobyvatel"><span>🏰</span><b>Dobyvatel</b><small>Dobývej kraje Česka</small></button>
-        <button class="gamebtn rk" data-type="riskuj"><span>💰</span><b>Riskuj!</b><small>Hlas se první a odpověz</small></button>
+        <button class="gamebtn rk" data-type="riskuj"><span>💰</span><b>Riskuj!</b><small>Vyber otázku a odpověz</small></button>
       </div>
       <div class="lbl">Nebo se připoj kódem</div>
       <div class="join-row">
@@ -98,7 +98,7 @@
         <li>Útočník se splete → obránce kraj udrží. Pokud odpověděl správně, kraj má o 100 víc.</li>
         <li>Oba správně → rozhodne tipovačka.</li>
       </ul>
-      <p>Útok na hrad mu ubere jednu věž. Kdo zboří všechny tři, získá <b>celé území</b> poraženého a ten vypadává.</p>
+      <p>Útok na hrad mu ubere jednu věž a <b>útočník útočí dál</b>, dokud neprohraje nebo hrad nepadne. Kdo zboří všechny tři, získá <b>celé území</b> poraženého a ten vypadává.</p>
       <h3>4. 🏆 Konec a mince</h3>
       <p>Normálně se hraje, <b>dokud jeden hráč nezničí hrady všech ostatních</b>. V lobby jde zvolit i kratší hru na 3 nebo 5 kol – pak vyhrává ten s nejvíc body. Každých 100 bodů = 1 mince a za umístění je bonus (1. místo +30, 2. +15, 3. +5). Mince utratíš v obchodě za profilovky, rámečky, hrady, barvy a titulky.</p>
       <h3>⌨️ Ovládání na PC</h3>
@@ -106,8 +106,9 @@
       <h2 class="rules-game">💰 Riskuj!</h2>
       <p>Tabulka má 6 okruhů po 5 otázkách. Kdo je na řadě, vybere políčko a otázka se ukáže všem.</p>
       <ul>
-        <li>Po přečtení otázky se rozsvítí tlačítko <b>🔔 Hlásím se!</b> (na PC mezerník). Kdo je první, má 15 s na napsání odpovědi.</li>
-        <li>Správně = částka se připíše a vybíráš další políčko. Špatně = částka se odečte a hlásit se můžou ostatní.</li>
+        <li><b>Kdo otázku vybral, odpovídá první</b> (20 s). Správně = +částka a vybírá znovu. Špatně = −částka.</li>
+        <li>Pak můžou otázku <b>přebrat ostatní</b>, jeden po druhém. Každý může odpovědět, nebo dát <b>Nevím – pustit dál</b> bez ztráty. Správné přebrání = celá částka a vybíráš ty, špatné stojí jen polovinu.</li>
+        <li>Když nikdo neodpoví správně, vybírá další hráč v pořadí.</li>
         <li>Na velikosti písmen, diakritice a drobném překlepu nezáleží. Kdyby hra něco neuznala, může to <b>👑 zakladatel uznat</b>.</li>
         <li>Pod některými políčky se skrývá <b>💰 RISKUJ!</b> – kdo ho vybral, vsadí si a odpovídá sám.</li>
       </ul>
@@ -147,6 +148,7 @@
   <section id="game" class="screen hidden">
     <header id="topbar" class="topbar">
       <div id="phaseLabel" class="phase"></div>
+      <button class="btn small quit" title="Opustit hru">🚪 Odejít</button>
       <div id="playersBar" class="players-bar"></div>
     </header>
     <main class="board">
@@ -157,12 +159,14 @@
         <ul id="log" class="log"></ul>
       </aside>
     </main>
+    <footer id="turnsBar" class="turns-bar hidden"></footer>
   </section>
 
   <!-- RISKUJ -->
   <section id="rgame" class="screen hidden">
     <header class="topbar">
       <div id="rPhase" class="phase"></div>
+      <button class="btn small quit" title="Opustit hru">🚪 Odejít</button>
       <div id="rPlayers" class="players-bar"></div>
     </header>
     <main class="board">
@@ -193,7 +197,7 @@
     <div class="end-card">
       <div id="modalBody"></div>
       <div class="end-actions">
-        <button id="modalOk" class="btn primary">Koupit</button>
+        <button id="modalOk" class="btn primary">OK</button>
         <button id="modalCancel" class="btn ghost">Zpět</button>
       </div>
     </div>

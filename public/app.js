@@ -174,11 +174,19 @@ function renderShop() {
     grid.appendChild(d);
   });
 }
-function confirmBuy(it, look) {
-  $('#modalBody').innerHTML = `<h2>Koupit?</h2>${itemPreview(it, look)}<p><b>${esc(it.name)}</b> za <b>🪙 ${it.price}</b></p><p class="muted">Po koupi zbude ${account.coins - it.price} 🪙 a věc se hned nasadí.</p>`;
+function confirmModal(html, okText, onOk) {
+  $('#modalBody').innerHTML = html; $('#modalOk').textContent = okText;
   $('#modal').classList.remove('hidden');
-  $('#modalOk').onclick = () => { $('#modal').classList.add('hidden'); socket.emit('buy', it.id); toast('Koupeno! 🎉', true); };
+  $('#modalOk').onclick = () => { $('#modal').classList.add('hidden'); onOk(); };
 }
+function confirmBuy(it, look) {
+  confirmModal(`<h2>Koupit?</h2>${itemPreview(it, look)}<p><b>${esc(it.name)}</b> za <b>🪙 ${it.price}</b></p><p class="muted">Po koupi zbude ${account.coins - it.price} 🪙 a věc se hned nasadí.</p>`,
+    'Koupit', () => { socket.emit('buy', it.id); toast('Koupeno! 🎉', true); });
+}
+document.querySelectorAll('.quit').forEach((b) => b.onclick = () => {
+  const running = S && S.phase !== 'end';
+  confirmModal(`<h2>Opustit hru?</h2><p>${running ? 'Za tebe dohraje bot a mince za tuhle hru nedostaneš.' : 'Vrátíš se do hlavního menu.'}</p>`, 'Odejít', leaveRoom);
+});
 $('#modalCancel').onclick = () => $('#modal').classList.add('hidden');
 
 // ---------- spojení se hrou ----------
@@ -316,8 +324,19 @@ function renderGame() {
   if (pk !== pickKey) { pickKey = pk; selectedRegion = null; }
   renderMap();
   renderPanel();
+  renderTurns();
   $('#log').innerHTML = S.log.slice().reverse().map((l) => `<li>${esc(l)}</li>`).join('');
   renderEnd();
+}
+
+// dolní lišta: kdo je na tahu a kdo přijde po něm
+function renderTurns() {
+  const bar = $('#turnsBar');
+  if (!S.turnNow || S.phase === 'end') { bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  const dot = (id, now) => { const p = P(id); return `<span class="tdot${now ? ' now' : ''}${id === myId ? ' mine' : ''}" style="background:${cssColor(p.color)}" title="${esc(p.name)}">${esc(p.avatar)}</span>`; };
+  bar.innerHTML = `<span class="tlabel">Na tahu</span>${dot(S.turnNow, true)}<span class="tname">${esc(P(S.turnNow).name)}${S.turnNow === myId ? ' (ty)' : ''}</span>` +
+    (S.queue.length ? `<span class="tlabel next">Pak</span><span class="tqueue">${S.queue.map((id) => dot(id)).join('<span class="tarrow">›</span>')}</span>` : '');
 }
 
 function catHtml(a) { return a.category ? `<div class="cat">${esc(a.category.icon)} ${esc(a.category.name)}</div>` : ''; }

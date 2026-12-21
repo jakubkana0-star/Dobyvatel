@@ -21,7 +21,7 @@ function client(name) {
   s.on('errorMsg', (m) => console.log(name, 'CHYBA', m));
   s.on('state', (st) => {
     c.state = st; const a = st.action; if (!a || !c.id) return;
-    seen.add(a.type + (a.stage ? ':' + a.stage : ''));
+    seen.add(a.type + (a.stage ? ':' + a.stage : '')); if (a.steal) seen.add('steal'); if (a.attempts && a.attempts.some((x) => x.pass)) seen.add('pass');
     const key = a.type + a.stage + a.answeringId + a.text + a.deadline;
     if (c.last === key) return; c.last = key;
     if (a.type === 'pick' && a.playerId === c.id) {
@@ -29,8 +29,7 @@ function client(name) {
       const [col, row] = free[Math.floor(Math.random() * free.length)];
       setTimeout(() => s.emit('rk:pick', { col, row }), 10);
     }
-    if (a.type === 'question' && a.stage === 'open' && a.allowed.includes(c.id) && Math.random() < 0.6) setTimeout(() => s.emit('rk:buzz'), 10 + Math.random() * 60);
-    if (a.type === 'question' && a.stage === 'answering' && a.answeringId === c.id) setTimeout(() => s.emit('rk:answer', 'Praha'), 20);
+    if (a.type === 'question' && a.answeringId === c.id) setTimeout(() => (a.steal && Math.random() < 0.5 ? s.emit('rk:pass') : s.emit('rk:answer', 'Praha')), 20);
     if (a.type === 'bet' && a.playerId === c.id) setTimeout(() => s.emit('rk:bet', a.max * 10), 20); // přes limit → server ořízne
     if (a.type === 'finalBet' && a.eligible.includes(c.id)) setTimeout(() => s.emit('rk:bet', 1000), 20);
     if (a.type === 'finalQuestion' && a.eligible.includes(c.id)) setTimeout(() => s.emit('rk:answer', 'nevím'), 20);
@@ -61,7 +60,7 @@ function client(name) {
     if (A.ov) { check('uznání odpovědi zakladatelem fungovalo', A.overrides === 1); }
     const me = A.state.final.ranking.find((r) => r.id === A.id);
     await until(() => A.account.coins === coins0 + me.coins, 5000); check(`mince připsány (+${me.coins})`, true);
-    check('proběhlo hlášení i odpovídání', seen.has('question:open') && seen.has('question:answering'));
+    check('proběhlo odpovídání i přebírání', seen.has('question:answering') && seen.has('steal') && seen.has('pass'));
     check('proběhlo Riskuj políčko se sázkou', seen.has('bet'));
     console.log('Fáze, které proběhly:', [...seen].join(', '));
     A.s.emit('lobby'); await until(() => A.state.phase === 'lobby'); check('návrat do lobby', true);

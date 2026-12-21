@@ -362,3 +362,22 @@ input:focus{border-color:var(--gold)}
   .pchip .sc{margin-left:auto}
   .pchip .pn{max-width:none;flex:1;min-width:0;white-space:nowrap}
 }
+
+.topbar .quit{order:3;margin-left:auto;padding:5px 10px;font-size:.8rem}
+@media (max-width:900px){ .topbar .phase{width:auto;flex:1;font-size:.85rem} .topbar .players-bar{order:4;flex:0 0 100%} .turns-bar .tname{max-width:110px;overflow:hidden;text-overflow:ellipsis} }
+
+.turns-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(10,18,32,.85);border-top:1px solid var(--line);overflow-x:auto;white-space:nowrap;flex:none}
+.turns-bar .tlabel{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.turns-bar .tlabel.next{margin-left:10px}
+.turns-bar .tname{font-weight:800;font-size:.9rem}
+.tqueue{display:flex;align-items:center;gap:4px}
+.tdot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:.9rem;border:2px solid rgba(255,255,255,.35);flex:none}
+.tdot.now{width:36px;height:36px;font-size:1.15rem;border:3px solid #fff;box-shadow:0 0 10px rgba(255,255,255,.5)}
+.tdot.mine{outline:2px solid var(--gold);outline-offset:1px}
+.tarrow{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){ .turns-bar{position:sticky;bottom:0;z-index:5} }
+
+.rk-you.steal{color:#7cc4ff}
+.btn.pass{width:100%;margin-top:8px}
+.rk-queue{margin-top:12px;color:var(--muted);font-size:.85rem;text-align:center;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.rk-queue .av{font-size:.95rem}
