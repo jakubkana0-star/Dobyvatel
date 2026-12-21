@@ -232,7 +232,7 @@ function renderLobby() {
     cc.appendChild(b);
   });
   const rc = $('#roundChips'); rc.innerHTML = '';
-  [2, 3, 4, 5].forEach((n) => { const b = document.createElement('button'); b.className = 'chip' + (S.settings.battleRounds === n ? ' on' : ''); b.textContent = n; b.onclick = () => socket.emit('settings', { battleRounds: n }); rc.appendChild(b); });
+  [[0, '🏰 Do posledního hradu'], [3, '3 kola boje'], [5, '5 kol boje']].forEach(([n, label]) => { const b = document.createElement('button'); b.className = 'chip' + (S.settings.battleRounds === n ? ' on' : ''); b.textContent = label; b.onclick = () => socket.emit('settings', { battleRounds: n }); rc.appendChild(b); });
   $('#startBtn').disabled = S.players.length < 2;
   $('#startBtn').textContent = S.players.length < 2 ? 'Čekám na další hráče… (nebo přidej bota)' : '⚔️ Spustit hru';
 }
@@ -251,11 +251,15 @@ async function loadMap() {
   const svg = $('#map'); svg.setAttribute('viewBox', `0 0 ${MAP.width} ${MAP.height}`);
   const ids = Object.keys(MAP.regions).filter((i) => i !== 'PHA').concat('PHA'); // Praha navrch
   svg.innerHTML = ids.map((id) => `<g class="reg free" data-id="${id}"><path d="${MAP.regions[id].d}"/></g>`).join('') + '<g id="labels"></g>';
-  svg.querySelectorAll('.reg').forEach((g) => g.addEventListener('click', () => {
+  // klepnutí kraj jen označí, potvrzuje se tlačítkem (spolehlivé i na mobilu)
+  svg.addEventListener('click', (e) => {
+    const g = e.target.closest && e.target.closest('.reg'); if (!g) return;
     const a = S && S.action;
-    if (a && a.type === 'pick' && a.playerId === myId && a.allowed.includes(g.dataset.id)) socket.emit('pick', g.dataset.id);
-  }));
+    if (a && a.type === 'pick' && a.playerId === myId && a.allowed.includes(g.dataset.id)) selectRegion(g.dataset.id);
+  });
 }
+let selectedRegion = null, pickKey = null;
+function selectRegion(id) { selectedRegion = id; renderMap(); renderPanel(true); }
 const LABEL_FIX = { OLK: [-8, 30], PHA: [0, 4], STC: [0, 30] };
 function shade(hex, f) { const n = parseInt(cssColor(hex).slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = Math.round(r + (f > 0 ? (255 - r) * f : r * f)); g = Math.round(g + (f > 0 ? (255 - g) * f : g * f)); b = Math.round(b + (f > 0 ? (255 - b) * f : b * f)); return `rgb(${r},${g},${b})`; }
 function renderMap() {
@@ -273,6 +277,8 @@ function renderMap() {
     g.classList.toggle('allowed', myPick && a.allowed.includes(id));
     g.classList.toggle('dim', myPick && !a.allowed.includes(id));
     g.classList.toggle('target', id === target);
+    g.classList.toggle('selected', myPick && id === selectedRegion);
+    g.classList.toggle('flash', id === a.conquered);
     const [dx, dy] = LABEL_FIX[id] || [0, 0];
     const x = r.cx + dx, y = r.cy + dy, small = id === 'PHA';
     if (t.base) {
@@ -290,7 +296,7 @@ function renderMap() {
 function phaseName() {
   if (S.phase === 'base') return '🏰 Stavba hradů';
   if (S.phase === 'expand') return `🗺️ Rozšiřování – kolo ${S.round}`;
-  if (S.phase === 'battle') return `⚔️ Boj – kolo ${S.round}/${S.settings.battleRounds}`;
+  if (S.phase === 'battle') return S.settings.battleRounds ? `⚔️ Boj – kolo ${S.round}/${S.settings.battleRounds}` : `⚔️ Boj – kolo ${S.round} (do posledního hradu)`;
   if (S.phase === 'end') return '🏆 Konec hry';
   return '';
 }
@@ -304,6 +310,10 @@ function renderGame() {
     d.innerHTML = `${avHtml(p.avatar, p.frame)}<span class="pn">${esc(p.name)}</span><span class="sc">${p.score}</span>`;
     bar.appendChild(d);
   });
+  const at = S.action && S.action.type;
+  $('#game').classList.toggle('focus', at === 'question' || at === 'reveal'); // na mobilu při otázce schovat mapu
+  const pk = at === 'pick' ? S.action.playerId + ':' + S.action.deadline : null;
+  if (pk !== pickKey) { pickKey = pk; selectedRegion = null; }
   renderMap();
   renderPanel();
   $('#log').innerHTML = S.log.slice().reverse().map((l) => `<li>${esc(l)}</li>`).join('');
@@ -311,21 +321,31 @@ function renderGame() {
 }
 
 function catHtml(a) { return a.category ? `<div class="cat">${esc(a.category.icon)} ${esc(a.category.name)}</div>` : ''; }
-function renderPanel() {
+let panelKey = null;
+function renderPanel(force) {
   const a = S.action, body = $('#panelBody');
+  // stejnou akci nepřekreslovat – jinak by se restartovaly animace
+  const key = a ? JSON.stringify({ ...a, remaining: 0 }) : 'none:' + S.phase;
+  if (!force && key === panelKey) return; panelKey = key;
   if (!a) { body.innerHTML = S.phase === 'end' ? '<div class="big-msg"><div class="t">Hra skončila</div></div>' : ''; return; }
 
   if (a.type === 'pick') {
     const p = P(a.playerId), me = a.playerId === myId;
     const verb = { base: 'kde postavit hrad', expand: 'který kraj obsadit', attack: 'na který kraj zaútočit' }[a.reason];
-    body.innerHTML = `<div class="pick-box">${avHtml(p.avatar, p.frame)}` +
-      (me ? `<div class="t">Vyber na mapě, ${verb}</div><div class="s">${a.picksLeft > 1 ? `Zbývá vybrat ${a.picksLeft} kraje` : 'Svítící kraje můžeš vybrat'}</div>`
-          : `<div class="t">${esc(p.name)} vybírá…</div><div class="s">${esc(verb)}</div>`) + '</div>';
+    const btn = { base: '🏰 Postavit hrad:', expand: '🚩 Obsadit:', attack: '⚔️ Zaútočit na:' }[a.reason];
+    if (!me) { body.innerHTML = `<div class="pick-box">${avHtml(p.avatar, p.frame)}<div class="t">${esc(p.name)} vybírá…</div><div class="s">${esc(verb)}</div></div>`; return; }
+    const list = a.allowed.map((id) => ({ id, label: MAP ? MAP.regions[id].label : id })).sort((x, y) => x.label.localeCompare(y.label, 'cs'));
+    const sel = selectedRegion && a.allowed.includes(selectedRegion) ? selectedRegion : null;
+    body.innerHTML = `<div class="pick-box mine"><div class="t">Vyber, ${verb}</div><div class="s">${a.picksLeft > 1 ? `Bereš ${a.picksLeft} kraje – teď vybíráš první.` : 'Klepni na svítící kraj na mapě nebo ho vyber ze seznamu.'}</div></div>` +
+      `<div class="region-list">${list.map((r) => `<button class="rchip${r.id === sel ? ' on' : ''}" data-id="${r.id}">${esc(r.label)}${S.territories[r.id].base ? ' 🏰' : ''}</button>`).join('')}</div>` +
+      `<button id="pickOk" class="btn primary big" ${sel ? '' : 'disabled'}>${sel ? `${btn} ${esc(MAP.regions[sel].label)}` : 'Nejdřív vyber kraj'}</button>`;
+    body.querySelectorAll('.rchip').forEach((b) => b.onclick = () => selectRegion(b.dataset.id));
+    const ok = $('#pickOk'); if (ok) ok.onclick = () => { if (sel) { socket.emit('pick', sel); ok.disabled = true; ok.textContent = 'Odesláno…'; } };
     return;
   }
 
   if (a.type === 'message') {
-    body.innerHTML = `<div class="big-msg"><div class="t">${esc(a.text)}</div>${a.sub ? `<div class="s">${esc(a.sub)}</div>` : ''}</div>`;
+    body.innerHTML = `<div class="big-msg${a.intro ? ' intro' : ''}${a.big ? ' boom' : ''}"><div class="t">${esc(a.text)}</div>${a.sub ? `<div class="s">${esc(a.sub)}</div>` : ''}</div>`;
     return;
   }
 
@@ -353,18 +373,35 @@ function renderPanel() {
   if (a.type === 'reveal') {
     const head = `<div class="sublabel">${esc(a.label || '')}</div>${catHtml(a)}<div class="qtext">${esc(a.text)}</div>`;
     if (a.kind === 'choice') {
-      body.innerHTML = head + `<div class="opts">${a.options.map((o, i) => {
-        const pickers = Object.entries(a.results).filter(([, r]) => r.value === i).map(([pid]) => esc(P(pid).avatar)).join('');
-        const cls = i === a.correct ? ' correct' : pickers ? ' wrong' : '';
-        return `<button class="opt${cls}" disabled><span class="k">${'ABCD'[i]}</span>${esc(o)}<span class="who">${pickers}</span></button>`; }).join('')}</div>` +
-        `<div class="msg">${esc(a.message)}</div>`;
+      // jen správná odpověď a kdo měl pravdu – co kdo označil, se neukazuje
+      body.innerHTML = head + `<div class="opts">${a.options.map((o, i) =>
+        `<button class="opt${i === a.correct ? ' correct reveal-anim' : ' faded'}" disabled><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div>` +
+        `<div class="who-ok appear" style="animation-delay:1.4s">${Object.entries(a.results).map(([pid, r]) => `<span class="${r.ok ? 'ok' : 'bad'}">${avHtml(P(pid).avatar, P(pid).frame)} ${esc(P(pid).name)} ${r.ok ? '✅' : '❌'}</span>`).join('')}</div>` +
+        `<div class="msg appear" style="animation-delay:2s">${esc(a.message)}</div>`;
     } else {
-      body.innerHTML = head + `<div class="result-big">${fmt(a.correct)} <small style="font-size:1rem;color:var(--muted)">${esc(a.unit || '')}</small></div>` +
-        `<ul class="rank">${a.ranking.map((r, i) => { const p = P(r.pid); return `<li style="border-color:${cssColor(p.color)}"><span class="pl">${i + 1}.</span>${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}</span>` +
-          `<span class="v">${r.value === null ? 'bez tipu' : fmt(r.value)}<small>${r.value === null ? '' : `odchylka ${fmt(r.diff)} · ${(r.time / 1000).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`}</small></span></li>`; }).join('')}</ul>` +
-        `<div class="msg">${esc(a.message)}</div>`;
+      const n = a.ranking.length, step = 0.9;
+      body.innerHTML = head + `<div class="result-big">Správně: ${fmt(a.correct)} <small style="font-size:1rem;color:var(--muted)">${esc(a.unit || '')}</small></div>` +
+        targetHtml(a, step) +
+        `<ul class="rank">${a.ranking.map((r, i) => { const p = P(r.pid); return `<li class="appear" style="border-color:${cssColor(p.color)};animation-delay:${(n * step + 0.3 + i * 0.25).toFixed(2)}s"><span class="pl">${i + 1}.</span>${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}</span>` +
+          `<span class="v">${r.value === null ? 'bez tipu' : fmt(r.value)}<small>${r.value === null ? '' : `vedle o ${fmt(r.diff)} · ${(r.time / 1000).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`}</small></span></li>`; }).join('')}</ul>` +
+        `<div class="msg appear" style="animation-delay:${(n * step + 0.8 + n * 0.25).toFixed(2)}s">${esc(a.message)}</div>`;
     }
   }
+}
+
+// terč: čím přesnější tip, tím blíž ke středu; nejpřesnější dopadne poslední
+function targetHtml(a, step) {
+  const R = 100, rings = [[100, '#c81e2b'], [80, '#f1f1f1'], [60, '#c81e2b'], [40, '#f1f1f1'], [20, '#c81e2b']];
+  const base = Math.max(Math.abs(a.correct), 1e-9);
+  const shots = a.ranking.map((r, i) => ({ ...r, i })).filter((r) => r.value !== null).reverse();
+  let h = `<svg class="target" viewBox="-115 -115 230 230">` + rings.map(([r, c]) => `<circle r="${r}" fill="${c}" stroke="#7a0f17" stroke-width="1.5"/>`).join('') + '<circle r="4" fill="#1b1b1b"/>';
+  shots.forEach((s, k) => {
+    const rel = s.diff / base, r = s.diff === 0 ? 0 : Math.max(6, 95 * Math.min(1, Math.sqrt(rel * 3)));
+    const ang = (s.i * 137.5 + 25) * Math.PI / 180, x = (r * Math.cos(ang)).toFixed(1), y = (r * Math.sin(ang)).toFixed(1);
+    const p = P(s.pid);
+    h += `<g transform="translate(${x},${y})"><g class="shot" style="animation-delay:${(k * step + 0.4).toFixed(2)}s"><circle r="13" fill="${cssColor(p.color)}" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14">${esc(p.avatar)}</text></g></g>`;
+  });
+  return h + '</svg>';
 }
 
 function keyEst(k) {

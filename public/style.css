@@ -166,7 +166,7 @@ input:focus{border-color:var(--gold)}
   .opt{padding:10px;min-height:46px}
 }
 @media (max-width:520px){
-  .pchip .pn{display:none}
+  .pchip .pn{display:inline-block;max-width:70px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
   #map .nm{display:none}
   .players-bar{justify-content:space-between}
 }
@@ -327,4 +327,38 @@ input:focus{border-color:var(--gold)}
   .buzz{padding:22px 10px}
   #rgame.rk-focus .rboard-wrap{display:none}
   #rgame .panel{min-height:40vh}
+}
+
+/* ---------- v4: přehlednější Dobyvatel ---------- */
+#map{cursor:pointer;touch-action:manipulation}
+#map path{transition:fill 1s ease,opacity .3s}
+#map .reg.selected path{stroke:var(--gold);stroke-width:6;animation:none;filter:brightness(1.35)}
+#map .reg.flash path{animation:flash .5s ease-in-out 3}
+@keyframes flash{50%{filter:brightness(1.8)}}
+.pick-box.mine{padding:6px 6px 10px}
+.region-list{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.rchip{background:#0d1828;border:2px solid var(--line);border-radius:99px;padding:8px 12px;font-weight:700;font-size:.9rem}
+.rchip.on{border-color:var(--gold);background:#2a3d5e}
+#pickOk:disabled{opacity:.6;box-shadow:none}
+.big-msg.intro .t{font-size:1.8rem;color:var(--gold)}
+.big-msg.intro .s{font-size:1.05rem;line-height:1.5;color:#d9e3f2;max-width:340px;margin:12px auto 0}
+.big-msg.boom .t{font-size:2rem;animation:pulse .6s ease-in-out 4}
+.opt.faded{opacity:.45}
+.opt.reveal-anim{animation:revealOk 1.2s ease forwards;border-color:var(--line);background:#0d1828}
+@keyframes revealOk{0%,60%{border-color:var(--line);background:#0d1828}100%{border-color:var(--ok);background:rgba(47,191,113,.25)}}
+.appear{opacity:0;animation:appear .5s ease forwards}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.who-ok{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.who-ok span{background:#0d1828;border-radius:99px;padding:4px 10px 4px 4px;display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.who-ok .av{font-size:1rem}
+.target{display:block;width:100%;max-width:230px;margin:4px auto 10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.shot{opacity:0;transform-box:fill-box;transform-origin:center;animation:shot .55s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes shot{0%{opacity:0;transform:scale(3.5)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@media (max-width:900px){
+  #game.focus .map-wrap{display:none}
+  #game .panel{min-height:45vh}
+  .players-bar{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .pchip{padding:3px 8px 3px 4px;justify-content:flex-start}
+  .pchip .sc{margin-left:auto}
+  .pchip .pn{max-width:none;flex:1;min-width:0;white-space:nowrap}
 }
