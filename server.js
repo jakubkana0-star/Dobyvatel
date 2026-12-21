@@ -3,6 +3,7 @@ const http = require('http');
 const express = require('express');
 const { Server } = require('socket.io');
 const { Game, MAP } = require('./game');
+const { RiskujGame } = require('./riskuj');
 const store = require('./store');
 const shop = require('./shop');
 
@@ -26,9 +27,10 @@ function makeCode() {
 }
 const newId = () => 'p-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
-function createRoom() {
+function createRoom(type) {
   const code = makeCode();
-  const game = new Game(code, {
+  const Cls = type === 'riskuj' ? RiskujGame : Game;
+  const game = new Cls(code, {
     onChange: (g) => io.to(g.code).emit('state', g.publicState()),
     onEmpty: (g) => scheduleDelete(g.code),
     onFinish: (g, ranking) => awardCoins(g, ranking),
@@ -114,8 +116,8 @@ io.on('connection', (socket) => {
     }
     const pid = newId(); g.addPlayer({ id: pid, ...guestProfile(guest) }); attach(g, pid);
   };
-  socket.on('create', ({ guest } = {}) => {
-    try { const g = createRoom(); joinGame(g, guest); } catch (e) { fail(e); }
+  socket.on('create', ({ guest, type } = {}) => {
+    try { const g = createRoom(type); joinGame(g, guest); } catch (e) { fail(e); }
   });
   socket.on('join', ({ code, guest } = {}) => {
     try {
@@ -139,8 +141,15 @@ io.on('connection', (socket) => {
   socket.on('settings', (s) => game && game.updateSettings(me, s || {}));
   socket.on('start', () => { try { game && game.start(me); } catch (e) { fail(e); } });
   socket.on('lobby', () => game && game.backToLobby(me));
-  socket.on('answer', ({ qid, value } = {}) => game && game.answer(me, qid, value));
-  socket.on('pick', (territory) => game && game.pick(me, territory));
+  socket.on('answer', ({ qid, value } = {}) => game && !game.type && game.answer(me, qid, value));
+  socket.on('pick', (territory) => game && !game.type && game.pick(me, territory));
+  // Riskuj!
+  const rk = () => (game && game.type === 'riskuj' ? game : null);
+  socket.on('rk:pick', ({ col, row } = {}) => rk() && rk().pickTile(me, col, row));
+  socket.on('rk:buzz', () => rk() && rk().buzz(me));
+  socket.on('rk:answer', (text) => rk() && rk().answer(me, text));
+  socket.on('rk:bet', (amount) => rk() && rk().bet(me, amount));
+  socket.on('rk:override', (i) => rk() && rk().override(me, i));
   socket.on('sync', () => game && socket.emit('state', game.publicState()));
 
   socket.on('disconnect', () => {

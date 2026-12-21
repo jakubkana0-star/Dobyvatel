@@ -1,4 +1,4 @@
-# 🏰 Dobyvatel – online vědomostní hra
+# 🏰 Dobyvatel + 💰 Riskuj! – online vědomostní hry
 
 Klasický Dobyvatel pro 2–4 hráče: dobývejte kraje Česka znalostmi. Hraje se v prohlížeči na PC i na mobilu, kamarády pozveš kódem místnosti nebo odkazem. Když vás je málo, můžeš přidat bota.
 
@@ -14,6 +14,12 @@ Klasický Dobyvatel pro 2–4 hráče: dobývejte kraje Česka znalostmi. Hraje 
 4. **Konec** – po zvoleném počtu kol vyhrává hráč s nejvíce body. Body se přepočítají na mince 🪙, které se připíšou na účet.
 
 Ovládání na PC: u otázek klávesy A–D nebo 1–4, u tipovačky čísla, čárka, Backspace a Enter.
+
+## Riskuj!
+
+Druhá hra na stejné adrese se společným účtem a mincemi. Tabulka má 6 okruhů po 5 otázkách a hrají se 2 kola (1000–5000, pak dvojnásobné částky) a finále se sázkou. Kdo se první přihlásí tlačítkem **Hlásím se!** (na PC mezerník), napíše odpověď. Hra toleruje překlepy a diakritiku a zakladatel může neuznanou odpověď uznat. Pod některými políčky je **Riskuj!**: kdo ho vybere, vsadí si a odpovídá sám.
+
+Otázky jsou v `riskuj.json` (okruhy po 5 otázkách od nejlehčí, finálové otázky zvlášť). Alternativní odpovědi se oddělují svislítkem: `"Paříž|Paris"`.
 
 ## Spuštění u sebe
 
@@ -59,10 +65,12 @@ Nový okruh přidáš do pole `categories`.
 | `game.js` | Pravidla hry, časomíra, bodování, boti |
 | `store.js` | Účty hráčů (Postgres nebo soubor), PIN, mince, nákupy |
 | `shop.js` | Katalog obchodu: profilovky, rámečky, hrady, barvy, titulky |
-| `questions.json` | Okruhy a otázky |
+| `questions.json` | Okruhy a otázky Dobyvatele |
+| `riskuj.js` | Pravidla Riskuj!, kontrola psaných odpovědí, boti |
+| `riskuj.json` | Okruhy a otázky pro Riskuj! |
 | `map.json` | Mapa 14 krajů (SVG) a jejich sousedství |
 | `public/` | Klient – HTML, CSS, JS |
-| `tools/simulate.js` | Test: odehraje celou zrychlenou hru (`npm test`) |
+| `tools/simulate.js`, `tools/simulate-riskuj.js` | Testy: odehrají zrychleně obě hry (`npm test`) |
 | `tools/build-map.js` | Převod GeoJSON krajů na `map.json` |
 
 ## Nápady na další krok

@@ -117,7 +117,7 @@ class Game {
   publicState() {
     const scores = this.scores();
     return {
-      code: this.code, hostId: this.hostId, phase: this.phase, round: this.round,
+      game: 'dobyvatel', code: this.code, hostId: this.hostId, phase: this.phase, round: this.round,
       settings: this.settings, categories: QDB.categories,
       players: this.players.map((p) => ({ ...p, score: scores[p.id] || 0, territories: this.countOwned(p.id) })),
       territories: this.territories,

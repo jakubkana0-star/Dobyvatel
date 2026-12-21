@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node tools/simulate.js"
+    "test": "node tools/simulate.js && node tools/simulate-riskuj.js"
   },
   "engines": {
     "node": ">=18"

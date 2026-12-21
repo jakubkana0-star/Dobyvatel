@@ -57,8 +57,8 @@ input:focus{border-color:var(--gold)}
 #leaveBtn{display:block;margin:12px auto 0}
 
 /* ---------- hra ---------- */
-#game{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;height:100dvh;min-height:0}
-#topbar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(10,18,32,.7);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#game,#rgame{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;height:100dvh;min-height:0}
+.topbar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(10,18,32,.7);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .phase{font-weight:700;color:var(--gold);white-space:nowrap}
 .players-bar{display:flex;gap:8px;flex:1;overflow-x:auto}
 .pchip{display:flex;align-items:center;gap:6px;background:#0d1828;border-radius:10px;padding:4px 10px 4px 6px;border-bottom:4px solid;white-space:nowrap;font-size:.9rem}
@@ -85,7 +85,7 @@ input:focus{border-color:var(--gold)}
 
 .panel{background:rgba(22,38,63,.92);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;min-height:0;overflow:auto}
 .timer{height:8px;background:#0d1828;border-radius:99px;overflow:hidden;margin-bottom:12px;flex:none}
-#timerFill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8a00);border-radius:99px}
+.tfill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8a00);border-radius:99px}
 #panelBody{flex:1}
 .cat{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .sublabel{font-size:.8rem;color:var(--gold);font-weight:700;margin-bottom:4px}
@@ -148,12 +148,12 @@ input:focus{border-color:var(--gold)}
 
 /* ---------- mobil ---------- */
 @media (max-width:900px){
-  #game{height:auto;min-height:100dvh}
+  #game,#rgame{height:auto;min-height:100dvh}
   .board{grid-template-columns:1fr;padding:8px;gap:8px}
   .map-wrap{height:auto}
   #map{height:auto}
   .panel{overflow:visible}
-  #topbar{padding:6px 8px}
+  .topbar{padding:6px 8px}
   .phase{width:100%;font-size:.9rem}
   .pchip{font-size:.8rem}
   .qtext{font-size:1.1rem}
@@ -265,3 +265,66 @@ input:focus{border-color:var(--gold)}
 }
 
 .invite{background:#132a1e;border:1px solid var(--ok);color:#d5ffe6;border-radius:10px;padding:8px 12px;margin-top:12px;font-size:.9rem;text-align:center}
+
+/* ---------- v3: výběr hry + Riskuj ---------- */
+.game-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gamebtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:16px;border:none;
+  background:linear-gradient(180deg,#f7d046,#e0a91a);color:#2a1d00;box-shadow:0 4px 0 #9c7300}
+.gamebtn.rk{background:linear-gradient(180deg,#5b8cff,#2f5fd6);color:#fff;box-shadow:0 4px 0 #1c3a8a}
+.gamebtn span{font-size:2rem}
+.gamebtn b{font-size:1.1rem}
+.gamebtn small{font-size:.78rem;opacity:.85}
+.gamebtn:active{transform:translateY(2px);box-shadow:none}
+#menu .join-row{margin-top:0}
+.lobby-title{font-size:1.3rem;font-weight:800;color:var(--gold);margin-bottom:10px}
+.rules-game{margin:22px 0 4px;font-size:1.4rem}
+.rules-game:first-of-type{margin-top:14px}
+.center{text-align:center}
+
+.pchip .sc.neg{color:#ff8a8a}
+.pchip.turn{outline:2px solid #5b8cff}
+.rboard-wrap{display:flex;align-items:center;justify-content:center;min-height:0}
+.rboard{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.rcat{background:#1a2c7a;color:#fff;font-weight:800;text-transform:uppercase;font-size:.8rem;text-align:center;padding:10px 4px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;min-height:64px;line-height:1.15;letter-spacing:.02em}
+.rtile{background:linear-gradient(180deg,#1f3fb3,#16308c);border:none;border-radius:8px;color:var(--gold);font-weight:900;font-size:1.5rem;
+  padding:0;aspect-ratio:16/10;text-shadow:0 2px 0 #000;cursor:default}
+.rtile.can{cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.rtile.can:hover{background:linear-gradient(180deg,#3557d6,#1f3fb3);transform:scale(1.04)}
+.rtile.used{background:#0d1828;opacity:.5}
+.rk-final-logo{text-align:center;font-size:3rem;font-weight:900;color:var(--gold);padding:40px}
+.rk-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rk-val{font-weight:900;color:var(--gold);font-size:1.1rem}
+.rk-val.rk{color:#ff7a45}
+.rk-q{font-size:1.4rem}
+.rk-q.small{font-size:1.05rem;color:#d9e3f2}
+.buzz{width:100%;border:none;border-radius:18px;padding:26px 10px;font-size:1.6rem;font-weight:900;background:#2a3d5e;color:var(--muted)}
+.buzz.live{background:radial-gradient(circle at 50% 35%,#ff6b6b,#c81e2b);color:#fff;box-shadow:0 6px 0 #7a0f17,0 0 30px rgba(255,60,60,.5);animation:pulse 1s ease-in-out infinite}
+.buzz.live:active{transform:translateY(4px);box-shadow:0 2px 0 #7a0f17}
+.rk-you{font-weight:900;color:var(--gold);text-align:center;font-size:1.2rem;margin-bottom:8px}
+.rk-answer{display:flex;gap:8px}
+.rk-answer input{flex:1;font-size:1.1rem}
+.waiting.big{font-size:1.1rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.rk-attempts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.rk-attempts li{display:flex;align-items:center;gap:8px;background:#0d1828;border-radius:10px;padding:8px 10px;border-left:5px solid;flex-wrap:wrap}
+.rk-attempts .av{font-size:1.1rem}
+.rk-attempts .n{font-weight:700}
+.rk-attempts .t{flex:1;min-width:80px;color:#d9e3f2}
+.rk-attempts .plus{color:var(--ok);font-weight:800}
+.rk-attempts .minus{color:#ff8a8a;font-weight:800}
+.rk-attempts .over{padding:4px 8px}
+.rk-answer-big{text-align:center;font-size:1.8rem;font-weight:900;color:var(--ok);margin:8px 0}
+.rk-final-cat{color:var(--gold);font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.06em}
+.rk-bet{display:grid;gap:10px}
+.rk-bet-val input{font-size:1.8rem;font-weight:900;text-align:center}
+.rk-bet input[type=range]{width:100%;accent-color:var(--gold);padding:0}
+.rk-flash .t{font-size:2.4rem;color:#ff7a45;animation:pulse .6s ease-in-out infinite}
+@media (max-width:900px){
+  .rcat{font-size:.6rem;min-height:44px;padding:4px 2px;letter-spacing:0}
+  .rtile{font-size:.85rem;aspect-ratio:4/3}
+  .rboard{gap:3px}
+  .rk-q{font-size:1.15rem}
+  .buzz{padding:22px 10px}
+  #rgame.rk-focus .rboard-wrap{display:none}
+  #rgame .panel{min-height:40vh}
+}

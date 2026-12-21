@@ -27,8 +27,8 @@ let pendingRoom = new URLSearchParams(location.search).get('room');
 
 function show(id) {
   view = id;
-  ['loading', 'auth', 'menu', 'shop', 'rules', 'lobby', 'game'].forEach((s) => $('#' + s).classList.toggle('hidden', s !== id));
-  if (id !== 'game') $('#endOverlay').classList.add('hidden');
+  ['loading', 'auth', 'menu', 'shop', 'rules', 'lobby', 'game', 'rgame'].forEach((s) => $('#' + s).classList.toggle('hidden', s !== id));
+  if (id !== 'game' && id !== 'rgame') $('#endOverlay').classList.add('hidden');
   window.scrollTo(0, 0);
 }
 function toast(m, info) { const t = $('#toast'); t.textContent = m; t.className = 'toast' + (info ? ' info' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 3000); }
@@ -40,7 +40,7 @@ function myLook() {
   if (guest) return { name: guest.name, avatar: guest.avatar, frame: 'none', castle: '🏰', color: null, title: 'host' };
   return null;
 }
-function inGame() { return S && (view === 'lobby' || view === 'game'); }
+function inGame() { return S && (view === 'lobby' || view === 'game' || view === 'rgame'); }
 
 // ---------- start ----------
 fetch('/catalog.json').then((r) => r.json()).then((c) => { CATALOG = c; renderGuestAvatars(); if (view === 'menu') renderMenu(); if (view === 'shop') renderShop(); });
@@ -118,7 +118,7 @@ function renderMenu() {
   const tr = $('#toRegister'); if (tr) tr.onclick = () => { guest = null; LS.set('guest', null); show('auth'); $('#authTabs [data-mode="register"]').click(); };
   $('#logoutBtn').textContent = account ? 'Odhlásit se' : 'Změnit jméno / přihlásit se';
 }
-$('#createBtn').onclick = () => socket.emit('create', { guest });
+document.querySelectorAll('.gamebtn').forEach((b) => b.onclick = () => socket.emit('create', { guest, type: b.dataset.type }));
 $('#joinBtn').onclick = () => {
   const code = $('#codeInput').value.trim().toUpperCase();
   if (code.length !== 4) return toast('Kód má 4 písmena');
@@ -195,6 +195,7 @@ socket.on('state', (st) => {
   else endAt = 0;
   if (st.phase === 'lobby') { endDismissed = false; show('lobby'); renderLobby(); return; }
   if (prevPhase !== 'end' && st.phase === 'end') endDismissed = false;
+  if (st.game === 'riskuj') { if (view !== 'rgame') show('rgame'); renderRiskuj(); renderEnd(); return; }
   if (view !== 'game') show('game');
   renderGame();
 });
@@ -206,6 +207,9 @@ function leaveRoom() {
 // ---------- lobby ----------
 function renderLobby() {
   $('#roomCode').textContent = S.code;
+  const rk = S.game === 'riskuj';
+  $('#lobbyTitle').textContent = rk ? '💰 Riskuj!' : '🏰 Dobyvatel';
+  document.querySelectorAll('.dob-only').forEach((e) => e.classList.toggle('hidden', rk));
   $('#playerCount').textContent = `(${S.players.length}/4)`;
   const ul = $('#lobbyPlayers'); ul.innerHTML = '';
   S.players.forEach((p) => {
@@ -219,6 +223,7 @@ function renderLobby() {
   $('#hostControls').classList.toggle('hidden', !isHost());
   $('#guestWait').classList.toggle('hidden', isHost());
   $('#addBotBtn').disabled = S.players.length >= 4;
+  if (rk) { $('#startBtn').disabled = S.players.length < 2; $('#startBtn').textContent = S.players.length < 2 ? 'Čekám na další hráče… (nebo přidej bota)' : '💰 Spustit Riskuj!'; return; }
   const cc = $('#catChips'); cc.innerHTML = '';
   S.categories.forEach((c) => {
     const on = S.settings.categories.includes(c.id);
@@ -390,7 +395,8 @@ document.addEventListener('keydown', (e) => {
 // ---------- konec ----------
 function renderEnd() {
   const ov = $('#endOverlay');
-  if (!S || S.phase !== 'end' || !S.final || endDismissed || view !== 'game') { ov.classList.add('hidden'); return; }
+  if (!S || S.phase !== 'end' || !S.final || endDismissed || (view !== 'game' && view !== 'rgame')) { ov.classList.add('hidden'); return; }
+  $('#closeEndBtn').textContent = S.game === 'riskuj' ? 'Prohlédnout tabulku' : 'Prohlédnout mapu';
   ov.classList.remove('hidden');
   const medals = ['🥇', '🥈', '🥉', '4.'];
   $('#endList').innerHTML = S.final.ranking.map((r, i) => { const p = P(r.id); return `<li style="border-color:${cssColor(p.color)}"><span class="pl">${medals[i]}</span>${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}${r.id === myId ? ' (ty)' : ''}</span><span class="s">${r.score}</span>${p.accountId ? `<span class="c">+${r.coins}🪙</span>` : ''}</li>`; }).join('');
@@ -404,9 +410,12 @@ $('#endMenuBtn').onclick = leaveRoom;
 
 // ---------- časomíra ----------
 function tick() {
-  const fill = $('#timerFill');
-  if (endAt) { const left = Math.max(0, endAt - performance.now()); fill.style.width = (100 * left / totalMs) + '%'; fill.style.background = left < 4000 && S && S.action && S.action.type === 'question' ? 'linear-gradient(90deg,#e5484d,#ff7a45)' : ''; }
-  else fill.style.width = '0';
+  const left = endAt ? Math.max(0, endAt - performance.now()) : 0;
+  const urgent = left < 4000 && S && S.action && /question|final/i.test(S.action.type);
+  document.querySelectorAll('.tfill').forEach((fill) => {
+    fill.style.width = endAt ? (100 * left / totalMs) + '%' : '0';
+    fill.style.background = urgent ? 'linear-gradient(90deg,#e5484d,#ff7a45)' : '';
+  });
   requestAnimationFrame(tick);
 }
 
