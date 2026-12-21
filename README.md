@@ -11,7 +11,7 @@ Klasický Dobyvatel pro 2–4 hráče: dobývejte kraje Česka znalostmi. Hraje 
    - útočník se splete → obránce kraj udrží (při správné odpovědi obránce má kraj +100),
    - oba odpoví správně → rozhodne tipovačka (přesnější, při shodě rychlejší).
    Útok na hrad mu ubere jednu věž. Kdo zboří všechny 3 věže, získá celé území poraženého.
-4. **Konec** – po zvoleném počtu kol vyhrává hráč s nejvíce body. Body se přepočítají na mince 🪙 (zatím se ukládají v prohlížeči).
+4. **Konec** – po zvoleném počtu kol vyhrává hráč s nejvíce body. Body se přepočítají na mince 🪙, které se připíšou na účet.
 
 Ovládání na PC: u otázek klávesy A–D nebo 1–4, u tipovačky čísla, čárka, Backspace a Enter.
 
@@ -34,6 +34,14 @@ Pak otevři http://localhost:3000. Kamarádi ve stejné Wi-Fi se připojí přes
 
 Bezplatná služba na Renderu po 15 minutách nečinnosti usne a první načtení pak trvá asi minutu. Hru to jinak neovlivní. Stejně dobře poslouží i Railway, Fly.io nebo vlastní VPS (je potřeba podpora WebSocketů).
 
+## Účty, mince a obchod
+
+Hráči se přihlašují jménem a PINem a mince i koupené věci se ukládají na server, takže z prohlížeče se podvádět nedá. Kdo nechce účet, může hrát jako host, jen bez mincí.
+
+- **Na internetu** se data ukládají do Postgresu. Stačí nastavit proměnnou prostředí `DATABASE_URL` (třeba bezplatná databáze z https://neon.tech). Tabulky se vytvoří samy.
+- **U tebe na počítači** bez `DATABASE_URL` se účty ukládají do souboru `data/local-db.json`.
+- Nabídku a ceny obchodu upravíš v `shop.js`. Nový hráč dostane 100 mincí (`START_COINS` v `store.js`).
+
 ## Úprava otázek
 
 Všechny otázky jsou v `questions.json` (přehledně vypsané v `OTAZKY.md`):
@@ -49,15 +57,15 @@ Nový okruh přidáš do pole `categories`.
 |---|---|
 | `server.js` | Webový server a Socket.io (místnosti, připojení, obnovení po výpadku) |
 | `game.js` | Pravidla hry, časomíra, bodování, boti |
+| `store.js` | Účty hráčů (Postgres nebo soubor), PIN, mince, nákupy |
+| `shop.js` | Katalog obchodu: profilovky, rámečky, hrady, barvy, titulky |
 | `questions.json` | Okruhy a otázky |
 | `map.json` | Mapa 14 krajů (SVG) a jejich sousedství |
 | `public/` | Klient – HTML, CSS, JS |
 | `tools/simulate.js` | Test: odehraje celou zrychlenou hru (`npm test`) |
 | `tools/build-map.js` | Převod GeoJSON krajů na `map.json` |
 
-## Nápady na další krok (kustomizace)
+## Nápady na další krok
 
-- účty hráčů a ukládání mincí na server (např. SQLite nebo Postgres),
-- obchod: profilovky, rámečky, barvy hradů, titulky za mince,
 - žebříček a statistiky (úspěšnost podle okruhů),
 - další mapy (okresy, Evropa) a vlastní sady otázek.

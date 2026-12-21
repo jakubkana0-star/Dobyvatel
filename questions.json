@@ -1,277 +1,6435 @@
 {
-  "categories": [
-    { "id": "zemepis",  "name": "Zeměpis",              "icon": "🌍" },
-    { "id": "historie", "name": "Historie",             "icon": "🏛️" },
-    { "id": "cesko",    "name": "Česko a Češi",         "icon": "🇨🇿" },
-    { "id": "priroda",  "name": "Příroda a zvířata",    "icon": "🦊" },
-    { "id": "veda",     "name": "Věda a technika",      "icon": "🔬" },
-    { "id": "sport",    "name": "Sport",                "icon": "⚽" },
-    { "id": "kultura",  "name": "Kultura a umění",      "icon": "🎭" },
-    { "id": "mix",      "name": "Jídlo a všehochuť",    "icon": "🍲" }
-  ],
-
-  "_poznamka": "U výběrových otázek je SPRÁVNÁ ODPOVĚĎ VŽDY PRVNÍ v poli a. Hra je při zobrazení zamíchá. U tipovaček je n správné číslo a u jednotka.",
-
-  "choice": [
-    { "c": "zemepis", "q": "Která hora je nejvyšší v Africe?", "a": ["Kilimandžáro", "Mount Kenya", "Tubkal", "Ruwenzori"] },
-    { "c": "zemepis", "q": "Jaké je hlavní město Austrálie?", "a": ["Canberra", "Sydney", "Melbourne", "Perth"] },
-    { "c": "zemepis", "q": "Jaké je hlavní město Kanady?", "a": ["Ottawa", "Toronto", "Montreal", "Vancouver"] },
-    { "c": "zemepis", "q": "Ve které zemi leží Machu Picchu?", "a": ["Peru", "Bolívie", "Chile", "Ekvádor"] },
-    { "c": "zemepis", "q": "Který oceán je největší?", "a": ["Tichý", "Atlantský", "Indický", "Severní ledový"] },
-    { "c": "zemepis", "q": "Která poušť je největší horkou pouští světa?", "a": ["Sahara", "Gobi", "Kalahari", "Atacama"] },
-    { "c": "zemepis", "q": "Jaké je hlavní město Turecka?", "a": ["Ankara", "Istanbul", "Izmir", "Antalya"] },
-    { "c": "zemepis", "q": "Která řeka protéká Vídní, Bratislavou i Budapeští?", "a": ["Dunaj", "Rýn", "Labe", "Dněpr"] },
-    { "c": "zemepis", "q": "Která hora je nejvyšší v Alpách?", "a": ["Mont Blanc", "Matterhorn", "Großglockner", "Eiger"] },
-    { "c": "zemepis", "q": "Jaké je hlavní město Brazílie?", "a": ["Brasília", "Rio de Janeiro", "São Paulo", "Salvador"] },
-    { "c": "zemepis", "q": "Který stát má na mapě tvar boty?", "a": ["Itálie", "Řecko", "Portugalsko", "Chorvatsko"] },
-    { "c": "zemepis", "q": "Ve které zemi stojí Tádž Mahal?", "a": ["Indie", "Pákistán", "Bangladéš", "Nepál"] },
-    { "c": "zemepis", "q": "Které jezero je nejhlubší na světě?", "a": ["Bajkal", "Tanganika", "Kaspické moře", "Titicaca"] },
-    { "c": "zemepis", "q": "Jaké je hlavní město Norska?", "a": ["Oslo", "Bergen", "Stockholm", "Helsinky"] },
-    { "c": "zemepis", "q": "Gibraltarský průliv odděluje Evropu od…", "a": ["Afriky", "Asie", "Ameriky", "Austrálie"] },
-    { "c": "zemepis", "q": "Ve které zemi leží město Marrákeš?", "a": ["Maroko", "Alžírsko", "Tunisko", "Egypt"] },
-    { "c": "zemepis", "q": "Mount Everest leží na hranici Nepálu a…", "a": ["Číny", "Indie", "Bhútánu", "Pákistánu"] },
-    { "c": "zemepis", "q": "Který stát je rozlohou nejmenší na světě?", "a": ["Vatikán", "Monako", "San Marino", "Lichtenštejnsko"] },
-    { "c": "zemepis", "q": "Jaké je hlavní město Nového Zélandu?", "a": ["Wellington", "Auckland", "Christchurch", "Queenstown"] },
-    { "c": "zemepis", "q": "Břeh kterého jezera je nejníže položeným místem na souši?", "a": ["Mrtvé moře", "Kaspické moře", "Aralské jezero", "Černé moře"] },
-    { "c": "zemepis", "q": "Jaké je hlavní město Islandu?", "a": ["Reykjavík", "Akureyri", "Nuuk", "Tórshavn"] },
-
-    { "c": "historie", "q": "Ve kterém roce začala 1. světová válka?", "a": ["1914", "1912", "1916", "1918"] },
-    { "c": "historie", "q": "Kdo byl prvním prezidentem USA?", "a": ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "John Adams"] },
-    { "c": "historie", "q": "Kdo v roce 1492 doplul k břehům Ameriky?", "a": ["Kryštof Kolumbus", "Amerigo Vespucci", "Vasco da Gama", "Fernão de Magalhães"] },
-    { "c": "historie", "q": "Ve kterém roce padla Berlínská zeď?", "a": ["1989", "1987", "1991", "1985"] },
-    { "c": "historie", "q": "Čí hrobku objevil v roce 1922 Howard Carter?", "a": ["Tutanchamonovu", "Ramesse II.", "Chufuovu", "Achnatonovu"] },
-    { "c": "historie", "q": "Kdo zvítězil v bitvě u Slavkova roku 1805?", "a": ["Napoleon Bonaparte", "Car Alexandr I.", "Císař František I.", "Michail Kutuzov"] },
-    { "c": "historie", "q": "Kdo jako první člověk vstoupil na Měsíc?", "a": ["Neil Armstrong", "Buzz Aldrin", "Jurij Gagarin", "Michael Collins"] },
-    { "c": "historie", "q": "Ve kterém roce skončila 2. světová válka v Evropě?", "a": ["1945", "1944", "1946", "1943"] },
-    { "c": "historie", "q": "Která civilizace postavila Machu Picchu?", "a": ["Inkové", "Aztékové", "Mayové", "Olmékové"] },
-    { "c": "historie", "q": "Kdo byl prvním římským císařem?", "a": ["Augustus", "Julius Caesar", "Nero", "Caligula"] },
-    { "c": "historie", "q": "Ve kterém roce se potopil Titanic?", "a": ["1912", "1905", "1915", "1921"] },
-    { "c": "historie", "q": "Na které město byla svržena první atomová bomba?", "a": ["Hirošima", "Nagasaki", "Tokio", "Kjóto"] },
-    { "c": "historie", "q": "Kdo roku 1517 zveřejnil 95 tezí?", "a": ["Martin Luther", "Jan Kalvín", "Jan Hus", "Erasmus Rotterdamský"] },
-    { "c": "historie", "q": "Ve kterém století žil Karel IV.?", "a": ["14. století", "13. století", "15. století", "12. století"] },
-    { "c": "historie", "q": "Ve kterém roce začala Velká francouzská revoluce?", "a": ["1789", "1776", "1799", "1812"] },
-    { "c": "historie", "q": "Kdo byl prvním člověkem ve vesmíru?", "a": ["Jurij Gagarin", "Neil Armstrong", "Valentina Těreškovová", "Alexej Leonov"] },
-    { "c": "historie", "q": "Jak se jmenovala Kolumbova vlajková loď?", "a": ["Santa María", "Pinta", "Niña", "Victoria"] },
-    { "c": "historie", "q": "Kterou zemi vedl za 2. světové války Winston Churchill?", "a": ["Spojené království", "USA", "Kanadu", "Austrálii"] },
-    { "c": "historie", "q": "Která říše postavila Koloseum?", "a": ["Římská", "Řecká", "Byzantská", "Osmanská"] },
-    { "c": "historie", "q": "Kdo založil Mongolskou říši?", "a": ["Čingischán", "Kublajchán", "Attila", "Tamerlán"] },
-    { "c": "historie", "q": "Ve kterém roce vypukla Karibská (kubánská) krize?", "a": ["1962", "1956", "1968", "1973"] },
-
-    { "c": "cesko", "q": "Která hora je nejvyšší v Česku?", "a": ["Sněžka", "Praděd", "Lysá hora", "Plechý"] },
-    { "c": "cesko", "q": "Která je nejdelší řeka tekoucí jen po českém území?", "a": ["Vltava", "Labe", "Morava", "Odra"] },
-    { "c": "cesko", "q": "Kdo byl prvním prezidentem Československa?", "a": ["T. G. Masaryk", "Edvard Beneš", "Emil Hácha", "Klement Gottwald"] },
-    { "c": "cesko", "q": "Kdo byl prvním prezidentem samostatné České republiky?", "a": ["Václav Havel", "Václav Klaus", "Miloš Zeman", "Petr Pavel"] },
-    { "c": "cesko", "q": "Ve kterém městě sídlí pivovar Pilsner Urquell?", "a": ["Plzeň", "České Budějovice", "Praha", "Brno"] },
-    { "c": "cesko", "q": "Ve kterém městě stojí hrad Špilberk?", "a": ["Brno", "Olomouc", "Ostrava", "Zlín"] },
-    { "c": "cesko", "q": "Kolik krajů má Česko (včetně Prahy)?", "a": ["14", "13", "12", "16"] },
-    { "c": "cesko", "q": "Které lázeňské město je známé svým Vřídlem?", "a": ["Karlovy Vary", "Mariánské Lázně", "Františkovy Lázně", "Luhačovice"] },
-    { "c": "cesko", "q": "Kdo složil cyklus symfonických básní Má vlast?", "a": ["Bedřich Smetana", "Antonín Dvořák", "Leoš Janáček", "Bohuslav Martinů"] },
-    { "c": "cesko", "q": "Kdo napsal Babičku?", "a": ["Božena Němcová", "Karolína Světlá", "Alois Jirásek", "Jan Neruda"] },
-    { "c": "cesko", "q": "Který panovník založil Univerzitu Karlovu?", "a": ["Karel IV.", "Přemysl Otakar II.", "Václav IV.", "Jiří z Poděbrad"] },
-    { "c": "cesko", "q": "Kdo vynalezl měkké kontaktní čočky?", "a": ["Otto Wichterle", "Prokop Diviš", "Jan Janský", "Josef Ressel"] },
-    { "c": "cesko", "q": "Kdo vynalezl lodní šroub?", "a": ["Josef Ressel", "Prokop Diviš", "František Křižík", "Jan Perner"] },
-    { "c": "cesko", "q": "Ve které oblasti leží propast Macocha?", "a": ["Moravský kras", "Český ráj", "České Švýcarsko", "Šumava"] },
-    { "c": "cesko", "q": "Ve kterém národním parku je Pravčická brána?", "a": ["České Švýcarsko", "Krkonoše", "Šumava", "Podyjí"] },
-    { "c": "cesko", "q": "Která vodní plocha je v Česku rozlohou největší?", "a": ["Lipno", "Orlík", "Slapy", "Nové Mlýny"] },
-    { "c": "cesko", "q": "Kdo byl roku 1415 upálen v Kostnici?", "a": ["Jan Hus", "Jeroným Pražský", "Jan Žižka", "Jan Amos Komenský"] },
-    { "c": "cesko", "q": "Kdo napsal Osudy dobrého vojáka Švejka?", "a": ["Jaroslav Hašek", "Karel Čapek", "Bohumil Hrabal", "Jan Werich"] },
-    { "c": "cesko", "q": "Ve které hře se poprvé objevilo slovo „robot“?", "a": ["R.U.R.", "Bílá nemoc", "Válka s mloky", "Krakatit"] },
-    { "c": "cesko", "q": "Ve kterém roce proběhla bitva na Bílé hoře?", "a": ["1620", "1618", "1648", "1526"] },
-    { "c": "cesko", "q": "Kde najdeš Pražský orloj?", "a": ["Na Staroměstské radnici", "Na Karlově mostě", "Na Pražském hradě", "Na Václavském náměstí"] },
-    { "c": "cesko", "q": "Jaký přídomek měl Jan Žižka?", "a": ["z Trocnova", "z Poděbrad", "z Lobkovic", "z Rožmberka"] },
-
-    { "c": "priroda", "q": "Který savec je největší na světě?", "a": ["Plejtvák obrovský", "Slon africký", "Vorvaň", "Kosatka"] },
-    { "c": "priroda", "q": "Kolik nohou má pavouk?", "a": ["8", "6", "10", "12"] },
-    { "c": "priroda", "q": "Které suchozemské zvíře je nejrychlejší?", "a": ["Gepard", "Lev", "Vidloroh", "Pštros"] },
-    { "c": "priroda", "q": "Který z těchto ptáků neumí létat?", "a": ["Tučňák", "Albatros", "Čáp", "Racek"] },
-    { "c": "priroda", "q": "Do které skupiny živočichů patří velryba?", "a": ["Savci", "Ryby", "Obojživelníci", "Plazi"] },
-    { "c": "priroda", "q": "Kolik srdcí má chobotnice?", "a": ["3", "1", "2", "4"] },
-    { "c": "priroda", "q": "Které zvíře má ve znaku organizace WWF?", "a": ["Panda velká", "Tygr", "Lední medvěd", "Gorila"] },
-    { "c": "priroda", "q": "Která látka barví listy rostlin do zelena?", "a": ["Chlorofyl", "Karoten", "Melanin", "Hemoglobin"] },
-    { "c": "priroda", "q": "Který druh stromu dorůstá největší výšky?", "a": ["Sekvoj vždyzelená", "Baobab", "Dub letní", "Smrk ztepilý"] },
-    { "c": "priroda", "q": "Jak se nazývá mládě koně?", "a": ["Hříbě", "Tele", "Kůzle", "Jehně"] },
-    { "c": "priroda", "q": "Jakou barvu má krev chobotnice?", "a": ["Modrou", "Zelenou", "Červenou", "Žlutou"] },
-    { "c": "priroda", "q": "Listy kterého stromu se živí koala?", "a": ["Eukalyptu", "Bambusu", "Akácie", "Fíkovníku"] },
-    { "c": "priroda", "q": "Kolik oddílů (síní a komor dohromady) má srdce savce?", "a": ["4", "2", "3", "5"] },
-    { "c": "priroda", "q": "Která kočkovitá šelma je největší?", "a": ["Tygr", "Lev", "Jaguár", "Levhart"] },
-    { "c": "priroda", "q": "Do které skupiny patří netopýr?", "a": ["Savci", "Ptáci", "Plazi", "Hmyz"] },
-    { "c": "priroda", "q": "Která z těchto rostlin je masožravá?", "a": ["Rosnatka", "Kopřiva", "Pampeliška", "Jetel"] },
-    { "c": "priroda", "q": "Kolik nohou má hmyz?", "a": ["6", "4", "8", "10"] },
-    { "c": "priroda", "q": "Který pták je největší na světě?", "a": ["Pštros dvouprstý", "Emu", "Kondor andský", "Albatros stěhovavý"] },
-    { "c": "priroda", "q": "Jak se jmenuje larva žáby?", "a": ["Pulec", "Ponrava", "Housenka", "Kukla"] },
-    { "c": "priroda", "q": "Kde ve volné přírodě žije lední medvěd?", "a": ["V Arktidě", "V Antarktidě", "V Patagonii", "V Himálaji"] },
-    { "c": "priroda", "q": "Jak se jmenuje plod dubu?", "a": ["Žalud", "Kaštan", "Bukvice", "Šiška"] },
-
-    { "c": "veda", "q": "Jaká je chemická značka zlata?", "a": ["Au", "Ag", "Gd", "Zn"] },
-    { "c": "veda", "q": "Kolik planet má Sluneční soustava?", "a": ["8", "9", "7", "10"] },
-    { "c": "veda", "q": "Která planeta Sluneční soustavy je největší?", "a": ["Jupiter", "Saturn", "Neptun", "Uran"] },
-    { "c": "veda", "q": "Kdo je autorem teorie relativity?", "a": ["Albert Einstein", "Isaac Newton", "Niels Bohr", "Max Planck"] },
-    { "c": "veda", "q": "Co označuje chemický vzorec H₂O?", "a": ["Vodu", "Peroxid vodíku", "Amoniak", "Metan"] },
-    { "c": "veda", "q": "Při kolika °C vře voda za normálního tlaku?", "a": ["100 °C", "90 °C", "120 °C", "80 °C"] },
-    { "c": "veda", "q": "Která planeta je nejblíže Slunci?", "a": ["Merkur", "Venuše", "Mars", "Země"] },
-    { "c": "veda", "q": "V jakých jednotkách se měří elektrický odpor?", "a": ["Ohm", "Volt", "Ampér", "Watt"] },
-    { "c": "veda", "q": "Kdo objevil penicilin?", "a": ["Alexander Fleming", "Louis Pasteur", "Robert Koch", "Edward Jenner"] },
-    { "c": "veda", "q": "Co znamená zkratka CPU?", "a": ["Central Processing Unit", "Computer Power Unit", "Central Program Utility", "Core Processing Unit"] },
-    { "c": "veda", "q": "Která planeta se přezdívá Rudá planeta?", "a": ["Mars", "Venuše", "Jupiter", "Merkur"] },
-    { "c": "veda", "q": "Kdo sestavil periodickou tabulku prvků?", "a": ["Dmitrij Mendělejev", "Marie Curie-Skłodowská", "John Dalton", "Antoine Lavoisier"] },
-    { "c": "veda", "q": "Kterého plynu je v zemské atmosféře nejvíc?", "a": ["Dusíku", "Kyslíku", "Oxidu uhličitého", "Argonu"] },
-    { "c": "veda", "q": "Která částice má záporný elektrický náboj?", "a": ["Elektron", "Proton", "Neutron", "Foton"] },
-    { "c": "veda", "q": "Kdo spolu se Stevem Wozniakem založil firmu Apple?", "a": ["Steve Jobs", "Bill Gates", "Elon Musk", "Larry Page"] },
-    { "c": "veda", "q": "Který prvek má značku Fe?", "a": ["Železo", "Fluor", "Fermium", "Francium"] },
-    { "c": "veda", "q": "V jakých jednotkách se měří frekvence?", "a": ["Hertz", "Newton", "Joule", "Pascal"] },
-    { "c": "veda", "q": "Jak rychle se přibližně šíří světlo ve vakuu?", "a": ["300 000 km/s", "30 000 km/s", "3 000 000 km/s", "150 000 km/s"] },
-    { "c": "veda", "q": "Který vědec je spojován s padajícím jablkem a gravitací?", "a": ["Isaac Newton", "Galileo Galilei", "Johannes Kepler", "Mikuláš Koperník"] },
-    { "c": "veda", "q": "Kolik bitů má jeden bajt?", "a": ["8", "4", "16", "10"] },
-    { "c": "veda", "q": "Která hvězda je Zemi nejblíž?", "a": ["Slunce", "Proxima Centauri", "Sírius", "Polárka"] },
-
-    { "c": "sport", "q": "Kolik hráčů má fotbalový tým na hřišti?", "a": ["11", "10", "9", "12"] },
-    { "c": "sport", "q": "Ve kterém městě se konaly letní olympijské hry 2024?", "a": ["Paříž", "Los Angeles", "Tokio", "Londýn"] },
-    { "c": "sport", "q": "Kolik hráčů má hokejový tým běžně na ledě (i s brankářem)?", "a": ["6", "5", "7", "4"] },
-    { "c": "sport", "q": "Kolikrát vyhrál Jaromír Jágr Stanley Cup?", "a": ["2×", "1×", "3×", "Nikdy"] },
-    { "c": "sport", "q": "Kdo vyhrál na olympiádě v Helsinkách 1952 tři zlaté medaile?", "a": ["Emil Zátopek", "Jan Železný", "Roman Šebrle", "Věra Čáslavská"] },
-    { "c": "sport", "q": "Ve kterých sportech získala olympijské zlato Ester Ledecká?", "a": ["Snowboard a sjezdové lyžování", "Biatlon a běh na lyžích", "Rychlobruslení a krasobruslení", "Skoky na lyžích a severská kombinace"] },
-    { "c": "sport", "q": "Kde vyhráli čeští hokejisté olympijské zlato v roce 1998?", "a": ["V Naganu", "V Salt Lake City", "V Lillehammeru", "V Turíně"] },
-    { "c": "sport", "q": "Jak dlouhý je maraton?", "a": ["42,195 km", "40 km", "42 km", "45,5 km"] },
-    { "c": "sport", "q": "Ve které disciplíně vynikal Jan Železný?", "a": ["Hod oštěpem", "Vrh koulí", "Hod diskem", "Hod kladivem"] },
-    { "c": "sport", "q": "Kolik setů musí muž vyhrát na grandslamu, aby vyhrál zápas?", "a": ["3", "2", "4", "5"] },
-    { "c": "sport", "q": "Kolikrát vyhrála Martina Navrátilová dvouhru ve Wimbledonu?", "a": ["9×", "7×", "6×", "11×"] },
-    { "c": "sport", "q": "Ve kterém sportu se hraje na „birdie“ a „eagle“?", "a": ["Golf", "Tenis", "Kriket", "Baseball"] },
-    { "c": "sport", "q": "Kolik bodů je za touchdown v americkém fotbale?", "a": ["6", "3", "7", "5"] },
-    { "c": "sport", "q": "Kolik titulů mistra světa F1 získal Michael Schumacher?", "a": ["7", "5", "6", "8"] },
-    { "c": "sport", "q": "Kde se konaly první novodobé olympijské hry roku 1896?", "a": ["V Athénách", "V Paříži", "V Londýně", "V Římě"] },
-    { "c": "sport", "q": "Kolik kruhů má olympijský symbol?", "a": ["5", "4", "6", "7"] },
-    { "c": "sport", "q": "Kolik hráčů jednoho týmu je v basketbalu na hřišti?", "a": ["5", "6", "7", "4"] },
-    { "c": "sport", "q": "Jaký sport dělala Věra Čáslavská?", "a": ["Sportovní gymnastiku", "Krasobruslení", "Atletiku", "Plavání"] },
-    { "c": "sport", "q": "Jak dlouhý je olympijský plavecký bazén?", "a": ["50 m", "25 m", "100 m", "33 m"] },
-    { "c": "sport", "q": "Kdo vyhrál první mistrovství světa ve fotbale v roce 1930?", "a": ["Uruguay", "Brazílie", "Argentina", "Itálie"] },
-    { "c": "sport", "q": "Kolikrát vyhrála Petra Kvitová Wimbledon?", "a": ["2×", "1×", "3×", "Nikdy"] },
-
-    { "c": "kultura", "q": "Kdo napsal Romea a Julii?", "a": ["William Shakespeare", "Charles Dickens", "Molière", "J. W. Goethe"] },
-    { "c": "kultura", "q": "Kdo namaloval Monu Lisu?", "a": ["Leonardo da Vinci", "Michelangelo", "Raffael", "Sandro Botticelli"] },
-    { "c": "kultura", "q": "Kolik symfonií dokončil Ludwig van Beethoven?", "a": ["9", "7", "5", "12"] },
-    { "c": "kultura", "q": "Kdo složil Symfonii Z Nového světa?", "a": ["Antonín Dvořák", "Bedřich Smetana", "Leoš Janáček", "Zdeněk Fibich"] },
-    { "c": "kultura", "q": "Kdo režíroval oscarový film Amadeus?", "a": ["Miloš Forman", "Jiří Menzel", "Jan Svěrák", "Věra Chytilová"] },
-    { "c": "kultura", "q": "Kdo napsal Malého prince?", "a": ["Antoine de Saint-Exupéry", "Victor Hugo", "Jules Verne", "Albert Camus"] },
-    { "c": "kultura", "q": "Ve kterém muzeu visí Mona Lisa?", "a": ["V Louvru", "V Pradu", "V Uffizi", "V Britském muzeu"] },
-    { "c": "kultura", "q": "Kdo napsal povídku Proměna?", "a": ["Franz Kafka", "Karel Čapek", "Milan Kundera", "Hermann Hesse"] },
-    { "c": "kultura", "q": "Ze které země pochází skupina ABBA?", "a": ["Ze Švédska", "Z Norska", "Z Dánska", "Z Finska"] },
-    { "c": "kultura", "q": "Který český film získal Oscara v roce 1997?", "a": ["Kolja", "Obecná škola", "Musíme si pomáhat", "Tmavomodrý svět"] },
-    { "c": "kultura", "q": "Kdo namaloval Hvězdnou noc?", "a": ["Vincent van Gogh", "Claude Monet", "Paul Gauguin", "Pablo Picasso"] },
-    { "c": "kultura", "q": "Kolik strun má klasická kytara?", "a": ["6", "4", "5", "12"] },
-    { "c": "kultura", "q": "Kdo napsal knihy o Harrym Potterovi?", "a": ["J. K. Rowlingová", "J. R. R. Tolkien", "Suzanne Collinsová", "C. S. Lewis"] },
-    { "c": "kultura", "q": "Frontmanem které kapely byl Freddie Mercury?", "a": ["Queen", "The Rolling Stones", "Led Zeppelin", "Pink Floyd"] },
-    { "c": "kultura", "q": "Kdo složil operu Kouzelná flétna?", "a": ["W. A. Mozart", "J. S. Bach", "Joseph Haydn", "G. F. Händel"] },
-    { "c": "kultura", "q": "Kdo vymyslel a nakreslil Krtečka?", "a": ["Zdeněk Miler", "Jiří Trnka", "Josef Lada", "Václav Čtvrtek"] },
-    { "c": "kultura", "q": "Kdo napsal Hobita?", "a": ["J. R. R. Tolkien", "C. S. Lewis", "Terry Pratchett", "George R. R. Martin"] },
-    { "c": "kultura", "q": "S jakým uměleckým směrem je spojen Pablo Picasso?", "a": ["Kubismus", "Impresionismus", "Baroko", "Gotika"] },
-    { "c": "kultura", "q": "Kdo složil operu Rusalka?", "a": ["Antonín Dvořák", "Bedřich Smetana", "Leoš Janáček", "Josef Suk"] },
-    { "c": "kultura", "q": "Ve kterém městě se odehrává Romeo a Julie?", "a": ["Ve Veroně", "V Benátkách", "Ve Florencii", "V Římě"] },
-    { "c": "kultura", "q": "Kolik kláves má standardní klavír?", "a": ["88", "76", "96", "61"] },
-
-    { "c": "mix", "q": "Ze které země pochází pizza?", "a": ["Z Itálie", "Z Řecka", "Z Francie", "Ze Španělska"] },
-    { "c": "mix", "q": "Co je hlavní surovinou guacamole?", "a": ["Avokádo", "Okurka", "Hrách", "Zelená rajčata"] },
-    { "c": "mix", "q": "Z jakého mléka se dělá mozzarella di bufala?", "a": ["Z buvolího", "Z kozího", "Z ovčího", "Z kravského"] },
-    { "c": "mix", "q": "Ze které země pochází sushi?", "a": ["Z Japonska", "Z Číny", "Z Koreje", "Z Thajska"] },
-    { "c": "mix", "q": "Které české jídlo se podává se šlehačkou a brusinkami?", "a": ["Svíčková", "Guláš", "Vepřo knedlo zelo", "Rajská"] },
-    { "c": "mix", "q": "Z čeho se vyrábí tofu?", "a": ["Ze sóji", "Z rýže", "Z kukuřice", "Z cizrny"] },
-    { "c": "mix", "q": "Které koření bývá označováno za nejdražší na světě?", "a": ["Šafrán", "Vanilka", "Skořice", "Kardamom"] },
-    { "c": "mix", "q": "Z čeho se dělá hummus?", "a": ["Z cizrny", "Z fazolí", "Z čočky", "Z hrachu"] },
-    { "c": "mix", "q": "Ve kterém městě se vaří pivo Budvar?", "a": ["V Českých Budějovicích", "V Plzni", "Ve Velkých Popovicích", "V Žatci"] },
-    { "c": "mix", "q": "Kolik políček má šachovnice?", "a": ["64", "49", "81", "100"] },
-    { "c": "mix", "q": "Kolik karet má klasický francouzský balíček bez žolíků?", "a": ["52", "32", "48", "54"] },
-    { "c": "mix", "q": "Jaká barva vznikne smícháním modré a žluté?", "a": ["Zelená", "Fialová", "Oranžová", "Hnědá"] },
-    { "c": "mix", "q": "Kolik dní má přestupný rok?", "a": ["366", "365", "364", "367"] },
-    { "c": "mix", "q": "Co jsou Olomoucké tvarůžky?", "a": ["Sýr", "Pečivo", "Uzenina", "Cukrovinka"] },
-    { "c": "mix", "q": "Které město je proslulé perníkem?", "a": ["Pardubice", "Hořice", "Kolín", "Třeboň"] },
-    { "c": "mix", "q": "Ze které země pochází paella?", "a": ["Ze Španělska", "Z Portugalska", "Z Mexika", "Z Itálie"] },
-    { "c": "mix", "q": "Z čeho se vyrábí čokoláda?", "a": ["Z kakaových bobů", "Z kávových zrn", "Z lískových oříšků", "Z rohovníku"] },
-    { "c": "mix", "q": "Kolik nul má milion?", "a": ["6", "5", "7", "9"] },
-    { "c": "mix", "q": "Ze které země pochází guláš?", "a": ["Z Maďarska", "Z Rakouska", "Z Polska", "Z Rumunska"] },
-    { "c": "mix", "q": "Kolik barev se tradičně uvádí u duhy?", "a": ["7", "5", "6", "8"] },
-    { "c": "mix", "q": "Jaký plyn dělá bublinky v perlivé vodě?", "a": ["Oxid uhličitý", "Kyslík", "Dusík", "Helium"] }
-  ],
-
-  "estimate": [
-    { "c": "zemepis", "q": "Jak vysoký je Mount Everest?", "n": 8849, "u": "m" },
-    { "c": "zemepis", "q": "Jak dlouhý je zemský rovník?", "n": 40075, "u": "km" },
-    { "c": "zemepis", "q": "Jak hluboké je jezero Bajkal v nejhlubším místě?", "n": 1642, "u": "m" },
-    { "c": "zemepis", "q": "Jak vysoký je nejvyšší vodopád světa – Salto Ángel?", "n": 979, "u": "m" },
-    { "c": "zemepis", "q": "Jak dlouhý je Dunaj?", "n": 2850, "u": "km" },
-    { "c": "zemepis", "q": "Jaká je vzdálenost Praha – Brno vzdušnou čarou?", "n": 185, "u": "km" },
-    { "c": "zemepis", "q": "Kolik nezávislých států leží v Africe?", "n": 54, "u": "států" },
-    { "c": "zemepis", "q": "S kolika státy sousedí Německo?", "n": 9, "u": "států" },
-    { "c": "zemepis", "q": "Kolik časových pásem má Rusko?", "n": 11, "u": "pásem" },
-    { "c": "zemepis", "q": "Jak vysoký je Mont Blanc?", "n": 4806, "u": "m" },
-
-    { "c": "historie", "q": "Ve kterém roce dobyli Osmané Konstantinopol?", "n": 1453, "u": "rok" },
-    { "c": "historie", "q": "Ve kterém roce přistálo Apollo 11 na Měsíci?", "n": 1969, "u": "rok" },
-    { "c": "historie", "q": "Ve kterém roce proběhla bitva u Hastingsu?", "n": 1066, "u": "rok" },
-    { "c": "historie", "q": "Ve kterém roce byla dokončena Eiffelova věž?", "n": 1889, "u": "rok" },
-    { "c": "historie", "q": "Ve kterém roce vyhlásily USA nezávislost?", "n": 1776, "u": "rok" },
-    { "c": "historie", "q": "Kolik let ve skutečnosti trvala stoletá válka?", "n": 116, "u": "let" },
-    { "c": "historie", "q": "Ve kterém roce zanikla Západořímská říše?", "n": 476, "u": "rok" },
-    { "c": "historie", "q": "Ve kterém roce doplul Kolumbus do Ameriky?", "n": 1492, "u": "rok" },
-    { "c": "historie", "q": "Ve kterém roce byl Karel Veliký korunován císařem?", "n": 800, "u": "rok" },
-    { "c": "historie", "q": "Ve kterém roce se potopil Titanic?", "n": 1912, "u": "rok" },
-
-    { "c": "cesko", "q": "Jak vysoká je Sněžka?", "n": 1603, "u": "m n. m." },
-    { "c": "cesko", "q": "Jakou rozlohu má Česko?", "n": 78871, "u": "km²" },
-    { "c": "cesko", "q": "Ve kterém roce byla založena Univerzita Karlova?", "n": 1348, "u": "rok" },
-    { "c": "cesko", "q": "Jak dlouhá je Vltava?", "n": 430, "u": "km" },
-    { "c": "cesko", "q": "Jak dlouhý je Karlův most?", "n": 516, "u": "m" },
-    { "c": "cesko", "q": "Ve kterém roce začala stavba katedrály sv. Víta?", "n": 1344, "u": "rok" },
-    { "c": "cesko", "q": "Jak vysoký je Ještěd?", "n": 1012, "u": "m n. m." },
-    { "c": "cesko", "q": "Ve kterém roce se narodil T. G. Masaryk?", "n": 1850, "u": "rok" },
-    { "c": "cesko", "q": "Ve kterém roce se rozdělilo Československo?", "n": 1993, "u": "rok" },
-    { "c": "cesko", "q": "Jak vysoká je Petřínská rozhledna?", "n": 63.5, "u": "m" },
-
-    { "c": "priroda", "q": "Kolik kostí má dospělý člověk?", "n": 206, "u": "kostí" },
-    { "c": "priroda", "q": "Kolik zubů má dospělý člověk (i se zuby moudrosti)?", "n": 32, "u": "zubů" },
-    { "c": "priroda", "q": "Kolik měsíců trvá březost slonice?", "n": 22, "u": "měsíců" },
-    { "c": "priroda", "q": "Kolik chromozomů má člověk v běžné tělní buňce?", "n": 46, "u": "chromozomů" },
-    { "c": "priroda", "q": "Kolik krčních obratlů má žirafa?", "n": 7, "u": "obratlů" },
-    { "c": "priroda", "q": "Kolik procent zemského povrchu pokrývá voda?", "n": 71, "u": "%" },
-    { "c": "priroda", "q": "Kolik očí má většina pavouků?", "n": 8, "u": "očí" },
-    { "c": "priroda", "q": "Z kolika oddílů se skládá žaludek krávy?", "n": 4, "u": "oddílů" },
-
-    { "c": "veda", "q": "Jaká je průměrná vzdálenost Země – Měsíc?", "n": 384400, "u": "km" },
-    { "c": "veda", "q": "Jak rychle se šíří světlo ve vakuu?", "n": 299792, "u": "km/s" },
-    { "c": "veda", "q": "Kolik °C odpovídá absolutní nule?", "n": -273.15, "u": "°C" },
-    { "c": "veda", "q": "Kolik chemických prvků má dnes periodická tabulka?", "n": 118, "u": "prvků" },
-    { "c": "veda", "q": "Jak daleko je Země od Slunce (v milionech km)?", "n": 150, "u": "mil. km" },
-    { "c": "veda", "q": "Ve kterém roce byl představen první iPhone?", "n": 2007, "u": "rok" },
-    { "c": "veda", "q": "Při jaké teplotě taje železo?", "n": 1538, "u": "°C" },
-    { "c": "veda", "q": "Ve kterém roce vypustil SSSR první umělou družici Sputnik?", "n": 1957, "u": "rok" },
-    { "c": "veda", "q": "Jaké je protonové číslo zlata?", "n": 79, "u": "" },
-
-    { "c": "sport", "q": "Jak dlouhý je maraton v metrech?", "n": 42195, "u": "m" },
-    { "c": "sport", "q": "Jaký je světový rekord Jana Železného v hodu oštěpem?", "n": 98.48, "u": "m" },
-    { "c": "sport", "q": "Ve kterém roce se hrálo první mistrovství světa ve fotbale?", "n": 1930, "u": "rok" },
-    { "c": "sport", "q": "V jaké výšce visí basketbalový koš?", "n": 305, "u": "cm" },
-    { "c": "sport", "q": "Jak široká je fotbalová branka?", "n": 732, "u": "cm" },
-    { "c": "sport", "q": "Kolik gólů dal Jaromír Jágr v základní části NHL?", "n": 766, "u": "gólů" },
-    { "c": "sport", "q": "Ve kterém roce se konaly první zimní olympijské hry?", "n": 1924, "u": "rok" },
-    { "c": "sport", "q": "Jaký je světový rekord Usaina Bolta na 100 m?", "n": 9.58, "u": "s" },
-    { "c": "sport", "q": "Jak vysoká je tenisová síť uprostřed kurtu?", "n": 91.4, "u": "cm" },
-
-    { "c": "kultura", "q": "Ve kterém roce měla premiéru Prodaná nevěsta?", "n": 1866, "u": "rok" },
-    { "c": "kultura", "q": "Ve kterém roce se narodil W. A. Mozart?", "n": 1756, "u": "rok" },
-    { "c": "kultura", "q": "Ve kterém roce vyšla první kniha o Harrym Potterovi?", "n": 1997, "u": "rok" },
-    { "c": "kultura", "q": "Ve kterém roce přišel do kin film Pelíšky?", "n": 1999, "u": "rok" },
-    { "c": "kultura", "q": "Ve kterém roce měla premiéru Čapkova hra R.U.R.?", "n": 1921, "u": "rok" },
-    { "c": "kultura", "q": "Ve kterém roce se poprvé otevřelo Národní divadlo?", "n": 1881, "u": "rok" },
-    { "c": "kultura", "q": "Ve kterém roce se narodil William Shakespeare?", "n": 1564, "u": "rok" },
-    { "c": "kultura", "q": "Ve kterém roce zemřel Ludwig van Beethoven?", "n": 1827, "u": "rok" },
-    { "c": "kultura", "q": "Kolik Oscarů za režii získal Miloš Forman?", "n": 2, "u": "" },
-
-    { "c": "mix", "q": "Kolik sekund má jeden den?", "n": 86400, "u": "s" },
-    { "c": "mix", "q": "Kolik hodin má týden?", "n": 168, "u": "h" },
-    { "c": "mix", "q": "Kolik je 17 × 23?", "n": 391, "u": "" },
-    { "c": "mix", "q": "Kolik minut má týden?", "n": 10080, "u": "min" },
-    { "c": "mix", "q": "Kolik je 2 na desátou?", "n": 1024, "u": "" },
-    { "c": "mix", "q": "Kolik barevných čtverečků má Rubikova kostka 3×3?", "n": 54, "u": "" },
-    { "c": "mix", "q": "Kolik ok je na hrací kostce dohromady?", "n": 21, "u": "" },
-    { "c": "mix", "q": "Ve kterém roce vznikla Coca-Cola?", "n": 1886, "u": "rok" },
-    { "c": "mix", "q": "Kolik je 25 × 25?", "n": 625, "u": "" }
-  ]
+ "categories": [
+  {
+   "id": "zemepis",
+   "name": "Zeměpis",
+   "icon": "🌍"
+  },
+  {
+   "id": "historie",
+   "name": "Historie",
+   "icon": "🏛️"
+  },
+  {
+   "id": "cesko",
+   "name": "Česko a Češi",
+   "icon": "🇨🇿"
+  },
+  {
+   "id": "priroda",
+   "name": "Příroda a zvířata",
+   "icon": "🦊"
+  },
+  {
+   "id": "veda",
+   "name": "Věda a technika",
+   "icon": "🔬"
+  },
+  {
+   "id": "sport",
+   "name": "Sport",
+   "icon": "⚽"
+  },
+  {
+   "id": "kultura",
+   "name": "Kultura a umění",
+   "icon": "🎭"
+  },
+  {
+   "id": "mix",
+   "name": "Jídlo a všehochuť",
+   "icon": "🍲"
+  }
+ ],
+ "_poznamka": "U výběrových otázek je SPRÁVNÁ ODPOVĚĎ VŽDY PRVNÍ v poli a. Hra je při zobrazení zamíchá. U tipovaček je n správné číslo a u jednotka.",
+ "choice": [
+  {
+   "c": "zemepis",
+   "q": "Která hora je nejvyšší v Africe?",
+   "a": [
+    "Kilimandžáro",
+    "Mount Kenya",
+    "Tubkal",
+    "Ruwenzori"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Austrálie?",
+   "a": [
+    "Canberra",
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Kanady?",
+   "a": [
+    "Ottawa",
+    "Toronto",
+    "Montreal",
+    "Vancouver"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve které zemi leží Machu Picchu?",
+   "a": [
+    "Peru",
+    "Bolívie",
+    "Chile",
+    "Ekvádor"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Který oceán je největší?",
+   "a": [
+    "Tichý",
+    "Atlantský",
+    "Indický",
+    "Severní ledový"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která poušť je největší horkou pouští světa?",
+   "a": [
+    "Sahara",
+    "Gobi",
+    "Kalahari",
+    "Atacama"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Turecka?",
+   "a": [
+    "Ankara",
+    "Istanbul",
+    "Izmir",
+    "Antalya"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která řeka protéká Vídní, Bratislavou i Budapeští?",
+   "a": [
+    "Dunaj",
+    "Rýn",
+    "Labe",
+    "Dněpr"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která hora je nejvyšší v Alpách?",
+   "a": [
+    "Mont Blanc",
+    "Matterhorn",
+    "Großglockner",
+    "Eiger"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Brazílie?",
+   "a": [
+    "Brasília",
+    "Rio de Janeiro",
+    "São Paulo",
+    "Salvador"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Který stát má na mapě tvar boty?",
+   "a": [
+    "Itálie",
+    "Řecko",
+    "Portugalsko",
+    "Chorvatsko"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve které zemi stojí Tádž Mahal?",
+   "a": [
+    "Indie",
+    "Pákistán",
+    "Bangladéš",
+    "Nepál"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Které jezero je nejhlubší na světě?",
+   "a": [
+    "Bajkal",
+    "Tanganika",
+    "Kaspické moře",
+    "Titicaca"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Norska?",
+   "a": [
+    "Oslo",
+    "Bergen",
+    "Stockholm",
+    "Helsinky"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Gibraltarský průliv odděluje Evropu od…",
+   "a": [
+    "Afriky",
+    "Asie",
+    "Ameriky",
+    "Austrálie"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve které zemi leží město Marrákeš?",
+   "a": [
+    "Maroko",
+    "Alžírsko",
+    "Tunisko",
+    "Egypt"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Mount Everest leží na hranici Nepálu a…",
+   "a": [
+    "Číny",
+    "Indie",
+    "Bhútánu",
+    "Pákistánu"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Který stát je rozlohou nejmenší na světě?",
+   "a": [
+    "Vatikán",
+    "Monako",
+    "San Marino",
+    "Lichtenštejnsko"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Nového Zélandu?",
+   "a": [
+    "Wellington",
+    "Auckland",
+    "Christchurch",
+    "Queenstown"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Břeh kterého jezera je nejníže položeným místem na souši?",
+   "a": [
+    "Mrtvé moře",
+    "Kaspické moře",
+    "Aralské jezero",
+    "Černé moře"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Islandu?",
+   "a": [
+    "Reykjavík",
+    "Akureyri",
+    "Nuuk",
+    "Tórshavn"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce začala 1. světová válka?",
+   "a": [
+    "1914",
+    "1912",
+    "1916",
+    "1918"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl prvním prezidentem USA?",
+   "a": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Abraham Lincoln",
+    "John Adams"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo v roce 1492 doplul k břehům Ameriky?",
+   "a": [
+    "Kryštof Kolumbus",
+    "Amerigo Vespucci",
+    "Vasco da Gama",
+    "Fernão de Magalhães"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce padla Berlínská zeď?",
+   "a": [
+    "1989",
+    "1987",
+    "1991",
+    "1985"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Čí hrobku objevil v roce 1922 Howard Carter?",
+   "a": [
+    "Tutanchamonovu",
+    "Ramesse II.",
+    "Chufuovu",
+    "Achnatonovu"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo zvítězil v bitvě u Slavkova roku 1805?",
+   "a": [
+    "Napoleon Bonaparte",
+    "Car Alexandr I.",
+    "Císař František I.",
+    "Michail Kutuzov"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo jako první člověk vstoupil na Měsíc?",
+   "a": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Jurij Gagarin",
+    "Michael Collins"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce skončila 2. světová válka v Evropě?",
+   "a": [
+    "1945",
+    "1944",
+    "1946",
+    "1943"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Která civilizace postavila Machu Picchu?",
+   "a": [
+    "Inkové",
+    "Aztékové",
+    "Mayové",
+    "Olmékové"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl prvním římským císařem?",
+   "a": [
+    "Augustus",
+    "Julius Caesar",
+    "Nero",
+    "Caligula"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce se potopil Titanic?",
+   "a": [
+    "1912",
+    "1905",
+    "1915",
+    "1921"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Na které město byla svržena první atomová bomba?",
+   "a": [
+    "Hirošima",
+    "Nagasaki",
+    "Tokio",
+    "Kjóto"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo roku 1517 zveřejnil 95 tezí?",
+   "a": [
+    "Martin Luther",
+    "Jan Kalvín",
+    "Jan Hus",
+    "Erasmus Rotterdamský"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém století žil Karel IV.?",
+   "a": [
+    "14. století",
+    "13. století",
+    "15. století",
+    "12. století"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce začala Velká francouzská revoluce?",
+   "a": [
+    "1789",
+    "1776",
+    "1799",
+    "1812"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl prvním člověkem ve vesmíru?",
+   "a": [
+    "Jurij Gagarin",
+    "Neil Armstrong",
+    "Valentina Těreškovová",
+    "Alexej Leonov"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Jak se jmenovala Kolumbova vlajková loď?",
+   "a": [
+    "Santa María",
+    "Pinta",
+    "Niña",
+    "Victoria"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kterou zemi vedl za 2. světové války Winston Churchill?",
+   "a": [
+    "Spojené království",
+    "USA",
+    "Kanadu",
+    "Austrálii"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Která říše postavila Koloseum?",
+   "a": [
+    "Římská",
+    "Řecká",
+    "Byzantská",
+    "Osmanská"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo založil Mongolskou říši?",
+   "a": [
+    "Čingischán",
+    "Kublajchán",
+    "Attila",
+    "Tamerlán"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce vypukla Karibská (kubánská) krize?",
+   "a": [
+    "1962",
+    "1956",
+    "1968",
+    "1973"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Která hora je nejvyšší v Česku?",
+   "a": [
+    "Sněžka",
+    "Praděd",
+    "Lysá hora",
+    "Plechý"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Která je nejdelší řeka tekoucí jen po českém území?",
+   "a": [
+    "Vltava",
+    "Labe",
+    "Morava",
+    "Odra"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo byl prvním prezidentem Československa?",
+   "a": [
+    "T. G. Masaryk",
+    "Edvard Beneš",
+    "Emil Hácha",
+    "Klement Gottwald"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo byl prvním prezidentem samostatné České republiky?",
+   "a": [
+    "Václav Havel",
+    "Václav Klaus",
+    "Miloš Zeman",
+    "Petr Pavel"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě sídlí pivovar Pilsner Urquell?",
+   "a": [
+    "Plzeň",
+    "České Budějovice",
+    "Praha",
+    "Brno"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě stojí hrad Špilberk?",
+   "a": [
+    "Brno",
+    "Olomouc",
+    "Ostrava",
+    "Zlín"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kolik krajů má Česko (včetně Prahy)?",
+   "a": [
+    "14",
+    "13",
+    "12",
+    "16"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Které lázeňské město je známé svým Vřídlem?",
+   "a": [
+    "Karlovy Vary",
+    "Mariánské Lázně",
+    "Františkovy Lázně",
+    "Luhačovice"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo složil cyklus symfonických básní Má vlast?",
+   "a": [
+    "Bedřich Smetana",
+    "Antonín Dvořák",
+    "Leoš Janáček",
+    "Bohuslav Martinů"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal Babičku?",
+   "a": [
+    "Božena Němcová",
+    "Karolína Světlá",
+    "Alois Jirásek",
+    "Jan Neruda"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Který panovník založil Univerzitu Karlovu?",
+   "a": [
+    "Karel IV.",
+    "Přemysl Otakar II.",
+    "Václav IV.",
+    "Jiří z Poděbrad"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo vynalezl měkké kontaktní čočky?",
+   "a": [
+    "Otto Wichterle",
+    "Prokop Diviš",
+    "Jan Janský",
+    "Josef Ressel"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo vynalezl lodní šroub?",
+   "a": [
+    "Josef Ressel",
+    "Prokop Diviš",
+    "František Křižík",
+    "Jan Perner"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve které oblasti leží propast Macocha?",
+   "a": [
+    "Moravský kras",
+    "Český ráj",
+    "České Švýcarsko",
+    "Šumava"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém národním parku je Pravčická brána?",
+   "a": [
+    "České Švýcarsko",
+    "Krkonoše",
+    "Šumava",
+    "Podyjí"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Která vodní plocha je v Česku rozlohou největší?",
+   "a": [
+    "Lipno",
+    "Orlík",
+    "Slapy",
+    "Nové Mlýny"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo byl roku 1415 upálen v Kostnici?",
+   "a": [
+    "Jan Hus",
+    "Jeroným Pražský",
+    "Jan Žižka",
+    "Jan Amos Komenský"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal Osudy dobrého vojáka Švejka?",
+   "a": [
+    "Jaroslav Hašek",
+    "Karel Čapek",
+    "Bohumil Hrabal",
+    "Jan Werich"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve které hře se poprvé objevilo slovo „robot“?",
+   "a": [
+    "R.U.R.",
+    "Bílá nemoc",
+    "Válka s mloky",
+    "Krakatit"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce proběhla bitva na Bílé hoře?",
+   "a": [
+    "1620",
+    "1618",
+    "1648",
+    "1526"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kde najdeš Pražský orloj?",
+   "a": [
+    "Na Staroměstské radnici",
+    "Na Karlově mostě",
+    "Na Pražském hradě",
+    "Na Václavském náměstí"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Jaký přídomek měl Jan Žižka?",
+   "a": [
+    "z Trocnova",
+    "z Poděbrad",
+    "z Lobkovic",
+    "z Rožmberka"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který savec je největší na světě?",
+   "a": [
+    "Plejtvák obrovský",
+    "Slon africký",
+    "Vorvaň",
+    "Kosatka"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik nohou má pavouk?",
+   "a": [
+    "8",
+    "6",
+    "10",
+    "12"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Které suchozemské zvíře je nejrychlejší?",
+   "a": [
+    "Gepard",
+    "Lev",
+    "Vidloroh",
+    "Pštros"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který z těchto ptáků neumí létat?",
+   "a": [
+    "Tučňák",
+    "Albatros",
+    "Čáp",
+    "Racek"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Do které skupiny živočichů patří velryba?",
+   "a": [
+    "Savci",
+    "Ryby",
+    "Obojživelníci",
+    "Plazi"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik srdcí má chobotnice?",
+   "a": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Které zvíře má ve znaku organizace WWF?",
+   "a": [
+    "Panda velká",
+    "Tygr",
+    "Lední medvěd",
+    "Gorila"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která látka barví listy rostlin do zelena?",
+   "a": [
+    "Chlorofyl",
+    "Karoten",
+    "Melanin",
+    "Hemoglobin"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který druh stromu dorůstá největší výšky?",
+   "a": [
+    "Sekvoj vždyzelená",
+    "Baobab",
+    "Dub letní",
+    "Smrk ztepilý"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se nazývá mládě koně?",
+   "a": [
+    "Hříbě",
+    "Tele",
+    "Kůzle",
+    "Jehně"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jakou barvu má krev chobotnice?",
+   "a": [
+    "Modrou",
+    "Zelenou",
+    "Červenou",
+    "Žlutou"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Listy kterého stromu se živí koala?",
+   "a": [
+    "Eukalyptu",
+    "Bambusu",
+    "Akácie",
+    "Fíkovníku"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik oddílů (síní a komor dohromady) má srdce savce?",
+   "a": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která kočkovitá šelma je největší?",
+   "a": [
+    "Tygr",
+    "Lev",
+    "Jaguár",
+    "Levhart"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Do které skupiny patří netopýr?",
+   "a": [
+    "Savci",
+    "Ptáci",
+    "Plazi",
+    "Hmyz"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která z těchto rostlin je masožravá?",
+   "a": [
+    "Rosnatka",
+    "Kopřiva",
+    "Pampeliška",
+    "Jetel"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik nohou má hmyz?",
+   "a": [
+    "6",
+    "4",
+    "8",
+    "10"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který pták je největší na světě?",
+   "a": [
+    "Pštros dvouprstý",
+    "Emu",
+    "Kondor andský",
+    "Albatros stěhovavý"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje larva žáby?",
+   "a": [
+    "Pulec",
+    "Ponrava",
+    "Housenka",
+    "Kukla"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kde ve volné přírodě žije lední medvěd?",
+   "a": [
+    "V Arktidě",
+    "V Antarktidě",
+    "V Patagonii",
+    "V Himálaji"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje plod dubu?",
+   "a": [
+    "Žalud",
+    "Kaštan",
+    "Bukvice",
+    "Šiška"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je chemická značka zlata?",
+   "a": [
+    "Au",
+    "Ag",
+    "Gd",
+    "Zn"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kolik planet má Sluneční soustava?",
+   "a": [
+    "8",
+    "9",
+    "7",
+    "10"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která planeta Sluneční soustavy je největší?",
+   "a": [
+    "Jupiter",
+    "Saturn",
+    "Neptun",
+    "Uran"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo je autorem teorie relativity?",
+   "a": [
+    "Albert Einstein",
+    "Isaac Newton",
+    "Niels Bohr",
+    "Max Planck"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co označuje chemický vzorec H₂O?",
+   "a": [
+    "Vodu",
+    "Peroxid vodíku",
+    "Amoniak",
+    "Metan"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Při kolika °C vře voda za normálního tlaku?",
+   "a": [
+    "100 °C",
+    "90 °C",
+    "120 °C",
+    "80 °C"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která planeta je nejblíže Slunci?",
+   "a": [
+    "Merkur",
+    "Venuše",
+    "Mars",
+    "Země"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "V jakých jednotkách se měří elektrický odpor?",
+   "a": [
+    "Ohm",
+    "Volt",
+    "Ampér",
+    "Watt"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo objevil penicilin?",
+   "a": [
+    "Alexander Fleming",
+    "Louis Pasteur",
+    "Robert Koch",
+    "Edward Jenner"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co znamená zkratka CPU?",
+   "a": [
+    "Central Processing Unit",
+    "Computer Power Unit",
+    "Central Program Utility",
+    "Core Processing Unit"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která planeta se přezdívá Rudá planeta?",
+   "a": [
+    "Mars",
+    "Venuše",
+    "Jupiter",
+    "Merkur"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo sestavil periodickou tabulku prvků?",
+   "a": [
+    "Dmitrij Mendělejev",
+    "Marie Curie-Skłodowská",
+    "John Dalton",
+    "Antoine Lavoisier"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kterého plynu je v zemské atmosféře nejvíc?",
+   "a": [
+    "Dusíku",
+    "Kyslíku",
+    "Oxidu uhličitého",
+    "Argonu"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která částice má záporný elektrický náboj?",
+   "a": [
+    "Elektron",
+    "Proton",
+    "Neutron",
+    "Foton"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo spolu se Stevem Wozniakem založil firmu Apple?",
+   "a": [
+    "Steve Jobs",
+    "Bill Gates",
+    "Elon Musk",
+    "Larry Page"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Který prvek má značku Fe?",
+   "a": [
+    "Železo",
+    "Fluor",
+    "Fermium",
+    "Francium"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "V jakých jednotkách se měří frekvence?",
+   "a": [
+    "Hertz",
+    "Newton",
+    "Joule",
+    "Pascal"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jak rychle se přibližně šíří světlo ve vakuu?",
+   "a": [
+    "300 000 km/s",
+    "30 000 km/s",
+    "3 000 000 km/s",
+    "150 000 km/s"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Který vědec je spojován s padajícím jablkem a gravitací?",
+   "a": [
+    "Isaac Newton",
+    "Galileo Galilei",
+    "Johannes Kepler",
+    "Mikuláš Koperník"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kolik bitů má jeden bajt?",
+   "a": [
+    "8",
+    "4",
+    "16",
+    "10"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která hvězda je Zemi nejblíž?",
+   "a": [
+    "Slunce",
+    "Proxima Centauri",
+    "Sírius",
+    "Polárka"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů má fotbalový tým na hřišti?",
+   "a": [
+    "11",
+    "10",
+    "9",
+    "12"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém městě se konaly letní olympijské hry 2024?",
+   "a": [
+    "Paříž",
+    "Los Angeles",
+    "Tokio",
+    "Londýn"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů má hokejový tým běžně na ledě (i s brankářem)?",
+   "a": [
+    "6",
+    "5",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolikrát vyhrál Jaromír Jágr Stanley Cup?",
+   "a": [
+    "2×",
+    "1×",
+    "3×",
+    "Nikdy"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kdo vyhrál na olympiádě v Helsinkách 1952 tři zlaté medaile?",
+   "a": [
+    "Emil Zátopek",
+    "Jan Železný",
+    "Roman Šebrle",
+    "Věra Čáslavská"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterých sportech získala olympijské zlato Ester Ledecká?",
+   "a": [
+    "Snowboard a sjezdové lyžování",
+    "Biatlon a běh na lyžích",
+    "Rychlobruslení a krasobruslení",
+    "Skoky na lyžích a severská kombinace"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kde vyhráli čeští hokejisté olympijské zlato v roce 1998?",
+   "a": [
+    "V Naganu",
+    "V Salt Lake City",
+    "V Lillehammeru",
+    "V Turíně"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouhý je maraton?",
+   "a": [
+    "42,195 km",
+    "40 km",
+    "42 km",
+    "45,5 km"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve které disciplíně vynikal Jan Železný?",
+   "a": [
+    "Hod oštěpem",
+    "Vrh koulí",
+    "Hod diskem",
+    "Hod kladivem"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik setů musí muž vyhrát na grandslamu, aby vyhrál zápas?",
+   "a": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolikrát vyhrála Martina Navrátilová dvouhru ve Wimbledonu?",
+   "a": [
+    "9×",
+    "7×",
+    "6×",
+    "11×"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu se hraje na „birdie“ a „eagle“?",
+   "a": [
+    "Golf",
+    "Tenis",
+    "Kriket",
+    "Baseball"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik bodů je za touchdown v americkém fotbale?",
+   "a": [
+    "6",
+    "3",
+    "7",
+    "5"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik titulů mistra světa F1 získal Michael Schumacher?",
+   "a": [
+    "7",
+    "5",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kde se konaly první novodobé olympijské hry roku 1896?",
+   "a": [
+    "V Athénách",
+    "V Paříži",
+    "V Londýně",
+    "V Římě"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik kruhů má olympijský symbol?",
+   "a": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů jednoho týmu je v basketbalu na hřišti?",
+   "a": [
+    "5",
+    "6",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jaký sport dělala Věra Čáslavská?",
+   "a": [
+    "Sportovní gymnastiku",
+    "Krasobruslení",
+    "Atletiku",
+    "Plavání"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouhý je olympijský plavecký bazén?",
+   "a": [
+    "50 m",
+    "25 m",
+    "100 m",
+    "33 m"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kdo vyhrál první mistrovství světa ve fotbale v roce 1930?",
+   "a": [
+    "Uruguay",
+    "Brazílie",
+    "Argentina",
+    "Itálie"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolikrát vyhrála Petra Kvitová Wimbledon?",
+   "a": [
+    "2×",
+    "1×",
+    "3×",
+    "Nikdy"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Romea a Julii?",
+   "a": [
+    "William Shakespeare",
+    "Charles Dickens",
+    "Molière",
+    "J. W. Goethe"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo namaloval Monu Lisu?",
+   "a": [
+    "Leonardo da Vinci",
+    "Michelangelo",
+    "Raffael",
+    "Sandro Botticelli"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik symfonií dokončil Ludwig van Beethoven?",
+   "a": [
+    "9",
+    "7",
+    "5",
+    "12"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil Symfonii Z Nového světa?",
+   "a": [
+    "Antonín Dvořák",
+    "Bedřich Smetana",
+    "Leoš Janáček",
+    "Zdeněk Fibich"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo režíroval oscarový film Amadeus?",
+   "a": [
+    "Miloš Forman",
+    "Jiří Menzel",
+    "Jan Svěrák",
+    "Věra Chytilová"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Malého prince?",
+   "a": [
+    "Antoine de Saint-Exupéry",
+    "Victor Hugo",
+    "Jules Verne",
+    "Albert Camus"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém muzeu visí Mona Lisa?",
+   "a": [
+    "V Louvru",
+    "V Pradu",
+    "V Uffizi",
+    "V Britském muzeu"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal povídku Proměna?",
+   "a": [
+    "Franz Kafka",
+    "Karel Čapek",
+    "Milan Kundera",
+    "Hermann Hesse"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Ze které země pochází skupina ABBA?",
+   "a": [
+    "Ze Švédska",
+    "Z Norska",
+    "Z Dánska",
+    "Z Finska"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Který český film získal Oscara v roce 1997?",
+   "a": [
+    "Kolja",
+    "Obecná škola",
+    "Musíme si pomáhat",
+    "Tmavomodrý svět"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo namaloval Hvězdnou noc?",
+   "a": [
+    "Vincent van Gogh",
+    "Claude Monet",
+    "Paul Gauguin",
+    "Pablo Picasso"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik strun má klasická kytara?",
+   "a": [
+    "6",
+    "4",
+    "5",
+    "12"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal knihy o Harrym Potterovi?",
+   "a": [
+    "J. K. Rowlingová",
+    "J. R. R. Tolkien",
+    "Suzanne Collinsová",
+    "C. S. Lewis"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Frontmanem které kapely byl Freddie Mercury?",
+   "a": [
+    "Queen",
+    "The Rolling Stones",
+    "Led Zeppelin",
+    "Pink Floyd"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil operu Kouzelná flétna?",
+   "a": [
+    "W. A. Mozart",
+    "J. S. Bach",
+    "Joseph Haydn",
+    "G. F. Händel"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo vymyslel a nakreslil Krtečka?",
+   "a": [
+    "Zdeněk Miler",
+    "Jiří Trnka",
+    "Josef Lada",
+    "Václav Čtvrtek"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Hobita?",
+   "a": [
+    "J. R. R. Tolkien",
+    "C. S. Lewis",
+    "Terry Pratchett",
+    "George R. R. Martin"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "S jakým uměleckým směrem je spojen Pablo Picasso?",
+   "a": [
+    "Kubismus",
+    "Impresionismus",
+    "Baroko",
+    "Gotika"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil operu Rusalka?",
+   "a": [
+    "Antonín Dvořák",
+    "Bedřich Smetana",
+    "Leoš Janáček",
+    "Josef Suk"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém městě se odehrává Romeo a Julie?",
+   "a": [
+    "Ve Veroně",
+    "V Benátkách",
+    "Ve Florencii",
+    "V Římě"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik kláves má standardní klavír?",
+   "a": [
+    "88",
+    "76",
+    "96",
+    "61"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází pizza?",
+   "a": [
+    "Z Itálie",
+    "Z Řecka",
+    "Z Francie",
+    "Ze Španělska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Co je hlavní surovinou guacamole?",
+   "a": [
+    "Avokádo",
+    "Okurka",
+    "Hrách",
+    "Zelená rajčata"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Z jakého mléka se dělá mozzarella di bufala?",
+   "a": [
+    "Z buvolího",
+    "Z kozího",
+    "Z ovčího",
+    "Z kravského"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází sushi?",
+   "a": [
+    "Z Japonska",
+    "Z Číny",
+    "Z Koreje",
+    "Z Thajska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Které české jídlo se podává se šlehačkou a brusinkami?",
+   "a": [
+    "Svíčková",
+    "Guláš",
+    "Vepřo knedlo zelo",
+    "Rajská"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Z čeho se vyrábí tofu?",
+   "a": [
+    "Ze sóji",
+    "Z rýže",
+    "Z kukuřice",
+    "Z cizrny"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Které koření bývá označováno za nejdražší na světě?",
+   "a": [
+    "Šafrán",
+    "Vanilka",
+    "Skořice",
+    "Kardamom"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Z čeho se dělá hummus?",
+   "a": [
+    "Z cizrny",
+    "Z fazolí",
+    "Z čočky",
+    "Z hrachu"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ve kterém městě se vaří pivo Budvar?",
+   "a": [
+    "V Českých Budějovicích",
+    "V Plzni",
+    "Ve Velkých Popovicích",
+    "V Žatci"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik políček má šachovnice?",
+   "a": [
+    "64",
+    "49",
+    "81",
+    "100"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik karet má klasický francouzský balíček bez žolíků?",
+   "a": [
+    "52",
+    "32",
+    "48",
+    "54"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jaká barva vznikne smícháním modré a žluté?",
+   "a": [
+    "Zelená",
+    "Fialová",
+    "Oranžová",
+    "Hnědá"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik dní má přestupný rok?",
+   "a": [
+    "366",
+    "365",
+    "364",
+    "367"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Co jsou Olomoucké tvarůžky?",
+   "a": [
+    "Sýr",
+    "Pečivo",
+    "Uzenina",
+    "Cukrovinka"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Které město je proslulé perníkem?",
+   "a": [
+    "Pardubice",
+    "Hořice",
+    "Kolín",
+    "Třeboň"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází paella?",
+   "a": [
+    "Ze Španělska",
+    "Z Portugalska",
+    "Z Mexika",
+    "Z Itálie"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Z čeho se vyrábí čokoláda?",
+   "a": [
+    "Z kakaových bobů",
+    "Z kávových zrn",
+    "Z lískových oříšků",
+    "Z rohovníku"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik nul má milion?",
+   "a": [
+    "6",
+    "5",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází guláš?",
+   "a": [
+    "Z Maďarska",
+    "Z Rakouska",
+    "Z Polska",
+    "Z Rumunska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik barev se tradičně uvádí u duhy?",
+   "a": [
+    "7",
+    "5",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jaký plyn dělá bublinky v perlivé vodě?",
+   "a": [
+    "Oxid uhličitý",
+    "Kyslík",
+    "Dusík",
+    "Helium"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Portugalska?",
+   "a": [
+    "Lisabon",
+    "Porto",
+    "Madrid",
+    "Coimbra"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Švýcarska?",
+   "a": [
+    "Bern",
+    "Curych",
+    "Ženeva",
+    "Basilej"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Maďarska?",
+   "a": [
+    "Budapešť",
+    "Debrecín",
+    "Szeged",
+    "Pécs"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Polska?",
+   "a": [
+    "Varšava",
+    "Krakov",
+    "Gdaňsk",
+    "Vratislav"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Japonska?",
+   "a": [
+    "Tokio",
+    "Ósaka",
+    "Kjóto",
+    "Jokohama"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Egypta?",
+   "a": [
+    "Káhira",
+    "Alexandrie",
+    "Luxor",
+    "Gíza"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Argentiny?",
+   "a": [
+    "Buenos Aires",
+    "Córdoba",
+    "Rosario",
+    "Santiago"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Jižní Koreje?",
+   "a": [
+    "Soul",
+    "Pusan",
+    "Inčchon",
+    "Pchjongjang"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Keni?",
+   "a": [
+    "Nairobi",
+    "Mombasa",
+    "Kampala",
+    "Addis Abeba"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Finska?",
+   "a": [
+    "Helsinky",
+    "Tampere",
+    "Turku",
+    "Tallinn"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Irska?",
+   "a": [
+    "Dublin",
+    "Cork",
+    "Belfast",
+    "Galway"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Belgie?",
+   "a": [
+    "Brusel",
+    "Antverpy",
+    "Bruggy",
+    "Lutych"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Chorvatska?",
+   "a": [
+    "Záhřeb",
+    "Split",
+    "Dubrovník",
+    "Zadar"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Rumunska?",
+   "a": [
+    "Bukurešť",
+    "Kluž",
+    "Temešvár",
+    "Jasy"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Bulharska?",
+   "a": [
+    "Sofie",
+    "Varna",
+    "Plovdiv",
+    "Burgas"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Thajska?",
+   "a": [
+    "Bangkok",
+    "Phuket",
+    "Čiang Mai",
+    "Pattaya"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Vietnamu?",
+   "a": [
+    "Hanoj",
+    "Ho Či Minovo Město",
+    "Da Nang",
+    "Hue"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Kuby?",
+   "a": [
+    "Havana",
+    "Santiago de Cuba",
+    "Varadero",
+    "Camagüey"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Peru?",
+   "a": [
+    "Lima",
+    "Cusco",
+    "Arequipa",
+    "Quito"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Ukrajiny?",
+   "a": [
+    "Kyjev",
+    "Lvov",
+    "Charkov",
+    "Oděsa"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Slovinska?",
+   "a": [
+    "Lublaň",
+    "Maribor",
+    "Záhřeb",
+    "Bled"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve které zemi leží fjord Geiranger?",
+   "a": [
+    "V Norsku",
+    "Ve Švédsku",
+    "Na Islandu",
+    "Ve Finsku"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Na kterém ostrově leží Palermo?",
+   "a": [
+    "Na Sicílii",
+    "Na Sardinii",
+    "Na Korsice",
+    "Na Maltě"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Které pohoří se tradičně bere jako hranice Evropy a Asie?",
+   "a": [
+    "Ural",
+    "Altaj",
+    "Karpaty",
+    "Pyreneje"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Které moře omývá pobřeží Chorvatska?",
+   "a": [
+    "Jaderské",
+    "Egejské",
+    "Tyrhénské",
+    "Černé"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která řeka protéká Londýnem?",
+   "a": [
+    "Temže",
+    "Seina",
+    "Rýn",
+    "Mersey"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která řeka protéká Paříží?",
+   "a": [
+    "Seina",
+    "Loira",
+    "Rhôna",
+    "Garonna"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která řeka protéká Římem?",
+   "a": [
+    "Tibera",
+    "Pád",
+    "Arno",
+    "Adiže"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Který ostrov je největší na světě?",
+   "a": [
+    "Grónsko",
+    "Nová Guinea",
+    "Borneo",
+    "Madagaskar"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Který stát je rozlohou největší na světě?",
+   "a": [
+    "Rusko",
+    "Kanada",
+    "Čína",
+    "USA"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jakou měnou se platí v Japonsku?",
+   "a": [
+    "Jenem",
+    "Jüanem",
+    "Wonem",
+    "Bahtem"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jakou měnou se platí ve Spojeném království?",
+   "a": [
+    "Librou šterlinků",
+    "Eurem",
+    "Dolarem",
+    "Frankem"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jakou měnou se platí ve Švýcarsku?",
+   "a": [
+    "Švýcarským frankem",
+    "Eurem",
+    "Švýcarskou korunou",
+    "Librou"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jakou měnou se platí v Polsku?",
+   "a": [
+    "Zlotým",
+    "Forintem",
+    "Korunou",
+    "Eurem"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve kterém státě USA leží Las Vegas?",
+   "a": [
+    "V Nevadě",
+    "V Kalifornii",
+    "V Arizoně",
+    "V Utahu"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve kterém státě USA je Grand Canyon?",
+   "a": [
+    "V Arizoně",
+    "V Coloradu",
+    "V Utahu",
+    "V Nevadě"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Kterému městu se přezdívá Velké jablko?",
+   "a": [
+    "New Yorku",
+    "Chicagu",
+    "Los Angeles",
+    "Bostonu"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve kterém městě stojí chrám Sagrada Família?",
+   "a": [
+    "V Barceloně",
+    "V Madridu",
+    "V Seville",
+    "Ve Valencii"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve kterém městě stojí slavná budova opery s plachtovitou střechou?",
+   "a": [
+    "V Sydney",
+    "V Melbourne",
+    "V Aucklandu",
+    "V Kapském Městě"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Které jezero leží na hranici Peru a Bolívie?",
+   "a": [
+    "Titicaca",
+    "Viktoriino",
+    "Maracaibo",
+    "Nikaragujské"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Z kolika zemí se skládá Spojené království?",
+   "a": [
+    "Ze 4",
+    "Ze 3",
+    "Ze 2",
+    "Z 5"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve které zemi leží Kappadokie?",
+   "a": [
+    "V Turecku",
+    "V Řecku",
+    "V Íránu",
+    "V Gruzii"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve které zemi stojí chrámový komplex Angkor Vat?",
+   "a": [
+    "V Kambodži",
+    "V Thajsku",
+    "V Laosu",
+    "Ve Vietnamu"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která hora je nejvyšší v Severní Americe?",
+   "a": [
+    "Denali",
+    "Mount Whitney",
+    "Mount Logan",
+    "Mount Rainier"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Která hora je nejvyšší v Jižní Americe?",
+   "a": [
+    "Aconcagua",
+    "Chimborazo",
+    "Huascarán",
+    "Ojos del Salado"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Do kterého moře se vlévá Labe?",
+   "a": [
+    "Do Severního",
+    "Do Baltského",
+    "Do Černého",
+    "Do Středozemního"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Do kterého moře se vlévá Dunaj?",
+   "a": [
+    "Do Černého",
+    "Do Jaderského",
+    "Do Egejského",
+    "Do Baltského"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Které velké město leží na dvou kontinentech?",
+   "a": [
+    "Istanbul",
+    "Káhira",
+    "Moskva",
+    "Athény"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik hlavních měst má Jihoafrická republika?",
+   "a": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce začala 2. světová válka?",
+   "a": [
+    "1939",
+    "1938",
+    "1940",
+    "1941"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo vedl výpravu, která poprvé obeplula Zemi?",
+   "a": [
+    "Fernão de Magalhães",
+    "Kryštof Kolumbus",
+    "James Cook",
+    "Vasco da Gama"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byl zavražděn John F. Kennedy?",
+   "a": [
+    "1963",
+    "1961",
+    "1965",
+    "1968"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém městě byl roku 1914 zastřelen František Ferdinand d'Este?",
+   "a": [
+    "V Sarajevu",
+    "V Bělehradě",
+    "Ve Vídni",
+    "V Budapešti"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Která egyptská královna byla spojencem Caesara i Marka Antonia?",
+   "a": [
+    "Kleopatra",
+    "Nefertiti",
+    "Hatšepsut",
+    "Teje"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl posledním ruským carem?",
+   "a": [
+    "Mikuláš II.",
+    "Alexandr III.",
+    "Petr Veliký",
+    "Alexandr II."
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce se Spojenci vylodili v Normandii?",
+   "a": [
+    "1944",
+    "1943",
+    "1945",
+    "1942"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Na kterém ostrově zemřel Napoleon ve vyhnanství?",
+   "a": [
+    "Na Svaté Heleně",
+    "Na Elbě",
+    "Na Korsice",
+    "Na Maltě"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo napsal spolu s Bedřichem Engelsem Komunistický manifest?",
+   "a": [
+    "Karel Marx",
+    "Vladimir Iljič Lenin",
+    "Josif Stalin",
+    "Lev Trockij"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Který britský panovník vládl nejdéle?",
+   "a": [
+    "Alžběta II.",
+    "Královna Viktorie",
+    "Alžběta I.",
+    "Jiří III."
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Které město zničil výbuch Vesuvu roku 79?",
+   "a": [
+    "Pompeje",
+    "Kartágo",
+    "Trója",
+    "Mykény"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce vznikla OSN?",
+   "a": [
+    "1945",
+    "1919",
+    "1949",
+    "1955"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo v Evropě zavedl knihtisk s pohyblivými literami?",
+   "a": [
+    "Johannes Gutenberg",
+    "Leonardo da Vinci",
+    "Galileo Galilei",
+    "Martin Luther"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl prvním prezidentem Ruské federace?",
+   "a": [
+    "Boris Jelcin",
+    "Michail Gorbačov",
+    "Vladimir Putin",
+    "Dmitrij Medveděv"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl obávaným vůdcem Hunů?",
+   "a": [
+    "Attila",
+    "Alarich",
+    "Čingischán",
+    "Odoaker"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Jak se jmenuje válka mezi Severem a Jihem USA (1861–1865)?",
+   "a": [
+    "Občanská válka",
+    "Válka za nezávislost",
+    "Britsko-americká válka",
+    "Mexicko-americká válka"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Která žena získala jako první Nobelovu cenu?",
+   "a": [
+    "Marie Curie-Skłodowská",
+    "Bertha von Suttnerová",
+    "Lise Meitnerová",
+    "Ada Lovelace"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kde stojí Velká pyramida?",
+   "a": [
+    "V Gíze",
+    "V Luxoru",
+    "V Karnaku",
+    "V Alexandrii"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kterou zemi napadlo Německo 1. září 1939?",
+   "a": [
+    "Polsko",
+    "Francii",
+    "Belgii",
+    "Nizozemsko"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Jak se jmenovala operace vylodění v Normandii?",
+   "a": [
+    "Overlord",
+    "Barbarossa",
+    "Market Garden",
+    "Torch"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Jak se jmenovala loď, která roku 1620 přivezla do Ameriky otce poutníky?",
+   "a": [
+    "Mayflower",
+    "Santa María",
+    "Endeavour",
+    "Bounty"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo podle tradice řekl „Přišel jsem, viděl jsem, zvítězil jsem“?",
+   "a": [
+    "Julius Caesar",
+    "Augustus",
+    "Alexandr Veliký",
+    "Napoleon"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce se rozpadl Sovětský svaz?",
+   "a": [
+    "1991",
+    "1989",
+    "1993",
+    "1985"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Která civilizace vynalezla klínové písmo?",
+   "a": [
+    "Sumerové",
+    "Egypťané",
+    "Féničané",
+    "Řekové"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl Spartakus?",
+   "a": [
+    "Vůdce povstání otroků",
+    "Římský císař",
+    "Řecký filozof",
+    "Kartaginský vojevůdce"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Který vojevůdce překročil se slony Alpy?",
+   "a": [
+    "Hannibal",
+    "Julius Caesar",
+    "Alexandr Veliký",
+    "Attila"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl učitelem Alexandra Velikého?",
+   "a": [
+    "Aristotelés",
+    "Platón",
+    "Sókratés",
+    "Pythagoras"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Za vlády které královny porazila Anglie roku 1588 španělskou Armadu?",
+   "a": [
+    "Alžběty I.",
+    "Marie Stuartovny",
+    "Viktorie",
+    "Anny Boleynové"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce krach na Wall Street odstartoval Velkou hospodářskou krizi?",
+   "a": [
+    "1929",
+    "1919",
+    "1933",
+    "1939"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo si roku 1876 patentoval telefon?",
+   "a": [
+    "Alexander Graham Bell",
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Samuel Morse"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo byl Ramesse II.?",
+   "a": [
+    "Egyptský faraon",
+    "Perský král",
+    "Římský císař",
+    "Babylonský král"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Které město bylo hlavním městem Byzantské říše?",
+   "a": [
+    "Konstantinopol",
+    "Řím",
+    "Athény",
+    "Antiochie"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kterému francouzskému králi se říkalo Král Slunce?",
+   "a": [
+    "Ludvíku XIV.",
+    "Ludvíku XVI.",
+    "Ludvíku XIII.",
+    "Jindřichu IV."
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Která francouzská královna byla roku 1793 popravena gilotinou?",
+   "a": [
+    "Marie Antoinetta",
+    "Kateřina Medicejská",
+    "Josefína",
+    "Marie Terezie"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Který anglický král měl šest manželek?",
+   "a": [
+    "Jindřich VIII.",
+    "Richard III.",
+    "Eduard VI.",
+    "Jindřich V."
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Které město rozdělovala v letech 1961–1989 zeď?",
+   "a": [
+    "Berlín",
+    "Vídeň",
+    "Varšavu",
+    "Budapešť"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo pronesl slavný projev „I Have a Dream“?",
+   "a": [
+    "Martin Luther King",
+    "Malcolm X",
+    "Nelson Mandela",
+    "Barack Obama"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byl z vězení propuštěn Nelson Mandela?",
+   "a": [
+    "1990",
+    "1985",
+    "1994",
+    "1980"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém městě stál starověký maják, jeden ze sedmi divů světa?",
+   "a": [
+    "V Alexandrii",
+    "Na Rhodu",
+    "V Athénách",
+    "V Kartágu"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo zásadně zdokonalil parní stroj?",
+   "a": [
+    "James Watt",
+    "George Stephenson",
+    "Robert Fulton",
+    "Isambard Brunel"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Která rakouská panovnice vládla i českým zemím a měla 16 dětí?",
+   "a": [
+    "Marie Terezie",
+    "Alžběta Bavorská",
+    "Marie Antoinetta",
+    "Kateřina Veliká"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo byl posledním českým králem z rodu Přemyslovců?",
+   "a": [
+    "Václav III.",
+    "Přemysl Otakar II.",
+    "Václav II.",
+    "Jan Lucemburský"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kterého knížete zavraždil jeho bratr Boleslav?",
+   "a": [
+    "Svatého Václava",
+    "Bořivoje",
+    "Spytihněva",
+    "Vratislava"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě stojí Baťův mrakodrap?",
+   "a": [
+    "Ve Zlíně",
+    "V Ostravě",
+    "V Brně",
+    "V Otrokovicích"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Nedaleko kterého města leží zámek Hluboká?",
+   "a": [
+    "Českých Budějovic",
+    "Tábora",
+    "Písku",
+    "Českého Krumlova"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě stojí Sloup Nejsvětější Trojice zapsaný v UNESCO?",
+   "a": [
+    "V Olomouci",
+    "V Brně",
+    "V Kutné Hoře",
+    "V Telči"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě stojí chrám svaté Barbory?",
+   "a": [
+    "V Kutné Hoře",
+    "V Kolíně",
+    "V Čáslavi",
+    "V Táboře"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Které město založili husité?",
+   "a": [
+    "Tábor",
+    "Písek",
+    "Klatovy",
+    "Domažlice"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo složil operu Libuše?",
+   "a": [
+    "Bedřich Smetana",
+    "Antonín Dvořák",
+    "Leoš Janáček",
+    "Zdeněk Fibich"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal Krysaře?",
+   "a": [
+    "Viktor Dyk",
+    "Karel Čapek",
+    "Jiří Wolker",
+    "Vítězslav Nezval"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal báseň Máj?",
+   "a": [
+    "Karel Hynek Mácha",
+    "Karel Jaromír Erben",
+    "Jan Neruda",
+    "Josef Kajetán Tyl"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal sbírku balad Kytice?",
+   "a": [
+    "Karel Jaromír Erben",
+    "Karel Hynek Mácha",
+    "Božena Němcová",
+    "Jan Neruda"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal text písně Kde domov můj?",
+   "a": [
+    "Josef Kajetán Tyl",
+    "František Škroup",
+    "Karel Hynek Mácha",
+    "Jan Neruda"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo složil hudbu k písni Kde domov můj?",
+   "a": [
+    "František Škroup",
+    "Josef Kajetán Tyl",
+    "Bedřich Smetana",
+    "Antonín Dvořák"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Komu se říká „učitel národů“?",
+   "a": [
+    "Janu Amosi Komenskému",
+    "Janu Husovi",
+    "T. G. Masarykovi",
+    "Josefu Jungmannovi"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě sídlí automobilka Škoda Auto?",
+   "a": [
+    "V Mladé Boleslavi",
+    "V Kopřivnici",
+    "V Kolíně",
+    "V Plzni"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě vyrábí auta Tatra?",
+   "a": [
+    "V Kopřivnici",
+    "V Mladé Boleslavi",
+    "Ve Zlíně",
+    "V Nošovicích"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Které pohoří je nejvyšší v Česku?",
+   "a": [
+    "Krkonoše",
+    "Jeseníky",
+    "Šumava",
+    "Beskydy"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Která hora je nejvyšší na Moravě?",
+   "a": [
+    "Praděd",
+    "Lysá hora",
+    "Králický Sněžník",
+    "Radhošť"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Která hora je nejvyšší v české části Šumavy?",
+   "a": [
+    "Plechý",
+    "Boubín",
+    "Bobík",
+    "Javor"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo nechal postavit hrad Karlštejn?",
+   "a": [
+    "Karel IV.",
+    "Václav IV.",
+    "Přemysl Otakar II.",
+    "Rudolf II."
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Který císař sídlil v Praze a sbíral umění i alchymisty?",
+   "a": [
+    "Rudolf II.",
+    "Karel IV.",
+    "Ferdinand I.",
+    "Josef II."
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo byl prvním československým kosmonautem?",
+   "a": [
+    "Vladimír Remek",
+    "Oldřich Pelčák",
+    "Aleš Svoboda",
+    "Jan Kára"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo popsal čtyři krevní skupiny?",
+   "a": [
+    "Jan Janský",
+    "Otto Wichterle",
+    "Jan Evangelista Purkyně",
+    "Jaroslav Heyrovský"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Za jaký objev dostal Jaroslav Heyrovský Nobelovu cenu?",
+   "a": [
+    "Za polarografii",
+    "Za kontaktní čočky",
+    "Za krevní skupiny",
+    "Za bleskosvod"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Který český vynálezce sestrojil bleskosvod?",
+   "a": [
+    "Prokop Diviš",
+    "Josef Ressel",
+    "František Křižík",
+    "Jan Perner"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal Rozmarné léto?",
+   "a": [
+    "Vladislav Vančura",
+    "Karel Poláček",
+    "Bohumil Hrabal",
+    "Josef Škvorecký"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal román Saturnin?",
+   "a": [
+    "Zdeněk Jirotka",
+    "Karel Poláček",
+    "Jaroslav Žák",
+    "Eduard Bass"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Který Čech dostal Nobelovu cenu za literaturu?",
+   "a": [
+    "Jaroslav Seifert",
+    "Václav Havel",
+    "Milan Kundera",
+    "Bohumil Hrabal"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal Nesnesitelnou lehkost bytí?",
+   "a": [
+    "Milan Kundera",
+    "Václav Havel",
+    "Josef Škvorecký",
+    "Ivan Klíma"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdy slavíme Den vzniku samostatného československého státu?",
+   "a": [
+    "28. října",
+    "17. listopadu",
+    "8. května",
+    "1. ledna"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Co si připomínáme 17. listopadu?",
+   "a": [
+    "Den boje za svobodu a demokracii",
+    "Vznik Československa",
+    "Den vítězství",
+    "Upálení Jana Husa"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém městě se koná filmový festival s Křišťálovým glóbem?",
+   "a": [
+    "V Karlových Varech",
+    "Ve Zlíně",
+    "V Praze",
+    "V Jihlavě"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém kraji leží Lednicko-valtický areál?",
+   "a": [
+    "V Jihomoravském",
+    "Ve Zlínském",
+    "V Jihočeském",
+    "Na Vysočině"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém kraji leží Telč?",
+   "a": [
+    "Na Vysočině",
+    "V Jihočeském",
+    "V Jihomoravském",
+    "V Pardubickém"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kterému městu se říká stověžaté?",
+   "a": [
+    "Praze",
+    "Brnu",
+    "Olomouci",
+    "Kutné Hoře"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Na které řece leží Olomouc?",
+   "a": [
+    "Na Moravě",
+    "Na Bečvě",
+    "Na Svitavě",
+    "Na Dyji"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Na které velké řece leží Hradec Králové?",
+   "a": [
+    "Na Labi",
+    "Na Vltavě",
+    "Na Jizeře",
+    "Na Ohři"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kolikátým prezidentem České republiky je Petr Pavel?",
+   "a": [
+    "Čtvrtým",
+    "Třetím",
+    "Pátým",
+    "Šestým"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Na kterou horu podle pověsti vystoupil praotec Čech?",
+   "a": [
+    "Na Říp",
+    "Na Blaník",
+    "Na Ještěd",
+    "Na Milešovku"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve které hoře podle pověsti spí rytíři?",
+   "a": [
+    "V Blaníku",
+    "V Řípu",
+    "V Radhošti",
+    "Ve Sněžce"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Která kněžna podle pověsti věštila slávu Prahy?",
+   "a": [
+    "Libuše",
+    "Ludmila",
+    "Drahomíra",
+    "Šárka"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce vstoupilo Česko do Evropské unie?",
+   "a": [
+    "2004",
+    "2002",
+    "2007",
+    "1999"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Jak se jmenuje nejstarší dochovaná česká duchovní píseň?",
+   "a": [
+    "Hospodine, pomiluj ny",
+    "Svatý Václave",
+    "Kde domov můj",
+    "Ktož jsú boží bojovníci"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který plaz je největší na světě?",
+   "a": [
+    "Krokodýl mořský",
+    "Varan komodský",
+    "Anakonda velká",
+    "Aligátor severoamerický"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik křídel má motýl?",
+   "a": [
+    "4",
+    "2",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který savec klade vejce?",
+   "a": [
+    "Ptakopysk",
+    "Delfín",
+    "Netopýr",
+    "Ježek"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje samice jelena?",
+   "a": [
+    "Laň",
+    "Bachyně",
+    "Kobyla",
+    "Jalovice"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje samice divokého prasete?",
+   "a": [
+    "Bachyně",
+    "Laň",
+    "Srna",
+    "Klisna"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který primát je největší?",
+   "a": [
+    "Gorila",
+    "Orangutan",
+    "Šimpanz",
+    "Bonobo"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Čím se převážně živí panda velká?",
+   "a": [
+    "Bambusem",
+    "Eukalyptem",
+    "Rybami",
+    "Hmyzem"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Na kterém kontinentu žijí klokani?",
+   "a": [
+    "V Austrálii",
+    "V Africe",
+    "V Jižní Americe",
+    "V Asii"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který ještěr je známý tím, že mění barvu?",
+   "a": [
+    "Chameleon",
+    "Gekon",
+    "Leguán",
+    "Varan"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se odborně nazývá zimní spánek?",
+   "a": [
+    "Hibernace",
+    "Estivace",
+    "Migrace",
+    "Metamorfóza"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který orgán tvoří moč?",
+   "a": [
+    "Ledviny",
+    "Játra",
+    "Slezina",
+    "Slinivka břišní"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který orgán lidského těla je největší?",
+   "a": [
+    "Kůže",
+    "Játra",
+    "Mozek",
+    "Plíce"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kde v lidském těle je nejmenší kost?",
+   "a": [
+    "Ve středním uchu",
+    "V malíčku u nohy",
+    "V nose",
+    "V zápěstí"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který vitamin si tělo vytváří díky slunci?",
+   "a": [
+    "Vitamin D",
+    "Vitamin C",
+    "Vitamin A",
+    "Vitamin B12"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který jehličnatý strom na zimu shazuje jehličí?",
+   "a": [
+    "Modřín",
+    "Smrk",
+    "Borovice",
+    "Jedle"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která kočkovitá šelma je největší v Americe?",
+   "a": [
+    "Jaguár",
+    "Puma",
+    "Ocelot",
+    "Rys"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik ramen má obvykle hvězdice?",
+   "a": [
+    "5",
+    "4",
+    "6",
+    "8"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jakou barvu má kůže pod srstí ledního medvěda?",
+   "a": [
+    "Černou",
+    "Bílou",
+    "Růžovou",
+    "Žlutou"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kterým zvířatům se říká lodě pouště?",
+   "a": [
+    "Velbloudům",
+    "Koním",
+    "Slonům",
+    "Lamám"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kam patří kudlanka nábožná?",
+   "a": [
+    "Mezi hmyz",
+    "Mezi pavouky",
+    "Mezi plazy",
+    "Mezi obojživelníky"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která ryba táhne proti proudu na místo, kde se narodila?",
+   "a": [
+    "Losos",
+    "Kapr",
+    "Štika",
+    "Sumec"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který had má nejsilnější jed?",
+   "a": [
+    "Taipan menší",
+    "Kobra královská",
+    "Mamba černá",
+    "Chřestýš diamantový"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje přeměna housenky v motýla?",
+   "a": [
+    "Metamorfóza",
+    "Fotosyntéza",
+    "Hibernace",
+    "Mitóza"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který pták klade vejce do cizích hnízd?",
+   "a": [
+    "Kukačka",
+    "Strakapoud",
+    "Sýkora",
+    "Vrabec"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik nohou má krab (i s klepety)?",
+   "a": [
+    "10",
+    "8",
+    "6",
+    "12"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Čím dýchají ryby?",
+   "a": [
+    "Žábrami",
+    "Plícemi",
+    "Kůží",
+    "Vzdušnicemi"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Které zvíře staví na řekách hráze?",
+   "a": [
+    "Bobr",
+    "Vydra",
+    "Ondatra",
+    "Nutrie"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který savec je nejvyšší?",
+   "a": [
+    "Žirafa",
+    "Slon africký",
+    "Velbloud",
+    "Los"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který strom je národním stromem Česka?",
+   "a": [
+    "Lípa",
+    "Dub",
+    "Buk",
+    "Javor"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje samice psa?",
+   "a": [
+    "Fena",
+    "Klisna",
+    "Kobyla",
+    "Bachyně"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Z jakých tří částí se skládá tělo hmyzu?",
+   "a": [
+    "Hlava, hruď, zadeček",
+    "Hlava, krk, ocas",
+    "Hlava, trup, plášť",
+    "Hlavohruď, krunýř, ocas"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Z listů které rostliny se vyrábí čaj?",
+   "a": [
+    "Čajovníku",
+    "Kávovníku",
+    "Kakaovníku",
+    "Máty"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje věda o houbách?",
+   "a": [
+    "Mykologie",
+    "Entomologie",
+    "Ornitologie",
+    "Ichtyologie"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Čím se zabývá ornitologie?",
+   "a": [
+    "Ptáky",
+    "Hmyzem",
+    "Rybami",
+    "Plazy"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Který savec je pověstný svou pomalostí?",
+   "a": [
+    "Lenochod",
+    "Koala",
+    "Ježek",
+    "Bobr"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Co si velbloud ukládá do hrbu?",
+   "a": [
+    "Tuk",
+    "Vodu",
+    "Krev",
+    "Vzduch"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která skupina ptáků zahrnuje nejmenšího ptáka světa?",
+   "a": [
+    "Kolibříci",
+    "Sýkory",
+    "Pěnkavy",
+    "Střízlíci"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Které zvíře je spolu s emu v australském státním znaku?",
+   "a": [
+    "Klokan",
+    "Koala",
+    "Dingo",
+    "Vombat"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se nazývá mládě srny?",
+   "a": [
+    "Srnče",
+    "Hříbě",
+    "Sele",
+    "Kůzle"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik párů chromozomů má člověk?",
+   "a": [
+    "23",
+    "21",
+    "46",
+    "24"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je chemická značka stříbra?",
+   "a": [
+    "Ag",
+    "Au",
+    "Si",
+    "St"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je chemická značka sodíku?",
+   "a": [
+    "Na",
+    "So",
+    "Sd",
+    "S"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je chemická značka draslíku?",
+   "a": [
+    "K",
+    "P",
+    "D",
+    "Ka"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaký plyn uvolňují rostliny při fotosyntéze?",
+   "a": [
+    "Kyslík",
+    "Oxid uhličitý",
+    "Dusík",
+    "Metan"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kolik stupňů má pravý úhel?",
+   "a": [
+    "90°",
+    "45°",
+    "180°",
+    "60°"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kolik stupňů je součet úhlů v trojúhelníku?",
+   "a": [
+    "180°",
+    "90°",
+    "270°",
+    "360°"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jak začíná číslo π?",
+   "a": [
+    "3,14",
+    "3,41",
+    "2,71",
+    "1,61"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "V jakých jednotkách se měří síla?",
+   "a": [
+    "Newton",
+    "Joule",
+    "Watt",
+    "Pascal"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "V jakých jednotkách se měří energie?",
+   "a": [
+    "Joule",
+    "Watt",
+    "Volt",
+    "Newton"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "V jakých jednotkách se měří elektrický proud?",
+   "a": [
+    "Ampér",
+    "Volt",
+    "Ohm",
+    "Coulomb"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která planeta má nejvýraznější prstence?",
+   "a": [
+    "Saturn",
+    "Jupiter",
+    "Uran",
+    "Neptun"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která planeta je nejdál od Slunce?",
+   "a": [
+    "Neptun",
+    "Uran",
+    "Saturn",
+    "Jupiter"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jak se jmenuje naše galaxie?",
+   "a": [
+    "Mléčná dráha",
+    "Andromeda",
+    "Velký Magellanův oblak",
+    "Galaxie v Trojúhelníku"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jak dlouho zhruba letí světlo ze Slunce na Zemi?",
+   "a": [
+    "8 minut",
+    "8 sekund",
+    "1 hodinu",
+    "1 den"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co měří barometr?",
+   "a": [
+    "Tlak vzduchu",
+    "Teplotu",
+    "Vlhkost",
+    "Rychlost větru"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co zaznamenává seismograf?",
+   "a": [
+    "Zemětřesení",
+    "Srážky",
+    "Radiaci",
+    "Hluk"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo v Brně na hrachu objevil zákony dědičnosti?",
+   "a": [
+    "Gregor Johann Mendel",
+    "Charles Darwin",
+    "Louis Pasteur",
+    "Carl Linné"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo napsal knihu O vzniku druhů?",
+   "a": [
+    "Charles Darwin",
+    "Gregor Mendel",
+    "Jean-Baptiste Lamarck",
+    "Alexander von Humboldt"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "V jakém skupenství je rtuť za pokojové teploty?",
+   "a": [
+    "Kapalném",
+    "Pevném",
+    "Plynném",
+    "V plazmatu"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaké pH má neutrální roztok?",
+   "a": [
+    "7",
+    "0",
+    "1",
+    "14"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Který přírodní materiál je nejtvrdší?",
+   "a": [
+    "Diamant",
+    "Korund",
+    "Křemen",
+    "Žula"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo roku 1953 popsal dvoušroubovici DNA?",
+   "a": [
+    "Watson a Crick",
+    "Mendel a Darwin",
+    "Pasteur a Koch",
+    "Bohr a Planck"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Který chemický prvek je nejlehčí?",
+   "a": [
+    "Vodík",
+    "Helium",
+    "Lithium",
+    "Uhlík"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jakým plynem se plní létající balonky?",
+   "a": [
+    "Heliem",
+    "Neonem",
+    "Argonem",
+    "Xenonem"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co znamená zkratka WWW?",
+   "a": [
+    "World Wide Web",
+    "Wide World Web",
+    "Web Wide World",
+    "World Web Wire"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo spolu s Paulem Allenem založil Microsoft?",
+   "a": [
+    "Bill Gates",
+    "Steve Jobs",
+    "Mark Zuckerberg",
+    "Jeff Bezos"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo založil Facebook?",
+   "a": [
+    "Mark Zuckerberg",
+    "Jack Dorsey",
+    "Larry Page",
+    "Elon Musk"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která číselná soustava používá jen číslice 0 a 1?",
+   "a": [
+    "Dvojková",
+    "Desítková",
+    "Šestnáctková",
+    "Osmičková"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo vynalezl dynamit?",
+   "a": [
+    "Alfred Nobel",
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Werner von Siemens"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co obíhá kolem jádra atomu?",
+   "a": [
+    "Elektrony",
+    "Protony",
+    "Neutrony",
+    "Kvarky"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jak se jmenuje přeměna látky z pevného skupenství rovnou v plyn?",
+   "a": [
+    "Sublimace",
+    "Kondenzace",
+    "Tání",
+    "Var"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo přišel s heliocentrickým modelem (Slunce uprostřed)?",
+   "a": [
+    "Mikuláš Koperník",
+    "Klaudios Ptolemaios",
+    "Aristotelés",
+    "Tycho Brahe"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo jako první pozoroval dalekohledem měsíce Jupiteru?",
+   "a": [
+    "Galileo Galilei",
+    "Isaac Newton",
+    "Johannes Kepler",
+    "Mikuláš Koperník"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jak se jmenoval pes, který jako první živočich obletěl Zemi?",
+   "a": [
+    "Lajka",
+    "Belka",
+    "Strelka",
+    "Žučka"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Na které planetě je Velká rudá skvrna?",
+   "a": [
+    "Na Jupiteru",
+    "Na Marsu",
+    "Na Saturnu",
+    "Na Venuši"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Která planeta má nejteplejší povrch?",
+   "a": [
+    "Venuše",
+    "Merkur",
+    "Mars",
+    "Jupiter"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kolik měsíců má Mars?",
+   "a": [
+    "2",
+    "0",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Který astronom zformuloval zákony pohybu planet a pracoval v Praze?",
+   "a": [
+    "Johannes Kepler",
+    "Galileo Galilei",
+    "Isaac Newton",
+    "Mikuláš Koperník"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co znamená zkratka USB?",
+   "a": [
+    "Universal Serial Bus",
+    "Unified System Bus",
+    "Universal Signal Board",
+    "User Serial Bridge"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Který kov vede elektřinu nejlépe?",
+   "a": [
+    "Stříbro",
+    "Měď",
+    "Zlato",
+    "Hliník"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je chemická značka olova?",
+   "a": [
+    "Pb",
+    "Ol",
+    "Pl",
+    "Sn"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů má volejbalový tým na hřišti?",
+   "a": [
+    "6",
+    "5",
+    "7",
+    "4"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů má tým v ragby (rugby union) na hřišti?",
+   "a": [
+    "15",
+    "11",
+    "13",
+    "12"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů má házenkářský tým na hřišti (i s brankářem)?",
+   "a": [
+    "7",
+    "6",
+    "8",
+    "11"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik jamek má standardní golfové hřiště?",
+   "a": [
+    "18",
+    "9",
+    "12",
+    "21"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouho trvá jedna třetina v hokeji?",
+   "a": [
+    "20 minut",
+    "15 minut",
+    "25 minut",
+    "30 minut"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouho trvá jeden poločas fotbalu?",
+   "a": [
+    "45 minut",
+    "40 minut",
+    "50 minut",
+    "30 minut"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik kol má profesionální boxerský zápas o titul?",
+   "a": [
+    "12",
+    "10",
+    "15",
+    "8"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém městě se hraje Roland Garros?",
+   "a": [
+    "V Paříži",
+    "V Londýně",
+    "V Melbourne",
+    "V New Yorku"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Na jakém povrchu se hraje Wimbledon?",
+   "a": [
+    "Na trávě",
+    "Na antuce",
+    "Na tvrdém povrchu",
+    "Na koberci"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Na jakém povrchu se hraje Roland Garros?",
+   "a": [
+    "Na antuce",
+    "Na trávě",
+    "Na tvrdém povrchu",
+    "Na koberci"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu se hraje o Stanley Cup?",
+   "a": [
+    "V ledním hokeji",
+    "V basketbalu",
+    "V americkém fotbale",
+    "V baseballu"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu proslul Michael Jordan?",
+   "a": [
+    "V basketbalu",
+    "V americkém fotbale",
+    "V golfu",
+    "V tenise"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve které disciplíně byl mistrem světa Roman Šebrle?",
+   "a": [
+    "V desetiboji",
+    "Ve skoku o tyči",
+    "V sedmiboji",
+    "V běhu na 400 m"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "V jaké disciplíně získala Barbora Špotáková olympijské zlato?",
+   "a": [
+    "V hodu oštěpem",
+    "Ve vrhu koulí",
+    "Ve skoku do dálky",
+    "V hodu diskem"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu získala olympijské medaile Martina Sáblíková?",
+   "a": [
+    "V rychlobruslení",
+    "V biatlonu",
+    "V běhu na lyžích",
+    "V krasobruslení"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu závodila Kateřina Neumannová?",
+   "a": [
+    "V běhu na lyžích",
+    "V biatlonu",
+    "Ve sjezdu",
+    "V rychlobruslení"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouhý je čistý hrací čas basketbalu podle pravidel FIBA?",
+   "a": [
+    "40 minut",
+    "48 minut",
+    "60 minut",
+    "36 minut"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouhý je jeden okruh standardního atletického oválu?",
+   "a": [
+    "400 m",
+    "200 m",
+    "300 m",
+    "500 m"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik kuželek se staví v bowlingu?",
+   "a": [
+    "10",
+    "9",
+    "12",
+    "8"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jaký je nejvyšší možný výsledek jedné hry v bowlingu?",
+   "a": [
+    "300",
+    "200",
+    "250",
+    "360"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak se v hokeji říká vhazování puku?",
+   "a": [
+    "Buly",
+    "Podání",
+    "Výkop",
+    "Nahození"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jakou barvu má dres vedoucího jezdce Tour de France?",
+   "a": [
+    "Žlutou",
+    "Zelenou",
+    "Růžovou",
+    "Puntíkovanou"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jakou barvu má dres vedoucího jezdce Giro d'Italia?",
+   "a": [
+    "Růžovou",
+    "Žlutou",
+    "Červenou",
+    "Modrou"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kdo vstřelil jediný gól finále olympijského turnaje v Naganu 1998?",
+   "a": [
+    "Petr Svoboda",
+    "Robert Reichel",
+    "Jaromír Jágr",
+    "Martin Straka"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kdo chytal za Česko na olympiádě v Naganu 1998?",
+   "a": [
+    "Dominik Hašek",
+    "Roman Čechmánek",
+    "Milan Hnilička",
+    "Tomáš Vokoun"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém roce získal Pavel Nedvěd Zlatý míč?",
+   "a": [
+    "2003",
+    "2001",
+    "2005",
+    "1999"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém roce získal Josef Masopust Zlatý míč?",
+   "a": [
+    "1962",
+    "1958",
+    "1966",
+    "1970"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik grandslamových titulů ve dvouhře vyhrál Ivan Lendl?",
+   "a": [
+    "8",
+    "6",
+    "10",
+    "4"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Která Češka vyhrála Wimbledon v roce 2023?",
+   "a": [
+    "Markéta Vondroušová",
+    "Barbora Krejčíková",
+    "Karolína Plíšková",
+    "Petra Kvitová"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů má kriketový tým?",
+   "a": [
+    "11",
+    "9",
+    "10",
+    "13"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém bojovém sportu se zápas vyhrává chvatem na „ippon“ a cvičí se v kimonu?",
+   "a": [
+    "V judu",
+    "V boxu",
+    "V šermu",
+    "V řecko-římském zápase"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Jak se ve formuli 1 říká první startovní pozici?",
+   "a": [
+    "Pole position",
+    "Grid zero",
+    "Front lane",
+    "Prime spot"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Co je Velká pardubická?",
+   "a": [
+    "Dostih",
+    "Cyklistický závod",
+    "Maraton",
+    "Veslařský závod"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "V jaké výšce visí volejbalová síť pro muže?",
+   "a": [
+    "2,43 m",
+    "2,24 m",
+    "2,55 m",
+    "2,35 m"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Co znamená zkratka NHL?",
+   "a": [
+    "National Hockey League",
+    "North Hockey League",
+    "National Hockey Liga",
+    "New Hockey League"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kde se konaly zimní olympijské hry 2022?",
+   "a": [
+    "V Pekingu",
+    "V Soči",
+    "V Pchjongčchangu",
+    "V Miláně"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kde se konaly zimní olympijské hry 2026?",
+   "a": [
+    "V Miláně a Cortině d'Ampezzo",
+    "V Turíně a Sestriere",
+    "V Innsbrucku a Seefeldu",
+    "V Salcburku a Kitzbühelu"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém městě se budou konat letní olympijské hry 2028?",
+   "a": [
+    "V Los Angeles",
+    "V Brisbane",
+    "V Paříži",
+    "V Madridu"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu závodila Gabriela Koukalová?",
+   "a": [
+    "V biatlonu",
+    "V rychlobruslení",
+    "Ve skocích na lyžích",
+    "Ve snowboardingu"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik hráčů má tým v pozemním hokeji na hřišti?",
+   "a": [
+    "11",
+    "6",
+    "9",
+    "7"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Bídníky?",
+   "a": [
+    "Victor Hugo",
+    "Alexandre Dumas",
+    "Honoré de Balzac",
+    "Émile Zola"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Tři mušketýry?",
+   "a": [
+    "Alexandre Dumas",
+    "Victor Hugo",
+    "Jules Verne",
+    "Gustave Flaubert"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Dvacet tisíc mil pod mořem?",
+   "a": [
+    "Jules Verne",
+    "H. G. Wells",
+    "Daniel Defoe",
+    "Arthur C. Clarke"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Robinsona Crusoe?",
+   "a": [
+    "Daniel Defoe",
+    "Jonathan Swift",
+    "Robert L. Stevenson",
+    "Walter Scott"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Ostrov pokladů?",
+   "a": [
+    "Robert Louis Stevenson",
+    "Daniel Defoe",
+    "Jack London",
+    "Mark Twain"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Dobrodružství Toma Sawyera?",
+   "a": [
+    "Mark Twain",
+    "Jack London",
+    "Charles Dickens",
+    "Herman Melville"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Vojnu a mír?",
+   "a": [
+    "Lev Nikolajevič Tolstoj",
+    "Fjodor M. Dostojevskij",
+    "Anton P. Čechov",
+    "Alexandr S. Puškin"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Zločin a trest?",
+   "a": [
+    "Fjodor M. Dostojevskij",
+    "Lev N. Tolstoj",
+    "Nikolaj V. Gogol",
+    "Ivan S. Turgeněv"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal román 1984?",
+   "a": [
+    "George Orwell",
+    "Aldous Huxley",
+    "Ray Bradbury",
+    "H. G. Wells"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo stvořil detektiva Sherlocka Holmese?",
+   "a": [
+    "Arthur Conan Doyle",
+    "Agatha Christie",
+    "Edgar Allan Poe",
+    "Raymond Chandler"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo stvořil detektiva Hercula Poirota?",
+   "a": [
+    "Agatha Christie",
+    "Arthur Conan Doyle",
+    "Georges Simenon",
+    "Dorothy L. Sayersová"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Dona Quijota?",
+   "a": [
+    "Miguel de Cervantes",
+    "Lope de Vega",
+    "Federico García Lorca",
+    "Gabriel García Márquez"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Božskou komedii?",
+   "a": [
+    "Dante Alighieri",
+    "Giovanni Boccaccio",
+    "Francesco Petrarca",
+    "Niccolò Machiavelli"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo vymaloval strop Sixtinské kaple?",
+   "a": [
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Raffael",
+    "Tizian"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo namaloval obraz Výkřik?",
+   "a": [
+    "Edvard Munch",
+    "Gustav Klimt",
+    "Egon Schiele",
+    "Vincent van Gogh"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo namaloval zlatý obraz Polibek?",
+   "a": [
+    "Gustav Klimt",
+    "Egon Schiele",
+    "Alfons Mucha",
+    "Edvard Munch"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Který český malíř proslul secesními plakáty pro Sarah Bernhardtovou?",
+   "a": [
+    "Alfons Mucha",
+    "František Kupka",
+    "Josef Lada",
+    "Mikoláš Aleš"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo namaloval Guernicu?",
+   "a": [
+    "Pablo Picasso",
+    "Salvador Dalí",
+    "Joan Miró",
+    "Francisco Goya"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Který malíř je známý obrazem s roztékajícími se hodinami?",
+   "a": [
+    "Salvador Dalí",
+    "René Magritte",
+    "Pablo Picasso",
+    "Max Ernst"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil Čtvero ročních dob?",
+   "a": [
+    "Antonio Vivaldi",
+    "J. S. Bach",
+    "W. A. Mozart",
+    "G. F. Händel"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil balet Labutí jezero?",
+   "a": [
+    "Petr Iljič Čajkovskij",
+    "Sergej Prokofjev",
+    "Igor Stravinskij",
+    "Nikolaj Rimskij-Korsakov"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Ve které skladbě zazní Óda na radost?",
+   "a": [
+    "V Beethovenově 9. symfonii",
+    "V Mozartově Requiem",
+    "V Dvořákově Novosvětské",
+    "V Händelově Mesiáši"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil operu Její pastorkyňa?",
+   "a": [
+    "Leoš Janáček",
+    "Bedřich Smetana",
+    "Antonín Dvořák",
+    "Bohuslav Martinů"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Ze kterého města pocházeli Beatles?",
+   "a": [
+    "Z Liverpoolu",
+    "Z Londýna",
+    "Z Manchesteru",
+    "Z Birminghamu"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo nazpíval album Thriller?",
+   "a": [
+    "Michael Jackson",
+    "Prince",
+    "Stevie Wonder",
+    "Lionel Richie"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Komu se přezdívá Král rock'n'rollu?",
+   "a": [
+    "Elvisu Presleymu",
+    "Chucku Berrymu",
+    "Little Richardovi",
+    "Jerrymu Lee Lewisovi"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Který zpěvák získal nejvíc Zlatých slavíků?",
+   "a": [
+    "Karel Gott",
+    "Waldemar Matuška",
+    "Karel Černoch",
+    "Václav Neckář"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Který film získal v roce 1998 rekordních 11 Oscarů?",
+   "a": [
+    "Titanic",
+    "Forrest Gump",
+    "Gladiátor",
+    "Schindlerův seznam"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo režíroval film Pelíšky?",
+   "a": [
+    "Jan Hřebejk",
+    "Jan Svěrák",
+    "Jiří Menzel",
+    "Petr Zelenka"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo režíroval film Obecná škola?",
+   "a": [
+    "Jan Svěrák",
+    "Jan Hřebejk",
+    "Zdeněk Svěrák",
+    "Jiří Menzel"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo režíroval oscarové Ostře sledované vlaky?",
+   "a": [
+    "Jiří Menzel",
+    "Miloš Forman",
+    "Věra Chytilová",
+    "Jan Němec"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Ve které pohádce hraje Libuše Šafránková Popelku?",
+   "a": [
+    "Tři oříšky pro Popelku",
+    "Princezna se zlatou hvězdou",
+    "Pyšná princezna",
+    "S čerty nejsou žerty"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal pohádku Malá mořská víla?",
+   "a": [
+    "Hans Christian Andersen",
+    "Bratři Grimmové",
+    "Charles Perrault",
+    "Karel Jaromír Erben"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Alenku v říši divů?",
+   "a": [
+    "Lewis Carroll",
+    "J. M. Barrie",
+    "A. A. Milne",
+    "Roald Dahl"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Petra Pana?",
+   "a": [
+    "J. M. Barrie",
+    "Lewis Carroll",
+    "A. A. Milne",
+    "Kenneth Grahame"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Medvídka Pú?",
+   "a": [
+    "A. A. Milne",
+    "Beatrix Potterová",
+    "J. M. Barrie",
+    "Roald Dahl"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Karlíka a továrnu na čokoládu?",
+   "a": [
+    "Roald Dahl",
+    "Lewis Carroll",
+    "Astrid Lindgrenová",
+    "J. K. Rowlingová"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Která švédská spisovatelka napsala Pipi Dlouhou punčochu?",
+   "a": [
+    "Astrid Lindgrenová",
+    "Selma Lagerlöfová",
+    "Tove Janssonová",
+    "Maj Sjöwallová"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Jak se jmenuje nástroj s pedály a píšťalami, který bývá v kostele?",
+   "a": [
+    "Varhany",
+    "Harfa",
+    "Cembalo",
+    "Klavír"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik strun mají housle?",
+   "a": [
+    "4",
+    "5",
+    "6",
+    "3"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal Fausta?",
+   "a": [
+    "J. W. Goethe",
+    "Friedrich Schiller",
+    "Thomas Mann",
+    "Heinrich Heine"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Jak se jmenuje dánský princ ze Shakespearovy tragédie?",
+   "a": [
+    "Hamlet",
+    "Macbeth",
+    "Othello",
+    "Lear"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém městě stojí Michelangelův David?",
+   "a": [
+    "Ve Florencii",
+    "V Římě",
+    "V Benátkách",
+    "V Miláně"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Která kapela vydala album Abbey Road?",
+   "a": [
+    "The Beatles",
+    "Queen",
+    "The Rolling Stones",
+    "Pink Floyd"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo ilustroval Osudy dobrého vojáka Švejka?",
+   "a": [
+    "Josef Lada",
+    "Jiří Trnka",
+    "Zdeněk Miler",
+    "Adolf Born"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází sýr feta?",
+   "a": [
+    "Z Řecka",
+    "Z Itálie",
+    "Z Turecka",
+    "Z Bulharska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází parmazán?",
+   "a": [
+    "Z Itálie",
+    "Z Francie",
+    "Ze Švýcarska",
+    "Ze Španělska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází ementál?",
+   "a": [
+    "Ze Švýcarska",
+    "Z Nizozemska",
+    "Z Rakouska",
+    "Z Německa"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází gouda?",
+   "a": [
+    "Z Nizozemska",
+    "Z Belgie",
+    "Z Dánska",
+    "Z Německa"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Z čeho se vyrábí marcipán?",
+   "a": [
+    "Z mandlí",
+    "Z lískových ořechů",
+    "Z kokosu",
+    "Z arašídů"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které obilniny se v Česku nejčastěji dělá slad na pivo?",
+   "a": [
+    "Z ječmene",
+    "Z kukuřice",
+    "Z rýže",
+    "Z ovsa"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jaké ovoce patří na pizzu Hawaii?",
+   "a": [
+    "Ananas",
+    "Mango",
+    "Banán",
+    "Papája"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jak se jmenuje japonský zelený čaj v prášku?",
+   "a": [
+    "Matcha",
+    "Sencha",
+    "Oolong",
+    "Rooibos"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Z čeho se vaří polenta?",
+   "a": [
+    "Z kukuřice",
+    "Z pšenice",
+    "Z rýže",
+    "Z pohanky"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází kimči?",
+   "a": [
+    "Z Koreje",
+    "Z Japonska",
+    "Z Číny",
+    "Z Vietnamu"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Z čeho se dělá tzatziki?",
+   "a": [
+    "Z jogurtu, okurky a česneku",
+    "Ze sýra a rajčat",
+    "Z avokáda a limetky",
+    "Z cizrny a sezamu"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jak se jmenuje studená španělská polévka?",
+   "a": [
+    "Gazpacho",
+    "Minestrone",
+    "Boršč",
+    "Bouillabaisse"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Co je hlavní zeleninou boršče?",
+   "a": [
+    "Červená řepa",
+    "Zelí",
+    "Mrkev",
+    "Rajče"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik kusů je tucet?",
+   "a": [
+    "12",
+    "10",
+    "20",
+    "15"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik kusů je kopa?",
+   "a": [
+    "60",
+    "12",
+    "100",
+    "50"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik dní má únor v nepřestupném roce?",
+   "a": [
+    "28",
+    "29",
+    "30",
+    "27"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jak se říká 25. výročí svatby?",
+   "a": [
+    "Stříbrná svatba",
+    "Zlatá svatba",
+    "Diamantová svatba",
+    "Porcelánová svatba"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jak se říká 50. výročí svatby?",
+   "a": [
+    "Zlatá svatba",
+    "Stříbrná svatba",
+    "Diamantová svatba",
+    "Rubínová svatba"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je římské X?",
+   "a": [
+    "10",
+    "5",
+    "50",
+    "100"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je římské L?",
+   "a": [
+    "50",
+    "100",
+    "5",
+    "500"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je římské M?",
+   "a": [
+    "1000",
+    "500",
+    "100",
+    "5000"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik stěn má krychle?",
+   "a": [
+    "6",
+    "4",
+    "8",
+    "12"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik hran má krychle?",
+   "a": [
+    "12",
+    "6",
+    "8",
+    "24"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Který den je Štědrý den?",
+   "a": [
+    "24. prosince",
+    "25. prosince",
+    "26. prosince",
+    "23. prosince"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Co je na vlajce Kanady?",
+   "a": [
+    "Javorový list",
+    "Medvěd",
+    "Los",
+    "Orel"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Co je na vlajce Japonska?",
+   "a": [
+    "Červený kruh",
+    "Modrá hvězda",
+    "Zelený trojúhelník",
+    "Žlutý půlměsíc"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik hvězd je na vlajce USA?",
+   "a": [
+    "50",
+    "13",
+    "48",
+    "52"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik hvězd je na vlajce Evropské unie?",
+   "a": [
+    "12",
+    "27",
+    "15",
+    "10"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik pruhů je na vlajce USA?",
+   "a": [
+    "13",
+    "50",
+    "7",
+    "12"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Která šachová figurka táhne „do L“?",
+   "a": [
+    "Jezdec",
+    "Střelec",
+    "Věž",
+    "Dáma"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik figurek má každý hráč na začátku šachové partie?",
+   "a": [
+    "16",
+    "12",
+    "18",
+    "20"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ve které karetní hře se snažíte nasbírat 21?",
+   "a": [
+    "Oko bere",
+    "Prší",
+    "Žolíky",
+    "Kanasta"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik karet má mariášový balíček?",
+   "a": [
+    "32",
+    "52",
+    "36",
+    "24"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 15 % z 200?",
+   "a": [
+    "30",
+    "15",
+    "20",
+    "35"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je druhá odmocnina ze 144?",
+   "a": [
+    "12",
+    "14",
+    "11",
+    "16"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 7 × 8?",
+   "a": [
+    "56",
+    "54",
+    "63",
+    "48"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik sekund má hodina?",
+   "a": [
+    "3600",
+    "360",
+    "6000",
+    "1440"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik minut má den?",
+   "a": [
+    "1440",
+    "3600",
+    "1240",
+    "2400"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jaké znamení zvěrokruhu má člověk narozený 1. ledna?",
+   "a": [
+    "Kozoroh",
+    "Vodnář",
+    "Střelec",
+    "Ryby"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Který měsíc se v angličtině jmenuje podle Julia Caesara?",
+   "a": [
+    "Červenec",
+    "Červen",
+    "Srpen",
+    "Květen"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází Lego?",
+   "a": [
+    "Z Dánska",
+    "Ze Švédska",
+    "Z Německa",
+    "Z Nizozemska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází IKEA?",
+   "a": [
+    "Ze Švédska",
+    "Z Norska",
+    "Z Dánska",
+    "Z Finska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází firma Nokia?",
+   "a": [
+    "Z Finska",
+    "Ze Švédska",
+    "Z Norska",
+    "Z Japonska"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze které země pochází Samsung?",
+   "a": [
+    "Z Jižní Koreje",
+    "Z Japonska",
+    "Z Číny",
+    "Z Tchaj-wanu"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ve které zemi vznikla Kofola?",
+   "a": [
+    "V Československu",
+    "V Polsku",
+    "V Maďarsku",
+    "V Rakousku"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jaké pečivo se tradičně peče na Vánoce ve tvaru spleteného copu?",
+   "a": [
+    "Vánočka",
+    "Mazanec",
+    "Bábovka",
+    "Štola"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Co se v Česku tradičně peče na Velikonoce?",
+   "a": [
+    "Mazanec",
+    "Vánočka",
+    "Linecké",
+    "Vanilkové rohlíčky"
+   ]
+  }
+ ],
+ "estimate": [
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je Mount Everest?",
+   "n": 8849,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak dlouhý je zemský rovník?",
+   "n": 40075,
+   "u": "km"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak hluboké je jezero Bajkal v nejhlubším místě?",
+   "n": 1642,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je nejvyšší vodopád světa – Salto Ángel?",
+   "n": 979,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak dlouhý je Dunaj?",
+   "n": 2850,
+   "u": "km"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaká je vzdálenost Praha – Brno vzdušnou čarou?",
+   "n": 185,
+   "u": "km"
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik nezávislých států leží v Africe?",
+   "n": 54,
+   "u": "států"
+  },
+  {
+   "c": "zemepis",
+   "q": "S kolika státy sousedí Německo?",
+   "n": 9,
+   "u": "států"
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik časových pásem má Rusko?",
+   "n": 11,
+   "u": "pásem"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je Mont Blanc?",
+   "n": 4806,
+   "u": "m"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce dobyli Osmané Konstantinopol?",
+   "n": 1453,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce přistálo Apollo 11 na Měsíci?",
+   "n": 1969,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce proběhla bitva u Hastingsu?",
+   "n": 1066,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byla dokončena Eiffelova věž?",
+   "n": 1889,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce vyhlásily USA nezávislost?",
+   "n": 1776,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Kolik let ve skutečnosti trvala stoletá válka?",
+   "n": 116,
+   "u": "let"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce zanikla Západořímská říše?",
+   "n": 476,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce doplul Kolumbus do Ameriky?",
+   "n": 1492,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byl Karel Veliký korunován císařem?",
+   "n": 800,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce se potopil Titanic?",
+   "n": 1912,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Jak vysoká je Sněžka?",
+   "n": 1603,
+   "u": "m n. m."
+  },
+  {
+   "c": "cesko",
+   "q": "Jakou rozlohu má Česko?",
+   "n": 78871,
+   "u": "km²"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce byla založena Univerzita Karlova?",
+   "n": 1348,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Jak dlouhá je Vltava?",
+   "n": 430,
+   "u": "km"
+  },
+  {
+   "c": "cesko",
+   "q": "Jak dlouhý je Karlův most?",
+   "n": 516,
+   "u": "m"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce začala stavba katedrály sv. Víta?",
+   "n": 1344,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Jak vysoký je Ještěd?",
+   "n": 1012,
+   "u": "m n. m."
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce se narodil T. G. Masaryk?",
+   "n": 1850,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce se rozdělilo Československo?",
+   "n": 1993,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Jak vysoká je Petřínská rozhledna?",
+   "n": 63.5,
+   "u": "m"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik kostí má dospělý člověk?",
+   "n": 206,
+   "u": "kostí"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik zubů má dospělý člověk (i se zuby moudrosti)?",
+   "n": 32,
+   "u": "zubů"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik měsíců trvá březost slonice?",
+   "n": 22,
+   "u": "měsíců"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik chromozomů má člověk v běžné tělní buňce?",
+   "n": 46,
+   "u": "chromozomů"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik krčních obratlů má žirafa?",
+   "n": 7,
+   "u": "obratlů"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik procent zemského povrchu pokrývá voda?",
+   "n": 71,
+   "u": "%"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik očí má většina pavouků?",
+   "n": 8,
+   "u": "očí"
+  },
+  {
+   "c": "priroda",
+   "q": "Z kolika oddílů se skládá žaludek krávy?",
+   "n": 4,
+   "u": "oddílů"
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je průměrná vzdálenost Země – Měsíc?",
+   "n": 384400,
+   "u": "km"
+  },
+  {
+   "c": "veda",
+   "q": "Jak rychle se šíří světlo ve vakuu?",
+   "n": 299792,
+   "u": "km/s"
+  },
+  {
+   "c": "veda",
+   "q": "Kolik °C odpovídá absolutní nule?",
+   "n": -273.15,
+   "u": "°C"
+  },
+  {
+   "c": "veda",
+   "q": "Kolik chemických prvků má dnes periodická tabulka?",
+   "n": 118,
+   "u": "prvků"
+  },
+  {
+   "c": "veda",
+   "q": "Jak daleko je Země od Slunce (v milionech km)?",
+   "n": 150,
+   "u": "mil. km"
+  },
+  {
+   "c": "veda",
+   "q": "Ve kterém roce byl představen první iPhone?",
+   "n": 2007,
+   "u": "rok"
+  },
+  {
+   "c": "veda",
+   "q": "Při jaké teplotě taje železo?",
+   "n": 1538,
+   "u": "°C"
+  },
+  {
+   "c": "veda",
+   "q": "Ve kterém roce vypustil SSSR první umělou družici Sputnik?",
+   "n": 1957,
+   "u": "rok"
+  },
+  {
+   "c": "veda",
+   "q": "Jaké je protonové číslo zlata?",
+   "n": 79,
+   "u": ""
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouhý je maraton v metrech?",
+   "n": 42195,
+   "u": "m"
+  },
+  {
+   "c": "sport",
+   "q": "Jaký je světový rekord Jana Železného v hodu oštěpem?",
+   "n": 98.48,
+   "u": "m"
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém roce se hrálo první mistrovství světa ve fotbale?",
+   "n": 1930,
+   "u": "rok"
+  },
+  {
+   "c": "sport",
+   "q": "V jaké výšce visí basketbalový koš?",
+   "n": 305,
+   "u": "cm"
+  },
+  {
+   "c": "sport",
+   "q": "Jak široká je fotbalová branka?",
+   "n": 732,
+   "u": "cm"
+  },
+  {
+   "c": "sport",
+   "q": "Kolik gólů dal Jaromír Jágr v základní části NHL?",
+   "n": 766,
+   "u": "gólů"
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém roce se konaly první zimní olympijské hry?",
+   "n": 1924,
+   "u": "rok"
+  },
+  {
+   "c": "sport",
+   "q": "Jaký je světový rekord Usaina Bolta na 100 m?",
+   "n": 9.58,
+   "u": "s"
+  },
+  {
+   "c": "sport",
+   "q": "Jak vysoká je tenisová síť uprostřed kurtu?",
+   "n": 91.4,
+   "u": "cm"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce měla premiéru Prodaná nevěsta?",
+   "n": 1866,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce se narodil W. A. Mozart?",
+   "n": 1756,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vyšla první kniha o Harrym Potterovi?",
+   "n": 1997,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce přišel do kin film Pelíšky?",
+   "n": 1999,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce měla premiéru Čapkova hra R.U.R.?",
+   "n": 1921,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce se poprvé otevřelo Národní divadlo?",
+   "n": 1881,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce se narodil William Shakespeare?",
+   "n": 1564,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce zemřel Ludwig van Beethoven?",
+   "n": 1827,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik Oscarů za režii získal Miloš Forman?",
+   "n": 2,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik sekund má jeden den?",
+   "n": 86400,
+   "u": "s"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik hodin má týden?",
+   "n": 168,
+   "u": "h"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 17 × 23?",
+   "n": 391,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik minut má týden?",
+   "n": 10080,
+   "u": "min"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 2 na desátou?",
+   "n": 1024,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik barevných čtverečků má Rubikova kostka 3×3?",
+   "n": 54,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik ok je na hrací kostce dohromady?",
+   "n": 21,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Ve kterém roce vznikla Coca-Cola?",
+   "n": 1886,
+   "u": "rok"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 25 × 25?",
+   "n": 625,
+   "u": ""
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoké je Kilimandžáro?",
+   "n": 5895,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoká je Aconcagua?",
+   "n": 6961,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je Matterhorn?",
+   "n": 4478,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je Gerlachovský štít?",
+   "n": 2655,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je Großglockner?",
+   "n": 3798,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je mrakodrap Burdž Chalífa?",
+   "n": 828,
+   "u": "m"
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik spolkových zemí má Německo?",
+   "n": 16,
+   "u": ""
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik spolkových zemí má Rakousko?",
+   "n": 9,
+   "u": ""
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik kantonů má Švýcarsko?",
+   "n": 26,
+   "u": ""
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik států má Austrálie (bez teritorií)?",
+   "n": 6,
+   "u": ""
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik nezávislých států leží v Jižní Americe?",
+   "n": 12,
+   "u": ""
+  },
+  {
+   "c": "zemepis",
+   "q": "Kolik států je v Evropské unii?",
+   "n": 27,
+   "u": ""
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak dlouhý je Panamský průplav?",
+   "n": 82,
+   "u": "km"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak dlouhý je Rýn?",
+   "n": 1233,
+   "u": "km"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jakou rozlohu má Slovensko?",
+   "n": 49035,
+   "u": "km²"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jakou rozlohu má Vatikán?",
+   "n": 0.44,
+   "u": "km²"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaká je nejnižší teplota naměřená na Zemi (stanice Vostok)?",
+   "n": -89.2,
+   "u": "°C"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaká je vzdálenost Praha – Bratislava vzdušnou čarou?",
+   "n": 290,
+   "u": "km"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoká je hora Denali?",
+   "n": 6190,
+   "u": "m"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce zničila sopka Vesuv Pompeje?",
+   "n": 79,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce si Bell patentoval telefon?",
+   "n": 1876,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce proběhla bitva u Waterloo?",
+   "n": 1815,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byla podepsána Magna Charta?",
+   "n": 1215,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Kolik let vládla Marie Terezie?",
+   "n": 40,
+   "u": "let"
+  },
+  {
+   "c": "historie",
+   "q": "Kolik let vládla britská královna Alžběta II.?",
+   "n": 70,
+   "u": "let"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce se vrátila Magalhãesova výprava z cesty kolem světa?",
+   "n": 1522,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce poprvé vzlétli bratři Wrightové?",
+   "n": 1903,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce vzniklo Rakousko-Uhersko?",
+   "n": 1867,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byl podle tradice založen Řím? (př. n. l.)",
+   "n": 753,
+   "u": "př. n. l."
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce zrušily USA otroctví 13. dodatkem ústavy?",
+   "n": 1865,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce přeletěl Charles Lindbergh sám Atlantik?",
+   "n": 1927,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce skončila třicetiletá válka?",
+   "n": 1648,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce začala stoletá válka?",
+   "n": 1337,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce zemřel Alexandr Veliký? (př. n. l.)",
+   "n": 323,
+   "u": "př. n. l."
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byl zavražděn Julius Caesar? (př. n. l.)",
+   "n": 44,
+   "u": "př. n. l."
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce byl upálen Jan Hus?",
+   "n": 1415,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce proběhla bitva u Lipan?",
+   "n": 1434,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce přišli na Velkou Moravu Cyril a Metoděj?",
+   "n": 863,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce vstoupilo Česko do NATO?",
+   "n": 1999,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce zemřel Karel IV.?",
+   "n": 1378,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Jak vysoký je Praděd?",
+   "n": 1491,
+   "u": "m n. m."
+  },
+  {
+   "c": "cesko",
+   "q": "Jak vysoká je Lysá hora?",
+   "n": 1323,
+   "u": "m n. m."
+  },
+  {
+   "c": "cesko",
+   "q": "Jak vysoký je Říp?",
+   "n": 456,
+   "u": "m n. m."
+  },
+  {
+   "c": "cesko",
+   "q": "Jak vysoký je Žižkovský vysílač?",
+   "n": 216,
+   "u": "m"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce bylo založeno Národní muzeum?",
+   "n": 1818,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce vzniklo Československo?",
+   "n": 1918,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce vtrhla do Československa vojska Varšavské smlouvy?",
+   "n": 1968,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce se otevřelo pražské metro?",
+   "n": 1974,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Jakou rozlohu má Praha?",
+   "n": 496,
+   "u": "km²"
+  },
+  {
+   "c": "cesko",
+   "q": "Jakou rozlohu má vodní nádrž Lipno?",
+   "n": 48.7,
+   "u": "km²"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce proběhla sametová revoluce?",
+   "n": 1989,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Jak hluboká je propast Macocha?",
+   "n": 138.5,
+   "u": "m"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce byl korunován Karel IV. českým králem?",
+   "n": 1347,
+   "u": "rok"
+  },
+  {
+   "c": "priroda",
+   "q": "Jak dlouhý může být plejtvák obrovský?",
+   "n": 30,
+   "u": "m"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik litrů krve má zhruba dospělý člověk?",
+   "n": 5,
+   "u": "l"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik zubů má mléčný chrup?",
+   "n": 20,
+   "u": "zubů"
+  },
+  {
+   "c": "priroda",
+   "q": "Jak vysoký je nejvyšší známý strom světa (sekvoj Hyperion)?",
+   "n": 116,
+   "u": "m"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik žeber má člověk?",
+   "n": 24,
+   "u": "žeber"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik obratlů má lidská páteř?",
+   "n": 33,
+   "u": "obratlů"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik dní trvá zhruba březost kočky?",
+   "n": 65,
+   "u": "dní"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik váží zhruba pštrosí vejce?",
+   "n": 1400,
+   "u": "g"
+  },
+  {
+   "c": "priroda",
+   "q": "Jakou rychlostí dokáže běžet gepard?",
+   "n": 110,
+   "u": "km/h"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik nohou má pavouk a moucha dohromady?",
+   "n": 14,
+   "u": "nohou"
+  },
+  {
+   "c": "priroda",
+   "q": "Jaká je normální teplota lidského těla?",
+   "n": 36.6,
+   "u": "°C"
+  },
+  {
+   "c": "veda",
+   "q": "Při kolika stupních Fahrenheita vře voda?",
+   "n": 212,
+   "u": "°F"
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je průměrná teplota na povrchu Venuše?",
+   "n": 465,
+   "u": "°C"
+  },
+  {
+   "c": "veda",
+   "q": "Jaký je průměr Země?",
+   "n": 12742,
+   "u": "km"
+  },
+  {
+   "c": "veda",
+   "q": "Jaký je průměr Měsíce?",
+   "n": 3474,
+   "u": "km"
+  },
+  {
+   "c": "veda",
+   "q": "Kolik dní trvá Marsu jeden oběh kolem Slunce?",
+   "n": 687,
+   "u": "dní"
+  },
+  {
+   "c": "veda",
+   "q": "Ve kterém roce letěl do vesmíru Jurij Gagarin?",
+   "n": 1961,
+   "u": "rok"
+  },
+  {
+   "c": "veda",
+   "q": "Ve kterém roce vznikla firma Google?",
+   "n": 1998,
+   "u": "rok"
+  },
+  {
+   "c": "veda",
+   "q": "Ve kterém roce vznikla firma Microsoft?",
+   "n": 1975,
+   "u": "rok"
+  },
+  {
+   "c": "veda",
+   "q": "Kolik metrů má jedna míle?",
+   "n": 1609,
+   "u": "m"
+  },
+  {
+   "c": "veda",
+   "q": "Kolik centimetrů má jeden palec (inch)?",
+   "n": 2.54,
+   "u": "cm"
+  },
+  {
+   "c": "veda",
+   "q": "Při jaké teplotě vře kapalný dusík?",
+   "n": -196,
+   "u": "°C"
+  },
+  {
+   "c": "veda",
+   "q": "Při jaké teplotě taje wolfram?",
+   "n": 3422,
+   "u": "°C"
+  },
+  {
+   "c": "veda",
+   "q": "Jak rychle se šíří zvuk ve vzduchu (při 20 °C)?",
+   "n": 343,
+   "u": "m/s"
+  },
+  {
+   "c": "veda",
+   "q": "Jaké je tíhové zrychlení na Zemi?",
+   "n": 9.81,
+   "u": "m/s²"
+  },
+  {
+   "c": "veda",
+   "q": "Ve kterém roce přistál na Marsu rover Curiosity?",
+   "n": 2012,
+   "u": "rok"
+  },
+  {
+   "c": "veda",
+   "q": "Jaké je protonové číslo uhlíku?",
+   "n": 6,
+   "u": ""
+  },
+  {
+   "c": "veda",
+   "q": "Jaké je protonové číslo železa?",
+   "n": 26,
+   "u": ""
+  },
+  {
+   "c": "veda",
+   "q": "Kolik bitů má 1 kilobajt (1024 bajtů)?",
+   "n": 8192,
+   "u": "bitů"
+  },
+  {
+   "c": "sport",
+   "q": "Jak vysoká je fotbalová branka?",
+   "n": 244,
+   "u": "cm"
+  },
+  {
+   "c": "sport",
+   "q": "Jaký průměr má basketbalová obruč?",
+   "n": 45,
+   "u": "cm"
+  },
+  {
+   "c": "sport",
+   "q": "Kolik váží atletická koule pro muže?",
+   "n": 7.26,
+   "u": "kg"
+  },
+  {
+   "c": "sport",
+   "q": "Kolik váží oštěp pro muže?",
+   "n": 800,
+   "u": "g"
+  },
+  {
+   "c": "sport",
+   "q": "Jaký je světový rekord ve skoku do výšky (Javier Sotomayor)?",
+   "n": 2.45,
+   "u": "m"
+  },
+  {
+   "c": "sport",
+   "q": "Kolik olympijských medailí celkem získal plavec Michael Phelps?",
+   "n": 28,
+   "u": "medailí"
+  },
+  {
+   "c": "sport",
+   "q": "Kolik zlatých olympijských medailí získal Michael Phelps?",
+   "n": 23,
+   "u": "medailí"
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém roce vznikla NHL?",
+   "n": 1917,
+   "u": "rok"
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém roce se konaly první novodobé olympijské hry?",
+   "n": 1896,
+   "u": "rok"
+  },
+  {
+   "c": "sport",
+   "q": "Jaký průměr má hokejový puk?",
+   "n": 7.62,
+   "u": "cm"
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouhý je tenisový kurt?",
+   "n": 23.77,
+   "u": "m"
+  },
+  {
+   "c": "sport",
+   "q": "Jak vysoká je hokejová branka?",
+   "n": 122,
+   "u": "cm"
+  },
+  {
+   "c": "sport",
+   "q": "Jak široká je hokejová branka?",
+   "n": 183,
+   "u": "cm"
+  },
+  {
+   "c": "sport",
+   "q": "Kolik bodů nasbíral Jaromír Jágr v základní části NHL?",
+   "n": 1921,
+   "u": "bodů"
+  },
+  {
+   "c": "sport",
+   "q": "Jak dlouhá je bowlingová dráha (od čáry přešlapu k první kuželce)?",
+   "n": 18.29,
+   "u": "m"
+  },
+  {
+   "c": "sport",
+   "q": "Kolik grandslamových titulů ve dvouhře vyhrála Martina Navrátilová?",
+   "n": 18,
+   "u": "titulů"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce měla premiéru pohádka Tři oříšky pro Popelku?",
+   "n": 1973,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vyšla Babička Boženy Němcové?",
+   "n": 1855,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vyšel Máchův Máj?",
+   "n": 1836,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce se narodil Karel Gott?",
+   "n": 1939,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vyšlo album Thriller?",
+   "n": 1982,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik symfonií napsal Antonín Dvořák?",
+   "n": 9,
+   "u": ""
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik oper dokončil Bedřich Smetana?",
+   "n": 8,
+   "u": ""
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce přišel do kin film Titanic?",
+   "n": 1997,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce se narodil Leonardo da Vinci?",
+   "n": 1452,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce měla premiéru Dvořákova Rusalka?",
+   "n": 1901,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce zemřel W. A. Mozart?",
+   "n": 1791,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vyšel první díl Pána prstenů?",
+   "n": 1954,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vyšel Orwellův román 1984?",
+   "n": 1949,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vznikl první film s Krtečkem?",
+   "n": 1957,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Kolik knih má hlavní řada o Harrym Potterovi?",
+   "n": 7,
+   "u": ""
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce měl premiéru film Kolja?",
+   "n": 1996,
+   "u": "rok"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 12 × 12?",
+   "n": 144,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 13 × 13?",
+   "n": 169,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 15 % z 840?",
+   "n": 126,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 2 na šestnáctou?",
+   "n": 65536,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 1001 : 7?",
+   "n": 143,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik hodin má nepřestupný rok?",
+   "n": 8760,
+   "u": "h"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik políček má hrací deska Scrabble?",
+   "n": 225,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik kamenů má klasická sada domina (do šestky)?",
+   "n": 28,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik karet má klasický balíček UNO?",
+   "n": 108,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Ve kterém roce vznikla firma Lego?",
+   "n": 1932,
+   "u": "rok"
+  },
+  {
+   "c": "mix",
+   "q": "Ve kterém roce vznikla Kofola?",
+   "n": 1960,
+   "u": "rok"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik litrů má jeden metr krychlový?",
+   "n": 1000,
+   "u": "l"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik metrů čtverečních má jeden ar?",
+   "n": 100,
+   "u": "m²"
+  },
+  {
+   "c": "mix",
+   "q": "Ve kterém roce vynalezl Ernő Rubik svou kostku?",
+   "n": 1974,
+   "u": "rok"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 37 × 3?",
+   "n": 111,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 1234 + 4321?",
+   "n": 5555,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik dní mají dohromady všechny měsíce s 31 dny?",
+   "n": 217,
+   "u": "dní"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 9 × 9 × 9?",
+   "n": 729,
+   "u": ""
+  }
+ ]
 }

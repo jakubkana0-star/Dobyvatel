@@ -27,7 +27,7 @@ input{width:100%;background:#0d1828;border:1px solid var(--line);color:var(--tex
 input:focus{border-color:var(--gold)}
 
 /* ---------- úvod ---------- */
-.home-card,.lobby-card{width:100%;max-width:440px;background:rgba(22,38,63,.92);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.card{width:100%;max-width:440px;background:rgba(22,38,63,.92);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .logo{margin:0;text-align:center;font-size:2.3rem;letter-spacing:.06em;color:var(--gold);text-shadow:0 3px 0 #7a5800}
 .tagline{text-align:center;color:var(--muted);margin:6px 0 4px}
 .avatar-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
@@ -37,8 +37,6 @@ input:focus{border-color:var(--gold)}
 .join-row{display:flex;gap:8px}
 .join-row input{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:700}
 .join-row .btn{flex:none}
-#createBtn{margin-top:20px}
-.coins-home{text-align:center;margin-top:16px;color:var(--gold);font-weight:600}
 
 /* ---------- lobby ---------- */
 .lobby-head{display:flex;justify-content:space-between;align-items:flex-end}
@@ -172,3 +170,98 @@ input:focus{border-color:var(--gold)}
   #map .nm{display:none}
   .players-bar{justify-content:space-between}
 }
+
+/* ---------- v2: účty, menu, obchod ---------- */
+.card.wide{max-width:760px}
+.logo.small{font-size:1.6rem;margin-bottom:10px}
+.loading{text-align:center;font-size:3rem}
+.loading div{font-size:1.1rem;font-weight:700;margin-top:8px}
+.loading small{display:block;font-size:.85rem;color:var(--muted);margin-top:6px}
+.tabs{display:flex;background:#0d1828;border-radius:12px;padding:4px;gap:4px;margin-top:16px}
+.tabs button{flex:1;border:none;background:none;padding:9px 10px;border-radius:9px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:#2a3d5e;color:var(--text)}
+.hint{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+#authBtn{margin-top:16px}
+#guestOpen{display:block;margin:10px auto 0}
+#guestBtn{margin-top:14px}
+.muted{color:var(--muted)}
+
+/* profilovka + rámečky */
+.av{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;line-height:1;flex:none;position:relative;font-size:1.35rem}
+.av.fr-silver{box-shadow:0 0 0 3px #c9d3df,0 0 6px #c9d3df}
+.av.fr-gold{box-shadow:0 0 0 3px #f4c430,0 0 10px rgba(244,196,48,.8)}
+.av.fr-fire{box-shadow:0 0 0 3px #ff5a1f,0 0 12px #ff8c00;animation:fire 1.2s ease-in-out infinite alternate}
+.av.fr-ice{box-shadow:0 0 0 3px #8fe3ff,0 0 12px #4cc9f0}
+.av.fr-neon{box-shadow:0 0 0 3px #39ff14,0 0 14px #39ff14;animation:neon 1.6s ease-in-out infinite}
+.av.fr-rainbow::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ff3b3b,#ffb800,#3bff6b,#2fb8ff,#a43bff,#ff3b3b);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));animation:spin 3s linear infinite;pointer-events:none}
+@keyframes fire{to{box-shadow:0 0 0 3px #ffb800,0 0 18px #ff3b00}}
+@keyframes neon{50%{box-shadow:0 0 0 3px #39ff14,0 0 4px #39ff14}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ptitle{display:inline-block;font-size:.72rem;font-weight:700;color:#2a1d00;background:linear-gradient(180deg,#f7d046,#e0a91a);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+
+/* menu */
+.profile{display:flex;align-items:center;gap:14px;background:#0d1828;border-radius:16px;padding:14px;margin-bottom:16px}
+.profile .av{font-size:2rem}
+.pinfo{flex:1;min-width:0}
+.pinfo .ptitle{margin-left:0;margin-top:4px}
+.pname{font-weight:800;font-size:1.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pstats{color:var(--muted);font-size:.8rem;margin-top:4px}
+.coins-pill{background:#2a2410;border:1px solid #6b5512;color:var(--gold);font-weight:800;border-radius:99px;padding:6px 12px;white-space:nowrap}
+.coins-pill.big{font-size:1.05rem}
+#menu .join-row{margin-top:12px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.tile{background:#0d1828;border:1px solid var(--line);border-radius:14px;padding:14px 6px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tile span{font-size:1.8rem}
+.tile:hover{border-color:var(--gold)}
+#logoutBtn{display:block;margin:14px auto 0}
+
+/* obchod */
+.shop-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shop-head .tabs{margin:0;flex:1;max-width:320px}
+.shop-head h2{margin:0;font-size:1.3rem}
+.shop-preview{display:flex;align-items:center;gap:14px;background:#0d1828;border-radius:16px;padding:14px;margin:14px 0}
+.shop-preview .av{font-size:2rem}
+.shop-preview>div:nth-child(2){flex:1}
+.castle-prev{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.9rem}
+#slotChips{margin-bottom:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.item{background:#0d1828;border:2px solid var(--line);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.item:hover{border-color:#5a77a3}
+.item.on{border-color:var(--gold);background:#22314b}
+.item.poor{opacity:.55}
+.prev{height:64px;display:grid;place-items:center}
+.prev .av{font-size:2rem}
+.prev.swatch{width:52px;height:52px;border-radius:50%;margin:6px 0}
+.prev.castle-prev{height:56px}
+.iname{font-weight:700;font-size:.9rem}
+.iprice{font-size:.8rem;color:var(--gold);font-weight:700}
+.item.on .iprice{color:var(--ok)}
+.empty{grid-column:1/-1;text-align:center;padding:20px}
+#modal .prev{margin:10px auto}
+#modal h2{margin:0 0 6px;color:var(--gold)}
+
+/* pravidla */
+.rules h3{margin:18px 0 6px;color:var(--gold)}
+.rules p,.rules li{line-height:1.5;color:#d9e3f2}
+.rules ul{padding-left:20px;margin:6px 0}
+
+/* velikosti avatarů v různých místech */
+.lobby-players .av{font-size:1.4rem}
+.lobby-players .nm .ptitle{margin-left:8px}
+.pchip .av{font-size:1.05rem}
+.rank .av{font-size:1.1rem}
+.end-list .av{font-size:1.3rem}
+.pick-box .av{font-size:2.6rem;margin-bottom:8px}
+@media (max-width:520px){
+  .menu-grid .tile{padding:12px 4px;font-size:.85rem}
+  .shop-head .btn.back{padding:7px 8px}
+  .items{grid-template-columns:repeat(3,1fr);gap:8px}
+  .item{padding:10px 4px}
+  .prev{height:52px}
+  .prev .av{font-size:1.6rem}
+  .iname{font-size:.8rem}
+  .shop-head .tabs button{padding:8px 4px;font-size:.85rem}
+  .card{padding:18px}
+}
+
+.invite{background:#132a1e;border:1px solid var(--ok);color:#d5ffe6;border-radius:10px;padding:8px 12px;margin-top:12px;font-size:.9rem;text-align:center}

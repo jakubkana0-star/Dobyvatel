@@ -17,23 +17,34 @@ function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { co
 function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
 class QuestionDeck {
-  constructor(categories) {
+  // used = Set otázek, které už v této místnosti padly (v minulých hrách) – ty jdou až na konec balíčku
+  constructor(categories, used) {
+    this.used = used;
     const ok = (q) => !categories.length || categories.includes(q.c);
-    this.choice = shuffle(QDB.choice.filter(ok));
-    this.estimate = shuffle(QDB.estimate.filter(ok));
-    if (!this.choice.length) this.choice = shuffle(QDB.choice);
-    if (!this.estimate.length) this.estimate = shuffle(QDB.estimate);
+    this.choice = this.build(QDB.choice.filter(ok).length ? QDB.choice.filter(ok) : QDB.choice);
+    this.estimate = this.build(QDB.estimate.filter(ok).length ? QDB.estimate.filter(ok) : QDB.estimate);
     this.ci = 0; this.ei = 0;
   }
-  nextChoice() { if (this.ci >= this.choice.length) { this.choice = shuffle(this.choice); this.ci = 0; } return this.choice[this.ci++]; }
-  nextEstimate() { if (this.ei >= this.estimate.length) { this.estimate = shuffle(this.estimate); this.ei = 0; } return this.estimate[this.ei++]; }
+  build(list) {
+    let fresh = list.filter((q) => !this.used.has(q.q));
+    if (fresh.length < 25) { list.forEach((q) => this.used.delete(q.q)); fresh = list; }
+    return shuffle(fresh).concat(shuffle(list.filter((q) => !fresh.includes(q))));
+  }
+  take(kind) {
+    const arr = this[kind], key = kind === 'choice' ? 'ci' : 'ei';
+    if (this[key] >= arr.length) { this[kind] = shuffle(arr); this[key] = 0; }
+    const q = this[kind][this[key]++]; this.used.add(q.q); return q;
+  }
+  nextChoice() { return this.take('choice'); }
+  nextEstimate() { return this.take('estimate'); }
 }
 
 class Game {
-  constructor(code, onChange, onEmpty) {
+  constructor(code, { onChange, onEmpty, onFinish }) {
     this.code = code;
     this.onChange = onChange;   // (game) => vysílání stavu
     this.onEmpty = onEmpty;
+    this.onFinish = onFinish;   // (game, ranking) => připsání mincí na účty
     this.players = [];
     this.hostId = null;
     this.phase = 'lobby';
@@ -42,6 +53,7 @@ class Game {
     this.log = [];
     this.waiter = null;  // aktuální čekání na odpovědi / výběr
     this.runId = 0;
+    this.usedQuestions = new Set();
   }
 
   resetBoard() {
@@ -53,13 +65,13 @@ class Game {
   }
 
   // ---------- hráči ----------
-  addPlayer({ id, name, avatar, isBot = false }) {
+  addPlayer({ id, name, avatar, isBot = false, accountId = null, frame = 'none', title = '', castle = '🏰', prefColor = null }) {
     if (this.players.length >= MAX_PLAYERS) throw new Error('Místnost je plná (max ' + MAX_PLAYERS + ' hráči).');
     if (this.phase !== 'lobby') throw new Error('Hra už běží.');
-    const used = new Set(this.players.map((p) => p.color));
-    const color = COLORS.find((c) => !used.has(c));
-    const p = { id, name: String(name || 'Hráč').slice(0, 16), avatar: String(avatar || '🙂').slice(0, 4), color, isBot, connected: true, alive: true, score: 0, coins: 0 };
+    const p = { id, accountId, name: String(name || 'Hráč').slice(0, 16), avatar: String(avatar || '🙂').slice(0, 8), frame, title, castle, prefColor,
+      color: null, isBot, connected: true, alive: true, score: 0, coins: 0 };
     this.players.push(p);
+    this.assignColors();
     if (!this.hostId && !isBot) this.hostId = id;
     this.addLog(`${p.name} se připojil(a).`);
     this.changed();
@@ -74,8 +86,7 @@ class Game {
     const p = this.player(id); if (!p) return;
     if (this.phase === 'lobby') {
       this.players = this.players.filter((x) => x.id !== id);
-      // přebarvit, ať zůstanou pěkně po sobě
-      this.players.forEach((x, i) => (x.color = COLORS[i]));
+      this.assignColors();
     } else {
       p.connected = false;
     }
@@ -85,6 +96,17 @@ class Game {
     this.changed();
   }
   player(id) { return this.players.find((p) => p.id === id); }
+  playerByAccount(accountId) { return accountId ? this.players.find((p) => p.accountId === accountId) : null; }
+  // vlastní barva z obchodu má přednost, pokud ji nemá někdo před tebou; ostatní dostanou základní barvy
+  assignColors() {
+    const used = new Set();
+    for (const p of this.players) { p.color = p.prefColor && !used.has(p.prefColor) ? p.prefColor : null; if (p.color) used.add(p.color); }
+    for (const p of this.players) if (!p.color) { p.color = COLORS.find((c) => !used.has(c)); used.add(p.color); }
+  }
+  updateLook(id, look) {
+    const p = this.player(id); if (!p || this.phase !== 'lobby') return;
+    Object.assign(p, look); this.assignColors(); this.changed();
+  }
   alivePlayers() { return this.players.filter((p) => p.alive); }
   setConnected(id, val) { const p = this.player(id); if (p) { p.connected = val; this.changed(); } }
 
@@ -127,7 +149,8 @@ class Game {
     if (byId !== this.hostId || this.phase !== 'end') return;
     this.phase = 'lobby'; this.resetBoard();
     this.players = this.players.filter((p) => p.isBot || p.connected);
-    this.players.forEach((p, i) => { p.alive = true; p.color = COLORS[i]; });
+    this.players.forEach((p) => { p.alive = true; });
+    this.assignColors();
     this.changed();
   }
 
@@ -244,7 +267,7 @@ class Game {
     const runId = ++this.runId;
     this.resetBoard();
     this.players.forEach((p) => { p.alive = true; });
-    this.deck = new QuestionDeck(this.settings.categories);
+    this.deck = new QuestionDeck(this.settings.categories, this.usedQuestions);
     this.log = [];
     try {
       await this.phaseBase(runId);
@@ -396,6 +419,7 @@ class Game {
     this.action = null;
     this.waiter = null;
     this.addLog(`Konec hry! Vítězem je ${this.player(ranking[0].id).name}.`);
+    if (this.onFinish) this.onFinish(this, ranking);
     this.changed();
   }
 

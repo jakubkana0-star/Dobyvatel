@@ -11,28 +11,98 @@
 <body>
 <div id="app">
 
-  <!-- ÚVOD -->
-  <section id="home" class="screen">
-    <div class="home-card">
+  <!-- NAČÍTÁNÍ -->
+  <section id="loading" class="screen"><div class="loading">🏰<div>Načítám…</div><small>Když server spal, může to trvat až minutu.</small></div></section>
+
+  <!-- PŘIHLÁŠENÍ -->
+  <section id="auth" class="screen hidden">
+    <div class="card">
       <h1 class="logo">🏰 DOBYVATEL</h1>
       <p class="tagline">Dobývej kraje Česka znalostmi. S kamarády, online.</p>
-      <label class="lbl">Tvoje jméno</label>
-      <input id="nameInput" maxlength="16" placeholder="Např. Pepa" autocomplete="nickname">
-      <label class="lbl">Profilovka</label>
-      <div id="avatarGrid" class="avatar-grid"></div>
-      <button id="createBtn" class="btn primary big">Založit novou hru</button>
-      <div class="or">nebo se připoj ke kamarádovi</div>
+      <div class="tabs" id="authTabs">
+        <button data-mode="login" class="on">Přihlásit se</button>
+        <button data-mode="register">Nový účet</button>
+      </div>
+      <label class="lbl">Jméno</label>
+      <input id="authName" maxlength="16" placeholder="Např. Pepa" autocomplete="username">
+      <label class="lbl">PIN (4–6 číslic)</label>
+      <input id="authPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="current-password">
+      <p id="authHint" class="hint">Účet si pamatuje tvoje mince a koupené věci na všech zařízeních.</p>
+      <button id="authBtn" class="btn primary big">Přihlásit se</button>
+      <button id="guestOpen" class="btn ghost">Hrát bez účtu (bez mincí)</button>
+      <div id="guestBox" class="hidden">
+        <label class="lbl">Jméno hosta</label>
+        <input id="guestName" maxlength="12" placeholder="Např. Jana">
+        <label class="lbl">Profilovka</label>
+        <div id="guestAvatars" class="avatar-grid"></div>
+        <button id="guestBtn" class="btn big">Pokračovat jako host</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HLAVNÍ MENU -->
+  <section id="menu" class="screen hidden">
+    <div class="card">
+      <h1 class="logo small">🏰 DOBYVATEL</h1>
+      <div class="profile" id="profileCard"></div>
+      <button id="createBtn" class="btn primary big">⚔️ Založit novou hru</button>
       <div class="join-row">
         <input id="codeInput" maxlength="4" placeholder="KÓD" autocapitalize="characters">
-        <button id="joinBtn" class="btn">Připojit</button>
+        <button id="joinBtn" class="btn">Připojit se</button>
       </div>
-      <div class="coins-home">🪙 <span id="coinsHome">0</span> mincí</div>
+      <div class="menu-grid">
+        <button class="tile" data-go="shop"><span>🛒</span>Obchod</button>
+        <button class="tile" data-go="wardrobe"><span>👕</span>Šatna</button>
+        <button class="tile" data-go="rules"><span>📜</span>Pravidla</button>
+      </div>
+      <button id="logoutBtn" class="btn ghost small">Odhlásit se</button>
+    </div>
+  </section>
+
+  <!-- OBCHOD / ŠATNA -->
+  <section id="shop" class="screen hidden">
+    <div class="card wide">
+      <div class="shop-head">
+        <button class="btn small back">← Menu</button>
+        <div class="tabs" id="shopTabs">
+          <button data-mode="shop">🛒 Obchod</button>
+          <button data-mode="wardrobe">👕 Šatna</button>
+        </div>
+        <div class="coins-pill">🪙 <span id="shopCoins">0</span></div>
+      </div>
+      <div class="shop-preview" id="shopPreview"></div>
+      <div class="chips" id="slotChips"></div>
+      <div class="items" id="itemsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRAVIDLA -->
+  <section id="rules" class="screen hidden">
+    <div class="card wide rules">
+      <div class="shop-head"><button class="btn small back">← Menu</button><h2>📜 Pravidla</h2><span></span></div>
+      <p>Hrají 2–4 hráči a bojují o 14 krajů Česka. Kdo má na konci nejvíc bodů, vyhrává. Chybějící hráče můžou nahradit boti.</p>
+      <h3>1. 🏰 Stavba hradů</h3>
+      <p>Každý si vybere kraj pro svůj hrad. Hrad má <b>1000 bodů</b> a <b>3 věže</b>.</p>
+      <h3>2. 🗺️ Rozšiřování</h3>
+      <p>Všichni tipují číslo. <b>Nejpřesnější</b> si vybere <b>2 kraje</b>, druhý <b>1 kraj</b>. Při stejné odchylce vyhrává ten, kdo odpověděl <b>rychleji</b>. Kraje se berou vedle svých území, dokud není mapa plná. Každý kraj má 200 bodů.</p>
+      <h3>3. ⚔️ Boj</h3>
+      <p>Hráči se střídají v útocích na sousední kraje soupeřů. Útočník i obránce dostanou otázku se 4 možnostmi:</p>
+      <ul>
+        <li>Útočník správně, obránce špatně → kraj získá útočník a jeho hodnota stoupne o 200.</li>
+        <li>Útočník se splete → obránce kraj udrží. Pokud odpověděl správně, kraj má o 100 víc.</li>
+        <li>Oba správně → rozhodne tipovačka.</li>
+      </ul>
+      <p>Útok na hrad mu ubere jednu věž. Kdo zboří všechny tři, získá <b>celé území</b> poraženého a ten vypadává.</p>
+      <h3>4. 🏆 Konec a mince</h3>
+      <p>Po zvoleném počtu kol se sečtou body. Každých 100 bodů = 1 mince a za umístění je bonus (1. místo +30, 2. +15, 3. +5). Mince utratíš v obchodě za profilovky, rámečky, hrady, barvy a titulky.</p>
+      <h3>⌨️ Ovládání na PC</h3>
+      <p>Otázky: klávesy <b>A–D</b> nebo <b>1–4</b>. Tipovačka: čísla, čárka, Backspace a Enter.</p>
     </div>
   </section>
 
   <!-- LOBBY -->
   <section id="lobby" class="screen hidden">
-    <div class="lobby-card">
+    <div class="card">
       <div class="lobby-head">
         <div>
           <div class="lbl">Kód místnosti</div>
@@ -51,7 +121,7 @@
         <button id="startBtn" class="btn primary big">⚔️ Spustit hru</button>
       </div>
       <div id="guestWait" class="wait">Čekáme, až zakladatel spustí hru…</div>
-      <button id="leaveBtn" class="btn ghost small">Odejít</button>
+      <button id="leaveBtn" class="btn ghost small">Odejít do menu</button>
     </div>
   </section>
 
@@ -78,8 +148,20 @@
       <ol id="endList" class="end-list"></ol>
       <div id="endCoins" class="end-coins"></div>
       <div class="end-actions">
-        <button id="toLobbyBtn" class="btn primary">Zpět do lobby</button>
+        <button id="toLobbyBtn" class="btn primary">Hrát znovu</button>
         <button id="closeEndBtn" class="btn ghost">Prohlédnout mapu</button>
+        <button id="endMenuBtn" class="btn ghost">Do menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POTVRZENÍ -->
+  <div id="modal" class="overlay hidden">
+    <div class="end-card">
+      <div id="modalBody"></div>
+      <div class="end-actions">
+        <button id="modalOk" class="btn primary">Koupit</button>
+        <button id="modalCancel" class="btn ghost">Zpět</button>
       </div>
     </div>
   </div>

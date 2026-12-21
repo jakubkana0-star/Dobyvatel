@@ -3,6 +3,8 @@ const http = require('http');
 const express = require('express');
 const { Server } = require('socket.io');
 const { Game, MAP } = require('./game');
+const store = require('./store');
+const shop = require('./shop');
 
 const app = express();
 const server = http.createServer(app);
@@ -11,6 +13,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/map.json', (req, res) => res.json(MAP));
+app.get('/catalog.json', (req, res) => res.json({ items: shop.ITEMS, slots: shop.SLOTS }));
 app.get('/health', (req, res) => res.send('ok'));
 
 const rooms = new Map();          // kód místnosti -> Game
@@ -25,9 +28,11 @@ const newId = () => 'p-' + Math.random().toString(36).slice(2, 10) + Date.now().
 
 function createRoom() {
   const code = makeCode();
-  const game = new Game(code,
-    (g) => io.to(g.code).emit('state', g.publicState()),
-    (g) => scheduleDelete(g.code));
+  const game = new Game(code, {
+    onChange: (g) => io.to(g.code).emit('state', g.publicState()),
+    onEmpty: (g) => scheduleDelete(g.code),
+    onFinish: (g, ranking) => awardCoins(g, ranking),
+  });
   rooms.set(code, game);
   return game;
 }
@@ -39,23 +44,84 @@ function scheduleDelete(code) {
   }, 10 * 60 * 1000));
 }
 
+// mince se připisují jen na serveru – z prohlížeče se podvádět nedá
+async function awardCoins(game, ranking) {
+  for (const r of ranking) {
+    const p = game.player(r.id);
+    if (!p || !p.accountId) continue;
+    try {
+      const acc = await store.award(p.accountId, r.coins, r.place === 1);
+      io.to('acc:' + p.accountId).emit('account', acc);
+    } catch (e) { console.error('Připsání mincí selhalo', e.message); }
+  }
+}
+
+function profileFor(account) {
+  return { accountId: account.id, name: account.name, ...shop.look(account.equipped) };
+}
+function guestProfile(g = {}) {
+  const name = String(g.name || '').trim().slice(0, 16) || 'Host';
+  const avatar = shop.FREE_AVATARS.includes(g.avatar) ? g.avatar : shop.FREE_AVATARS[0];
+  return { name: name + ' (host)', avatar };
+}
+
 io.on('connection', (socket) => {
-  let game = null, me = null;
+  let game = null, me = null, account = null, token = null;
   const fail = (e) => socket.emit('errorMsg', e.message || String(e));
   const attach = (g, pid) => {
     game = g; me = pid; socket.join(g.code);
     socket.emit('joined', { code: g.code, playerId: pid });
     socket.emit('state', g.publicState());
   };
+  const signedIn = (res) => {
+    token = res.token; account = res.account;
+    socket.join('acc:' + account.id);
+    socket.emit('authOk', res);
+  };
+  // po změně vybavení se nový vzhled hned ukáže i v lobby
+  const refreshLook = () => { if (game && me && account) game.updateLook(me, shop.look(account.equipped)); };
 
-  socket.on('create', ({ name, avatar } = {}) => {
-    try { const g = createRoom(); const pid = newId(); g.addPlayer({ id: pid, name, avatar }); attach(g, pid); } catch (e) { fail(e); }
+  // ----- účty -----
+  socket.on('register', async ({ name, pin } = {}) => { try { signedIn(await store.register(name, pin)); } catch (e) { fail(e); } });
+  socket.on('login', async ({ name, pin } = {}) => { try { signedIn(await store.login(name, pin)); } catch (e) { fail(e); } });
+  socket.on('auth', async (t) => {
+    try {
+      const acc = await store.auth(t);
+      if (!acc) return socket.emit('authFailed');
+      signedIn({ token: t, account: acc });
+    } catch (e) { fail(e); }
   });
-  socket.on('join', ({ code, name, avatar } = {}) => {
+  socket.on('logout', async () => {
+    try { await store.logout(token); } catch {}
+    if (account) socket.leave('acc:' + account.id);
+    account = null; token = null; socket.emit('loggedOut');
+  });
+  socket.on('buy', async (itemId) => {
+    if (!account) return fail(new Error('Nejdřív se přihlas.'));
+    try { account = await store.buy(account.id, itemId); io.to('acc:' + account.id).emit('account', account); refreshLook(); } catch (e) { fail(e); }
+  });
+  socket.on('equip', async (itemId) => {
+    if (!account) return fail(new Error('Nejdřív se přihlas.'));
+    try { account = await store.equip(account.id, itemId); io.to('acc:' + account.id).emit('account', account); refreshLook(); } catch (e) { fail(e); }
+  });
+
+  // ----- místnosti -----
+  const joinGame = (g, guest) => {
+    if (account) {
+      const existing = g.playerByAccount(account.id);
+      if (existing) { g.setConnected(existing.id, true); return attach(g, existing.id); }
+      const pid = newId(); g.addPlayer({ id: pid, ...profileFor(account) }); return attach(g, pid);
+    }
+    const pid = newId(); g.addPlayer({ id: pid, ...guestProfile(guest) }); attach(g, pid);
+  };
+  socket.on('create', ({ guest } = {}) => {
+    try { const g = createRoom(); joinGame(g, guest); } catch (e) { fail(e); }
+  });
+  socket.on('join', ({ code, guest } = {}) => {
     try {
       const g = rooms.get(String(code || '').toUpperCase().trim());
       if (!g) throw new Error('Místnost s tímto kódem neexistuje.');
-      const pid = newId(); g.addPlayer({ id: pid, name, avatar }); attach(g, pid);
+      joinGame(g, guest);
     } catch (e) { fail(e); }
   });
   socket.on('rejoin', ({ code, playerId } = {}) => {
@@ -91,4 +157,6 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, () => console.log(`Dobyvatel běží na http://localhost:${PORT}`));
+store.init().then(() => {
+  server.listen(PORT, () => console.log(`Dobyvatel běží na http://localhost:${PORT}`));
+}).catch((e) => { console.error('Nepodařilo se připojit k databázi:', e.message); process.exit(1); });

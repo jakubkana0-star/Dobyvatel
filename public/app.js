@@ -1,54 +1,188 @@
 // ===== Dobyvatel – klient =====
-const AVATARS = ['🦁','🐯','🦊','🐺','🐻','🐼','🐸','🐵','🦉','🦄','🐲','🐙','🤠','🧙','🥷','👑'];
 const LS = { get: (k, d) => { try { const v = localStorage.getItem('dob_' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-             set: (k, v) => { try { localStorage.setItem('dob_' + k, JSON.stringify(v)); } catch {} } };
+             set: (k, v) => { try { v === null ? localStorage.removeItem('dob_' + k) : localStorage.setItem('dob_' + k, JSON.stringify(v)); } catch {} } };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => { if (n === null || n === undefined) return '—'; const r = Math.round(n * 100) / 100; return r.toLocaleString('cs-CZ'); };
+const cssColor = (c) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : '#888');
+const FRAMES = ['none', 'silver', 'gold', 'fire', 'ice', 'neon', 'rainbow'];
+// profilovka s rámečkem
+const avHtml = (avatar, frame) => `<span class="av fr-${FRAMES.includes(frame) ? frame : 'none'}">${esc(avatar)}</span>`;
+const titleHtml = (t) => (t ? `<span class="ptitle">${esc(t)}</span>` : '');
 
 const socket = io();
-let MAP = null;
-let S = null;              // poslední stav ze serveru
+let MAP = null, CATALOG = null;
+let S = null;              // poslední stav hry ze serveru
 let myId = null;
+let account = null;        // přihlášený účet
+let guest = LS.get('guest', null);
+let view = 'loading';
 let endAt = 0, totalMs = 1;
 let estInput = '';
 let lastQid = null, myChoice = null;
 let endDismissed = false;
-let profile = { name: LS.get('name', ''), avatar: LS.get('avatar', AVATARS[Math.floor(Math.random() * AVATARS.length)]) };
+let authMode = 'login';
+let shopMode = 'shop', shopSlot = 'avatar';
+let pendingRoom = new URLSearchParams(location.search).get('room');
 
-// ---------- úvod ----------
-function renderHome() {
-  $('#nameInput').value = profile.name;
-  const g = $('#avatarGrid'); g.innerHTML = '';
-  AVATARS.forEach((a) => {
-    const b = document.createElement('button'); b.textContent = a; if (a === profile.avatar) b.className = 'sel';
-    b.onclick = () => { profile.avatar = a; LS.set('avatar', a); renderHome(); };
-    g.appendChild(b);
-  });
-  $('#coinsHome').textContent = LS.get('coins', 0);
-  const urlRoom = new URLSearchParams(location.search).get('room');
-  if (urlRoom && !$('#codeInput').value) $('#codeInput').value = urlRoom.toUpperCase();
+function show(id) {
+  view = id;
+  ['loading', 'auth', 'menu', 'shop', 'rules', 'lobby', 'game'].forEach((s) => $('#' + s).classList.toggle('hidden', s !== id));
+  if (id !== 'game') $('#endOverlay').classList.add('hidden');
+  window.scrollTo(0, 0);
 }
-function readName() {
-  const n = $('#nameInput').value.trim();
-  if (!n) { toast('Napiš své jméno'); $('#nameInput').focus(); return null; }
-  profile.name = n; LS.set('name', n); return n;
+function toast(m, info) { const t = $('#toast'); t.textContent = m; t.className = 'toast' + (info ? ' info' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 3000); }
+const P = (id) => S.players.find((p) => p.id === id) || { name: '?', avatar: '❔', color: '#888' };
+const isHost = () => S && S.hostId === myId;
+const item = (id) => CATALOG && CATALOG.items.find((i) => i.id === id);
+function myLook() {
+  if (account) { const e = account.equipped; const v = (s) => (item(e[s]) || {}).value; return { name: account.name, avatar: v('avatar'), frame: v('frame') || 'none', castle: v('castle') || '🏰', color: v('color'), title: v('title') || '' }; }
+  if (guest) return { name: guest.name, avatar: guest.avatar, frame: 'none', castle: '🏰', color: null, title: 'host' };
+  return null;
 }
-$('#createBtn').onclick = () => { if (readName()) socket.emit('create', profile); };
-$('#joinBtn').onclick = () => {
-  if (!readName()) return;
-  const code = $('#codeInput').value.trim().toUpperCase();
-  if (code.length !== 4) return toast('Kód má 4 písmena');
-  socket.emit('join', { ...profile, code });
-};
-$('#codeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#joinBtn').click(); });
+function inGame() { return S && (view === 'lobby' || view === 'game'); }
 
-// ---------- spojení ----------
+// ---------- start ----------
+fetch('/catalog.json').then((r) => r.json()).then((c) => { CATALOG = c; renderGuestAvatars(); if (view === 'menu') renderMenu(); if (view === 'shop') renderShop(); });
+
 socket.on('connect', () => {
+  const token = LS.get('token', null);
+  if (token) socket.emit('auth', token);
+  else afterIdentity();
   const sess = LS.get('session', null);
   if (sess) socket.emit('rejoin', sess);
 });
-socket.on('rejoinFailed', () => { LS.set('session', null); show('home'); });
+socket.on('authOk', ({ token, account: acc }) => {
+  LS.set('token', token); account = acc; guest = null; LS.set('guest', null);
+  afterIdentity();
+});
+socket.on('authFailed', () => { LS.set('token', null); account = null; afterIdentity(); });
+socket.on('loggedOut', () => { account = null; LS.set('token', null); show('auth'); });
+socket.on('account', (acc) => {
+  const before = account && account.coins; account = acc;
+  if (view === 'menu') renderMenu();
+  if (view === 'shop') renderShop();
+  if (view === 'game' && S && S.phase === 'end') renderEnd();
+  if (before !== undefined && acc.coins > before && S && S.phase === 'end') toast(`+${acc.coins - before} 🪙 připsáno na účet`, true);
+});
+
+// po přihlášení (nebo zjištění, že nejsme přihlášení) – kam dál
+function afterIdentity() {
+  if (inGame()) return;
+  if (!account && !guest) {
+    show('auth');
+    if (pendingRoom && !$('#inviteNote')) $('#authTabs').insertAdjacentHTML('beforebegin', `<div class="invite" id="inviteNote">Kamarád tě zve do hry <b>${esc(pendingRoom.toUpperCase())}</b>. Přihlas se nebo hraj jako host a hned se připojíš.</div>`);
+    return;
+  }
+  if (pendingRoom) { const code = pendingRoom; pendingRoom = null; socket.emit('join', { code, guest }); }
+  show('menu'); renderMenu();
+}
+
+// ---------- přihlášení ----------
+$('#authTabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  authMode = b.dataset.mode;
+  $('#authTabs').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+  $('#authBtn').textContent = authMode === 'login' ? 'Přihlásit se' : 'Vytvořit účet';
+  $('#authHint').textContent = authMode === 'login' ? 'Účet si pamatuje tvoje mince a koupené věci na všech zařízeních.' : 'Vymysli si jméno a PIN. PIN si dobře zapamatuj – bez něj se k účtu nedostaneš. Na začátek dostaneš 100 🪙.';
+  $('#authPin').setAttribute('autocomplete', authMode === 'login' ? 'current-password' : 'new-password');
+});
+$('#authBtn').onclick = () => {
+  const name = $('#authName').value.trim(), pin = $('#authPin').value.trim();
+  if (name.length < 2) return toast('Napiš jméno (aspoň 2 znaky)');
+  if (!/^\d{4,6}$/.test(pin)) return toast('PIN musí mít 4 až 6 číslic');
+  socket.emit(authMode === 'login' ? 'login' : 'register', { name, pin });
+};
+$('#authPin').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#authBtn').click(); });
+$('#guestOpen').onclick = () => { $('#guestBox').classList.toggle('hidden'); renderGuestAvatars(); };
+let guestAvatar = null;
+function renderGuestAvatars() {
+  if (!CATALOG) return;
+  const free = CATALOG.items.filter((i) => i.slot === 'avatar' && i.price === 0).map((i) => i.value);
+  if (!guestAvatar) guestAvatar = free[Math.floor(Math.random() * free.length)];
+  const g = $('#guestAvatars'); g.innerHTML = '';
+  free.forEach((a) => { const b = document.createElement('button'); b.textContent = a; if (a === guestAvatar) b.className = 'sel'; b.onclick = () => { guestAvatar = a; renderGuestAvatars(); }; g.appendChild(b); });
+}
+$('#guestBtn').onclick = () => {
+  const name = $('#guestName').value.trim(); if (!name) return toast('Napiš jméno');
+  guest = { name, avatar: guestAvatar }; LS.set('guest', guest); afterIdentity();
+};
+
+// ---------- menu ----------
+function renderMenu() {
+  const l = myLook(); if (!l) return;
+  const st = account ? account.stats : null;
+  $('#profileCard').innerHTML = `${avHtml(l.avatar, l.frame)}<div class="pinfo"><div class="pname">${esc(l.name)}</div>${titleHtml(account ? l.title : 'Host – mince se nesbírají')}` +
+    (st ? `<div class="pstats">Odehráno ${st.games} · Výhry ${st.wins}</div>` : '') + '</div>' +
+    (account ? `<div class="coins-pill big">🪙 ${account.coins}</div>` : `<button class="btn small" id="toRegister">Vytvořit účet</button>`);
+  const tr = $('#toRegister'); if (tr) tr.onclick = () => { guest = null; LS.set('guest', null); show('auth'); $('#authTabs [data-mode="register"]').click(); };
+  $('#logoutBtn').textContent = account ? 'Odhlásit se' : 'Změnit jméno / přihlásit se';
+}
+$('#createBtn').onclick = () => socket.emit('create', { guest });
+$('#joinBtn').onclick = () => {
+  const code = $('#codeInput').value.trim().toUpperCase();
+  if (code.length !== 4) return toast('Kód má 4 písmena');
+  socket.emit('join', { code, guest });
+};
+$('#codeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#joinBtn').click(); });
+document.querySelectorAll('.tile').forEach((t) => t.onclick = () => {
+  const go = t.dataset.go;
+  if (go === 'rules') return show('rules');
+  if (!account) return toast('Obchod a šatna jsou jen pro hráče s účtem');
+  shopMode = go === 'wardrobe' ? 'wardrobe' : 'shop'; show('shop'); renderShop();
+});
+document.querySelectorAll('.back').forEach((b) => b.onclick = () => { show('menu'); renderMenu(); });
+$('#logoutBtn').onclick = () => { if (account) socket.emit('logout'); else { guest = null; LS.set('guest', null); show('auth'); } };
+
+// ---------- obchod a šatna ----------
+$('#shopTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { shopMode = b.dataset.mode; renderShop(); } });
+function itemPreview(it, look) {
+  switch (it.slot) {
+    case 'avatar': return `<div class="prev">${avHtml(it.value, look.frame)}</div>`;
+    case 'frame':  return `<div class="prev">${avHtml(look.avatar, it.value)}</div>`;
+    case 'castle': return `<div class="prev castle-prev" style="background:${cssColor(look.color || '#e63946')}">${esc(it.value)}</div>`;
+    case 'color':  return `<div class="prev swatch" style="background:${it.value ? cssColor(it.value) : 'conic-gradient(#e63946 0 25%,#1d7fd6 0 50%,#2a9d4b 0 75%,#f4a41c 0)'}"></div>`;
+    case 'title':  return `<div class="prev">${it.value ? `<span class="ptitle">${esc(it.value)}</span>` : '<span class="muted">—</span>'}</div>`;
+  }
+}
+function renderShop() {
+  if (!account || !CATALOG) return;
+  $('#shopTabs').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.mode === shopMode));
+  $('#shopCoins').textContent = account.coins;
+  const look = myLook();
+  $('#shopPreview').innerHTML = `${avHtml(look.avatar, look.frame)}<div><div class="pname">${esc(look.name)}</div>${titleHtml(look.title)}</div>` +
+    `<div class="castle-prev" style="background:${cssColor(look.color || '#e63946')}">${esc(look.castle)}</div>`;
+  const sc = $('#slotChips'); sc.innerHTML = '';
+  CATALOG.slots.forEach((s) => { const b = document.createElement('button'); b.className = 'chip' + (s.id === shopSlot ? ' on' : ''); b.textContent = s.name; b.onclick = () => { shopSlot = s.id; renderShop(); }; sc.appendChild(b); });
+  const owned = new Set(account.owned);
+  let list = CATALOG.items.filter((i) => i.slot === shopSlot);
+  list = shopMode === 'shop' ? list.filter((i) => i.price > 0) : list.filter((i) => i.price === 0 || owned.has(i.id));
+  const grid = $('#itemsGrid'); grid.innerHTML = '';
+  if (!list.length) grid.innerHTML = '<div class="muted empty">Tady zatím nic není.</div>';
+  list.forEach((it) => {
+    const has = it.price === 0 || owned.has(it.id), on = account.equipped[it.slot] === it.id;
+    const d = document.createElement('button');
+    d.className = 'item' + (on ? ' on' : '') + (!has && account.coins < it.price ? ' poor' : '');
+    d.innerHTML = itemPreview(it, look) + `<div class="iname">${esc(it.name)}</div>` +
+      `<div class="iprice">${on ? '✓ Nasazeno' : has ? (shopMode === 'shop' ? 'Vlastníš' : 'Nasadit') : '🪙 ' + it.price}</div>`;
+    d.onclick = () => {
+      if (on) return;
+      if (has) return socket.emit('equip', it.id);
+      if (account.coins < it.price) return toast(`Chybí ti ${it.price - account.coins} 🪙. Zahraj si a vydělej je!`);
+      confirmBuy(it, look);
+    };
+    grid.appendChild(d);
+  });
+}
+function confirmBuy(it, look) {
+  $('#modalBody').innerHTML = `<h2>Koupit?</h2>${itemPreview(it, look)}<p><b>${esc(it.name)}</b> za <b>🪙 ${it.price}</b></p><p class="muted">Po koupi zbude ${account.coins - it.price} 🪙 a věc se hned nasadí.</p>`;
+  $('#modal').classList.remove('hidden');
+  $('#modalOk').onclick = () => { $('#modal').classList.add('hidden'); socket.emit('buy', it.id); toast('Koupeno! 🎉', true); };
+}
+$('#modalCancel').onclick = () => $('#modal').classList.add('hidden');
+
+// ---------- spojení se hrou ----------
+socket.on('rejoinFailed', () => { LS.set('session', null); });
 socket.on('joined', ({ code, playerId }) => {
   myId = playerId; LS.set('session', { code, playerId });
   history.replaceState(null, '', '?room=' + code);
@@ -60,14 +194,14 @@ socket.on('state', (st) => {
   if (st.action && st.action.remaining !== undefined) { endAt = performance.now() + st.action.remaining; totalMs = st.action.total || st.action.remaining || 1; }
   else endAt = 0;
   if (st.phase === 'lobby') { endDismissed = false; show('lobby'); renderLobby(); return; }
-  if (prevPhase !== 'end' && st.phase === 'end') { endDismissed = false; awardCoins(); }
-  show('game'); renderGame();
+  if (prevPhase !== 'end' && st.phase === 'end') endDismissed = false;
+  if (view !== 'game') show('game');
+  renderGame();
 });
-
-function show(id) { ['home', 'lobby', 'game'].forEach((s) => $('#' + s).classList.toggle('hidden', s !== id)); }
-function toast(m, info) { const t = $('#toast'); t.textContent = m; t.className = 'toast' + (info ? ' info' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 2600); }
-const P = (id) => S.players.find((p) => p.id === id) || { name: '?', avatar: '❔', color: '#888' };
-const isHost = () => S && S.hostId === myId;
+function leaveRoom() {
+  socket.emit('leave'); LS.set('session', null); S = null; myId = null;
+  history.replaceState(null, '', location.pathname); show('menu'); renderMenu();
+}
 
 // ---------- lobby ----------
 function renderLobby() {
@@ -75,9 +209,9 @@ function renderLobby() {
   $('#playerCount').textContent = `(${S.players.length}/4)`;
   const ul = $('#lobbyPlayers'); ul.innerHTML = '';
   S.players.forEach((p) => {
-    const li = document.createElement('li'); li.style.borderColor = p.color;
-    li.innerHTML = `<span class="av">${esc(p.avatar)}</span><span class="nm">${esc(p.name)}</span>` +
-      (p.id === S.hostId ? '<span class="tag">👑 zakladatel</span>' : '') + (p.isBot ? '<span class="tag">bot</span>' : '') +
+    const li = document.createElement('li'); li.style.borderColor = cssColor(p.color);
+    li.innerHTML = avHtml(p.avatar, p.frame) + `<span class="nm">${esc(p.name)}${titleHtml(p.title)}</span>` +
+      (p.id === S.hostId ? '<span class="tag">👑</span>' : '') + (p.isBot ? '<span class="tag">bot</span>' : '') +
       (p.id === myId ? '<span class="tag">ty</span>' : '') + (!p.connected && !p.isBot ? '<span class="tag">odpojen</span>' : '');
     if (isHost() && p.id !== myId) { const k = document.createElement('button'); k.className = 'kick'; k.textContent = '✕'; k.title = 'Odebrat'; k.onclick = () => socket.emit('kick', p.id); li.appendChild(k); }
     ul.appendChild(li);
@@ -95,11 +229,11 @@ function renderLobby() {
   const rc = $('#roundChips'); rc.innerHTML = '';
   [2, 3, 4, 5].forEach((n) => { const b = document.createElement('button'); b.className = 'chip' + (S.settings.battleRounds === n ? ' on' : ''); b.textContent = n; b.onclick = () => socket.emit('settings', { battleRounds: n }); rc.appendChild(b); });
   $('#startBtn').disabled = S.players.length < 2;
-  $('#startBtn').textContent = S.players.length < 2 ? 'Čekám na další hráče…' : '⚔️ Spustit hru';
+  $('#startBtn').textContent = S.players.length < 2 ? 'Čekám na další hráče… (nebo přidej bota)' : '⚔️ Spustit hru';
 }
 $('#addBotBtn').onclick = () => socket.emit('addBot');
 $('#startBtn').onclick = () => socket.emit('start');
-$('#leaveBtn').onclick = () => { socket.emit('leave'); LS.set('session', null); history.replaceState(null, '', location.pathname); show('home'); renderHome(); };
+$('#leaveBtn').onclick = leaveRoom;
 $('#shareBtn').onclick = async () => {
   const url = location.origin + location.pathname + '?room=' + S.code;
   if (navigator.share) { try { await navigator.share({ title: 'Dobyvatel', text: 'Pojď si zahrát Dobyvatele! Kód: ' + S.code, url }); return; } catch {} }
@@ -111,17 +245,14 @@ async function loadMap() {
   MAP = await (await fetch('/map.json')).json();
   const svg = $('#map'); svg.setAttribute('viewBox', `0 0 ${MAP.width} ${MAP.height}`);
   const ids = Object.keys(MAP.regions).filter((i) => i !== 'PHA').concat('PHA'); // Praha navrch
-  svg.innerHTML = ids.map((id) => {
-    const r = MAP.regions[id];
-    return `<g class="reg free" data-id="${id}"><path d="${r.d}"/></g>`;
-  }).join('') + '<g id="labels"></g>';
+  svg.innerHTML = ids.map((id) => `<g class="reg free" data-id="${id}"><path d="${MAP.regions[id].d}"/></g>`).join('') + '<g id="labels"></g>';
   svg.querySelectorAll('.reg').forEach((g) => g.addEventListener('click', () => {
     const a = S && S.action;
-    if (a && a.type === 'pick' && a.playerId === myId && a.allowed.includes(g.dataset.id)) { socket.emit('pick', g.dataset.id); }
+    if (a && a.type === 'pick' && a.playerId === myId && a.allowed.includes(g.dataset.id)) socket.emit('pick', g.dataset.id);
   }));
 }
 const LABEL_FIX = { OLK: [-8, 30], PHA: [0, 4], STC: [0, 30] };
-function shade(hex, f) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = Math.round(r + (f > 0 ? (255 - r) * f : r * f)); g = Math.round(g + (f > 0 ? (255 - g) * f : g * f)); b = Math.round(b + (f > 0 ? (255 - b) * f : b * f)); return `rgb(${r},${g},${b})`; }
+function shade(hex, f) { const n = parseInt(cssColor(hex).slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = Math.round(r + (f > 0 ? (255 - r) * f : r * f)); g = Math.round(g + (f > 0 ? (255 - g) * f : g * f)); b = Math.round(b + (f > 0 ? (255 - b) * f : b * f)); return `rgb(${r},${g},${b})`; }
 function renderMap() {
   if (!MAP) return;
   const a = S.action || {};
@@ -140,7 +271,7 @@ function renderMap() {
     const [dx, dy] = LABEL_FIX[id] || [0, 0];
     const x = r.cx + dx, y = r.cy + dy, small = id === 'PHA';
     if (t.base) {
-      labels += `<text class="castle" x="${x}" y="${y + 4}">🏰</text><text class="lives" x="${x}" y="${y + 22}">${'♜'.repeat(t.lives)}</text>`;
+      labels += `<text class="castle" x="${x}" y="${y + 4}">${esc(owner.castle || '🏰')}</text><text class="lives" x="${x}" y="${y + 22}">${'♜'.repeat(t.lives)}</text>`;
       if (!small) labels += `<text class="val" x="${x}" y="${y - 26}">${t.value}</text>`;
     } else {
       if (!small) labels += `<text class="nm" x="${x}" y="${y - 8}">${esc(r.label)}</text>`;
@@ -152,12 +283,11 @@ function renderMap() {
 
 // ---------- hra ----------
 function phaseName() {
-  const a = S.action || {};
   if (S.phase === 'base') return '🏰 Stavba hradů';
   if (S.phase === 'expand') return `🗺️ Rozšiřování – kolo ${S.round}`;
   if (S.phase === 'battle') return `⚔️ Boj – kolo ${S.round}/${S.settings.battleRounds}`;
   if (S.phase === 'end') return '🏆 Konec hry';
-  return a.label || '';
+  return '';
 }
 function renderGame() {
   $('#phaseLabel').textContent = phaseName();
@@ -165,8 +295,8 @@ function renderGame() {
   S.players.forEach((p) => {
     const d = document.createElement('div');
     d.className = 'pchip' + (p.alive ? '' : ' dead') + (p.connected || p.isBot ? '' : ' off') + (p.id === myId ? ' me' : '');
-    d.style.borderColor = p.color;
-    d.innerHTML = `<span class="av">${esc(p.avatar)}</span><span class="pn">${esc(p.name)}</span><span class="sc">${p.score}</span>`; d.title = p.name;
+    d.style.borderColor = cssColor(p.color); d.title = p.name;
+    d.innerHTML = `${avHtml(p.avatar, p.frame)}<span class="pn">${esc(p.name)}</span><span class="sc">${p.score}</span>`;
     bar.appendChild(d);
   });
   renderMap();
@@ -183,8 +313,8 @@ function renderPanel() {
   if (a.type === 'pick') {
     const p = P(a.playerId), me = a.playerId === myId;
     const verb = { base: 'kde postavit hrad', expand: 'který kraj obsadit', attack: 'na který kraj zaútočit' }[a.reason];
-    body.innerHTML = `<div class="pick-box"><div class="av">${esc(p.avatar)}</div>` +
-      (me ? `<div class="t">Vyber na mapě, ${verb}</div><div class="s">${a.picksLeft > 1 ? `Zbývá vybrat ${a.picksLeft} kraje` : 'Svítící kraje jsou volné'}</div>`
+    body.innerHTML = `<div class="pick-box">${avHtml(p.avatar, p.frame)}` +
+      (me ? `<div class="t">Vyber na mapě, ${verb}</div><div class="s">${a.picksLeft > 1 ? `Zbývá vybrat ${a.picksLeft} kraje` : 'Svítící kraje můžeš vybrat'}</div>`
           : `<div class="t">${esc(p.name)} vybírá…</div><div class="s">${esc(verb)}</div>`) + '</div>';
     return;
   }
@@ -225,7 +355,7 @@ function renderPanel() {
         `<div class="msg">${esc(a.message)}</div>`;
     } else {
       body.innerHTML = head + `<div class="result-big">${fmt(a.correct)} <small style="font-size:1rem;color:var(--muted)">${esc(a.unit || '')}</small></div>` +
-        `<ul class="rank">${a.ranking.map((r, i) => { const p = P(r.pid); return `<li style="border-color:${p.color}"><span class="pl">${i + 1}.</span><span class="av">${esc(p.avatar)}</span><span class="n">${esc(p.name)}</span>` +
+        `<ul class="rank">${a.ranking.map((r, i) => { const p = P(r.pid); return `<li style="border-color:${cssColor(p.color)}"><span class="pl">${i + 1}.</span>${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}</span>` +
           `<span class="v">${r.value === null ? 'bez tipu' : fmt(r.value)}<small>${r.value === null ? '' : `odchylka ${fmt(r.diff)} · ${(r.time / 1000).toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`}</small></span></li>`; }).join('')}</ul>` +
         `<div class="msg">${esc(a.message)}</div>`;
     }
@@ -233,17 +363,17 @@ function renderPanel() {
 }
 
 function keyEst(k) {
-  const a = S.action; if (!a || a.type !== 'question' || a.kind !== 'estimate') return;
+  const a = S && S.action; if (!a || a.type !== 'question' || a.kind !== 'estimate') return;
   if (!a.participants.includes(myId) || a.answered.includes(myId)) return;
   if (k === 'ok') { if (!estInput || estInput === '-') return toast('Napiš číslo'); socket.emit('answer', { qid: a.qid, value: estInput.replace(',', '.') }); return; }
   if (k === '⌫') estInput = estInput.slice(0, -1);
   else if (k === '±') estInput = estInput.startsWith('-') ? estInput.slice(1) : '-' + estInput;
-  else if (k === ',' ) { if (!estInput.includes(',')) estInput = (estInput || '0') + ','; }
+  else if (k === ',') { if (!estInput.includes(',')) estInput = (estInput || '0') + ','; }
   else if (estInput.replace(/\D/g, '').length < 9) estInput = (estInput === '0' ? '' : estInput === '-0' ? '-' : estInput) + k;
   const el = $('#estVal'); if (el) el.textContent = estInput || '0';
 }
 document.addEventListener('keydown', (e) => {
-  if (!S || !S.action || document.activeElement.tagName === 'INPUT') return;
+  if (view !== 'game' || !S || !S.action || document.activeElement.tagName === 'INPUT') return;
   const a = S.action;
   if (a.type === 'question' && a.kind === 'estimate') {
     if (/^[0-9]$/.test(e.key)) keyEst(e.key);
@@ -258,32 +388,27 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- konec ----------
-function awardCoins() {
-  const me = S.final && S.final.ranking.find((r) => r.id === myId);
-  const key = S.code + ':' + S.final.ranking.map((r) => r.score).join(',');
-  if (me && LS.get('lastAward', '') !== key) { LS.set('coins', LS.get('coins', 0) + me.coins); LS.set('lastAward', key); }
-}
 function renderEnd() {
   const ov = $('#endOverlay');
-  if (S.phase !== 'end' || !S.final || endDismissed) { ov.classList.add('hidden'); return; }
+  if (!S || S.phase !== 'end' || !S.final || endDismissed || view !== 'game') { ov.classList.add('hidden'); return; }
   ov.classList.remove('hidden');
   const medals = ['🥇', '🥈', '🥉', '4.'];
-  $('#endList').innerHTML = S.final.ranking.map((r, i) => { const p = P(r.id); return `<li style="border-color:${p.color}"><span class="pl">${medals[i]}</span><span class="av">${esc(p.avatar)}</span><span class="n">${esc(p.name)}${r.id === myId ? ' (ty)' : ''}</span><span class="s">${r.score}</span><span class="c">+${r.coins}🪙</span></li>`; }).join('');
+  $('#endList').innerHTML = S.final.ranking.map((r, i) => { const p = P(r.id); return `<li style="border-color:${cssColor(p.color)}"><span class="pl">${medals[i]}</span>${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}${r.id === myId ? ' (ty)' : ''}</span><span class="s">${r.score}</span>${p.accountId ? `<span class="c">+${r.coins}🪙</span>` : ''}</li>`; }).join('');
   const me = S.final.ranking.find((r) => r.id === myId);
-  $('#endCoins').textContent = me ? `Získáváš ${me.coins} mincí · celkem máš ${LS.get('coins', 0)} 🪙` : '';
+  $('#endCoins').textContent = !me ? '' : account ? `Získáváš ${me.coins} 🪙 · na účtu máš ${account.coins} 🪙` : `S účtem bys teď získal(a) ${me.coins} 🪙`;
   $('#toLobbyBtn').classList.toggle('hidden', !isHost());
 }
 $('#toLobbyBtn').onclick = () => socket.emit('lobby');
 $('#closeEndBtn').onclick = () => { endDismissed = true; renderEnd(); };
+$('#endMenuBtn').onclick = leaveRoom;
 
 // ---------- časomíra ----------
 function tick() {
   const fill = $('#timerFill');
-  if (endAt) { const left = Math.max(0, endAt - performance.now()); fill.style.width = (100 * left / totalMs) + '%'; fill.style.background = left < 4000 && S.action && S.action.type === 'question' ? 'linear-gradient(90deg,#e5484d,#ff7a45)' : ''; }
+  if (endAt) { const left = Math.max(0, endAt - performance.now()); fill.style.width = (100 * left / totalMs) + '%'; fill.style.background = left < 4000 && S && S.action && S.action.type === 'question' ? 'linear-gradient(90deg,#e5484d,#ff7a45)' : ''; }
   else fill.style.width = '0';
   requestAnimationFrame(tick);
 }
 
-renderHome();
-loadMap().then(() => { if (S && S.phase !== 'lobby') renderGame(); });
+loadMap().then(() => { if (S && view === 'game') renderGame(); });
 requestAnimationFrame(tick);

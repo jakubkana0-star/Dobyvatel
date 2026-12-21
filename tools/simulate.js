@@ -1,48 +1,78 @@
-// Simulace celé hry: 2 lidští klienti + 1 bot, zrychlený čas. Spuštění: npm test
+// Simulace celé hry s účty: hráč s účtem + host + bot, zrychlený čas. Spuštění: npm test
+// Bez DATABASE_URL se použije dočasný soubor, s ní skutečná databáze.
 const { spawn } = require('child_process');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
 const { io } = require('socket.io-client');
 const PORT = 3999;
-const srv = spawn('node', [path.join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT, TIME_SCALE: '0.05' }, stdio: ['ignore', 'pipe', 'inherit'] });
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dob-'));
+// kopie projektu kvůli oddělenému data/ souboru
+const srv = spawn('node', [path.join(__dirname, '..', 'server.js')], { cwd: tmp, env: { ...process.env, PORT, TIME_SCALE: '0.05', DATA_FILE: path.join(tmp, 'db.json') }, stdio: ['ignore', 'inherit', 'inherit'] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let errors = 0;
+const until = async (fn, ms = 5000) => { const t = Date.now(); while (!fn()) { if (Date.now() - t > ms) throw new Error('timeout'); await sleep(30); } };
+let errors = [];
+const checks = [];
+const check = (name, ok) => { checks.push([name, !!ok]); console.log((ok ? '✔' : '✘') + ' ' + name); };
+
 function client(name) {
   const s = io('http://localhost:' + PORT, { transports: ['websocket'] });
-  const c = { s, name, id: null, state: null, stats: { answers: 0, picks: 0 } };
+  const c = { s, name, id: null, state: null, account: null, token: null, err: null };
   s.on('joined', (j) => (c.id = j.playerId));
-  s.on('errorMsg', (m) => { console.log(name, 'ERROR', m); errors++; });
+  s.on('authOk', (r) => { c.account = r.account; c.token = r.token; });
+  s.on('account', (a) => (c.account = a));
+  s.on('errorMsg', (m) => { c.err = m; });
   s.on('state', (st) => {
     c.state = st; const a = st.action; if (!a || !c.id) return;
-    if (a.type === 'pick' && a.playerId === c.id && c.lastPick !== a.deadline) { c.lastPick = a.deadline; c.stats.picks++; setTimeout(() => s.emit('pick', a.allowed[Math.floor(Math.random() * a.allowed.length)]), 20); }
+    if (a.type === 'pick' && a.playerId === c.id && c.lastPick !== a.deadline) { c.lastPick = a.deadline; setTimeout(() => s.emit('pick', a.allowed[Math.floor(Math.random() * a.allowed.length)]), 20); }
     if (a.type === 'question' && a.participants.includes(c.id) && !a.answered.includes(c.id) && c.lastQ !== a.qid) {
-      c.lastQ = a.qid; c.stats.answers++;
+      c.lastQ = a.qid;
       setTimeout(() => s.emit('answer', { qid: a.qid, value: a.kind === 'choice' ? Math.floor(Math.random() * 4) : Math.round(Math.random() * 2000) }), 30 + Math.random() * 100);
     }
   });
   return c;
 }
+
 (async () => {
-  await sleep(800);
-  const A = client('Alice'); A.s.emit('create', { name: 'Alice', avatar: '🦊' });
-  await sleep(300);
-  const B = client('Bob'); B.s.emit('join', { name: 'Bob', avatar: '🐻', code: A.state.code });
-  await sleep(200);
-  A.s.emit('addBot'); await sleep(200);
-  A.s.emit('settings', { battleRounds: 3 }); await sleep(100);
-  console.log('Hráči:', A.state.players.map((p) => p.name).join(', '));
-  A.s.emit('start');
-  const t0 = Date.now(); const phases = new Set();
-  while (Date.now() - t0 < 60000) { await sleep(100); phases.add(A.state.phase); if (A.state.phase === 'end') break; }
-  const st = A.state;
-  console.log('Fáze:', [...phases].join(' → '));
-  console.log('Obsazená území:', Object.values(st.territories).filter((t) => t.owner).length, '/ 14');
-  console.log('Výsledek:', st.final && st.final.ranking.map((r) => `${st.players.find((p) => p.id === r.id).name}=${r.score} (+${r.coins} mincí)`).join(', '));
-  console.log('Log:', st.log.slice(-4).join(' | '));
-  console.log('Alice:', A.stats, 'Bob:', B.stats);
-  const okRun = st.phase === 'end' && st.final && errors === 0;
-  // návrat do lobby
-  A.s.emit('lobby'); await sleep(200);
-  console.log('Po návratu fáze:', A.state.phase);
-  console.log(okRun && A.state.phase === 'lobby' ? 'TEST OK' : 'TEST SELHAL');
-  srv.kill(); process.exit(okRun ? 0 : 1);
+  try {
+    await sleep(1500);
+    const uname = 'Tester' + Math.floor(Math.random() * 1e5);
+    // --- registrace a přihlášení ---
+    const A = client('A');
+    A.s.emit('register', { name: uname, pin: '1234' });
+    await until(() => A.account);
+    check('registrace dá 100 mincí', A.account.coins === 100);
+    A.s.emit('register', { name: uname.toLowerCase(), pin: '9999' }); await until(() => A.err); check('duplicitní jméno odmítnuto', /už někdo má/.test(A.err)); A.err = null;
+    const X = client('X'); X.s.emit('login', { name: uname, pin: '0000' }); await until(() => X.err); check('špatný PIN odmítnut', /Špatný PIN/.test(X.err));
+    const Y = client('Y'); Y.s.emit('auth', A.token); await until(() => Y.account); check('přihlášení tokenem', Y.account.id === A.account.id);
+    X.s.close(); Y.s.close();
+
+    // --- obchod ---
+    A.s.emit('buy', 'fr_rainbow'); await until(() => A.err); check('nákup bez peněz odmítnut', /Chybí/.test(A.err)); A.err = null;
+    A.s.emit('buy', 'av_dragon'); await until(() => A.account.owned.includes('av_dragon'));
+    check('nákup odečte cenu a nasadí věc', A.account.coins === 40 && A.account.equipped.avatar === 'av_dragon');
+    A.s.emit('equip', 'av_free_3'); await until(() => A.account.equipped.avatar === 'av_free_3'); check('přepnutí na základní profilovku', true);
+    A.s.emit('equip', 'av_dragon'); await until(() => A.account.equipped.avatar === 'av_dragon');
+    A.s.emit('equip', 'ca_rocket'); await until(() => A.err); check('nasazení nekoupené věci odmítnuto', /nemáš/.test(A.err)); A.err = null;
+
+    // --- hra ---
+    A.s.emit('create', {}); await until(() => A.state);
+    const me = () => A.state.players.find((p) => p.id === A.id);
+    check('ve hře je vidět drak', me().avatar === '🐉' && me().accountId === A.account.id);
+    const B = client('B'); B.s.emit('join', { code: A.state.code, guest: { name: 'Bob', avatar: '🐻' } }); await until(() => B.state);
+    check('host má označení', B.state.players.some((p) => p.name === 'Bob (host)'));
+    A.s.emit('addBot'); await sleep(200);
+    A.s.emit('settings', { battleRounds: 2 }); await sleep(100);
+    const coinsBefore = A.account.coins;
+    A.s.emit('start');
+    await until(() => A.state.phase === 'end', 60000);
+    const myRank = A.state.final.ranking.find((r) => r.id === A.id);
+    await until(() => A.account.coins === coinsBefore + myRank.coins, 5000);
+    check(`mince připsány na účet (+${myRank.coins})`, true);
+    check('statistika odehraných her', A.account.stats.games === 1);
+    A.s.emit('lobby'); await until(() => A.state.phase === 'lobby'); check('návrat do lobby', true);
+  } catch (e) { errors.push(e.message); console.log('CHYBA', e.message); }
+  const ok = !errors.length && checks.every((c) => c[1]);
+  console.log(ok ? 'TEST OK' : 'TEST SELHAL');
+  srv.kill(); fs.rmSync(tmp, { recursive: true, force: true }); process.exit(ok ? 0 : 1);
 })();
