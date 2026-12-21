@@ -39,7 +39,8 @@ class PgBackend {
         pin TEXT NOT NULL, data JSONB NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
       CREATE TABLE IF NOT EXISTS sessions (
         token_hash TEXT PRIMARY KEY, account_id INT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
-        created_at TIMESTAMPTZ DEFAULT now());`);
+        created_at TIMESTAMPTZ DEFAULT now());
+      CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value JSONB NOT NULL);`);
   }
   row(r) { return r ? { id: r.id, name: r.name, pin: r.pin, data: r.data } : null; }
   async byKey(k) { return this.row((await this.pool.query('SELECT * FROM accounts WHERE name_key=$1', [k])).rows[0]); }
@@ -52,6 +53,8 @@ class PgBackend {
   async addSession(th, id) { await this.pool.query('INSERT INTO sessions(token_hash,account_id) VALUES($1,$2)', [th, id]); }
   async sessionId(th) { const r = (await this.pool.query('SELECT account_id FROM sessions WHERE token_hash=$1', [th])).rows[0]; return r ? r.account_id : null; }
   async delSession(th) { await this.pool.query('DELETE FROM sessions WHERE token_hash=$1', [th]); }
+  async getMeta(k) { const r = (await this.pool.query('SELECT value FROM meta WHERE key=$1', [k])).rows[0]; return r ? r.value : null; }
+  async setMeta(k, v) { await this.pool.query('INSERT INTO meta(key,value) VALUES($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value', [k, JSON.stringify(v)]); }
 }
 
 // ---------- soubor (jen pro vývoj) ----------
@@ -71,6 +74,8 @@ class FileBackend {
   async addSession(th, id) { this.db.sessions[th] = id; this.flush(); }
   async sessionId(th) { return this.db.sessions[th] ?? null; }
   async delSession(th) { delete this.db.sessions[th]; this.flush(); }
+  async getMeta(k) { return (this.db.meta || {})[k] ?? null; }
+  async setMeta(k, v) { this.db.meta = this.db.meta || {}; this.db.meta[k] = v; this.flush(); }
 }
 
 // ---------- veřejné API ----------
@@ -81,6 +86,9 @@ class Store {
     this.fails = new Map();   // ochrana proti hádání PINu
   }
   async init() { await this.backend.init(); console.log('Účty se ukládají do:', this.backend.kind); }
+
+  getMeta(k) { return this.backend.getMeta(k); }
+  setMeta(k, v) { return this.backend.setMeta(k, v); }
 
   pub(acc) { const d = acc.data; return { id: acc.id, name: acc.name, coins: d.coins, owned: d.owned, equipped: d.equipped, stats: d.stats }; }
 

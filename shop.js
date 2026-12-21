@@ -20,6 +20,30 @@ const ITEMS = [
   { id: 'av_skull',   slot: 'avatar', name: 'Lebka',        value: '💀', price: 150 },
   { id: 'av_pumpkin', slot: 'avatar', name: 'Dýně',         value: '🎃', price: 100 },
   { id: 'av_peacock', slot: 'avatar', name: 'Páv',          value: '🦚', price: 250 },
+  { id: 'av_koala',   slot: 'avatar', name: 'Koala',        value: '🐨', price: 60 },
+  { id: 'av_hedgehog',slot: 'avatar', name: 'Ježek',        value: '🦔', price: 60 },
+  { id: 'av_sloth',   slot: 'avatar', name: 'Lenochod',     value: '🦥', price: 80 },
+  { id: 'av_otter',   slot: 'avatar', name: 'Vydra',        value: '🦦', price: 80 },
+  { id: 'av_parrot',  slot: 'avatar', name: 'Papoušek',     value: '🦜', price: 80 },
+  { id: 'av_octopus2',slot: 'avatar', name: 'Velryba',      value: '🐳', price: 90 },
+  { id: 'av_bee',     slot: 'avatar', name: 'Včelka',       value: '🐝', price: 60 },
+  { id: 'av_ghost',   slot: 'avatar', name: 'Duch',         value: '👻', price: 100 },
+  { id: 'av_pirate',  slot: 'avatar', name: 'Pirát',        value: '🏴‍☠️', price: 150 },
+  { id: 'av_astro',   slot: 'avatar', name: 'Astronaut',    value: '🧑‍🚀', price: 180 },
+  { id: 'av_detective',slot:'avatar', name: 'Detektiv',     value: '🕵️', price: 150 },
+  { id: 'av_genie',   slot: 'avatar', name: 'Džin',         value: '🧞', price: 180 },
+  { id: 'av_zombie',  slot: 'avatar', name: 'Zombie',       value: '🧟', price: 150 },
+  { id: 'av_santa',   slot: 'avatar', name: 'Santa',        value: '🎅', price: 120 },
+  { id: 'av_snowman', slot: 'avatar', name: 'Sněhulák',     value: '⛄', price: 100 },
+  { id: 'av_cool',    slot: 'avatar', name: 'Frajer',       value: '😎', price: 80 },
+  { id: 'av_nerd',    slot: 'avatar', name: 'Šprt',         value: '🤓', price: 80 },
+  { id: 'av_party',   slot: 'avatar', name: 'Pařmen',       value: '🥳', price: 100 },
+  { id: 'av_devil',   slot: 'avatar', name: 'Čertík',       value: '😈', price: 150 },
+  { id: 'av_clown',   slot: 'avatar', name: 'Klaun',        value: '🤡', price: 120 },
+  { id: 'av_mage',    slot: 'avatar', name: 'Čarodějka',    value: '🧙‍♀️', price: 150 },
+  { id: 'av_knight',  slot: 'avatar', name: 'Rytíř',        value: '🛡️', price: 200 },
+  { id: 'av_gem',     slot: 'avatar', name: 'Diamant',      value: '💎', price: 400 },
+  { id: 'av_crown2',  slot: 'avatar', name: 'Trofej',       value: '🏆', price: 500 },
 
   // ---- rámečky (vzhled je v CSS třídě fr-<value>) ----
   { id: 'fr_none',    slot: 'frame', name: 'Bez rámečku', value: 'none',    price: 0 },
@@ -28,7 +52,16 @@ const ITEMS = [
   { id: 'fr_fire',    slot: 'frame', name: 'Ohnivý',      value: 'fire',    price: 200 },
   { id: 'fr_ice',     slot: 'frame', name: 'Ledový',      value: 'ice',     price: 200 },
   { id: 'fr_neon',    slot: 'frame', name: 'Neonový',     value: 'neon',    price: 250 },
+  { id: 'fr_bronze',  slot: 'frame', name: 'Bronzový',    value: 'bronze',  price: 50 },
+  { id: 'fr_pink',    slot: 'frame', name: 'Růžový',      value: 'pink',    price: 100 },
+  { id: 'fr_purple',  slot: 'frame', name: 'Fialový',     value: 'purple',  price: 120 },
+  { id: 'fr_toxic',   slot: 'frame', name: 'Jedovatý',    value: 'toxic',   price: 220 },
+  { id: 'fr_ocean',   slot: 'frame', name: 'Oceán',       value: 'ocean',   price: 220 },
+  { id: 'fr_pulse',   slot: 'frame', name: 'Tepající',    value: 'pulse',   price: 300 },
+  { id: 'fr_galaxy',  slot: 'frame', name: 'Galaxie',     value: 'galaxy',  price: 450 },
   { id: 'fr_rainbow', slot: 'frame', name: 'Duhový',      value: 'rainbow', price: 400 },
+  { id: 'fr_diamond', slot: 'frame', name: 'Diamantový',  value: 'diamond', price: 600 },
+  { id: 'fr_legend',  slot: 'frame', name: 'Legendární',  value: 'legend',  price: 900 },
 
   // ---- hrady ----
   { id: 'ca_castle',  slot: 'castle', name: 'Hrad',          value: '🏰', price: 0 },
@@ -40,6 +73,16 @@ const ITEMS = [
   { id: 'ca_moai',    slot: 'castle', name: 'Socha moai',    value: '🗿', price: 250 },
   { id: 'ca_volcano', slot: 'castle', name: 'Sopka',         value: '🌋', price: 300 },
   { id: 'ca_rocket',  slot: 'castle', name: 'Raketa',        value: '🚀', price: 350 },
+  { id: 'ca_tent',    slot: 'castle', name: 'Stan',          value: '⛺', price: 80 },
+  { id: 'ca_hut',     slot: 'castle', name: 'Chýše',         value: '🛖', price: 100 },
+  { id: 'ca_igloo',   slot: 'castle', name: 'Iglú',          value: '🧊', price: 150 },
+  { id: 'ca_factory', slot: 'castle', name: 'Továrna',       value: '🏭', price: 180 },
+  { id: 'ca_stadium', slot: 'castle', name: 'Stadion',       value: '🏟️', price: 220 },
+  { id: 'ca_ferris',  slot: 'castle', name: 'Pouť',          value: '🎡', price: 220 },
+  { id: 'ca_ship',    slot: 'castle', name: 'Pirátská loď',  value: '⛵', price: 250 },
+  { id: 'ca_ufo',     slot: 'castle', name: 'UFO',           value: '🛸', price: 400 },
+  { id: 'ca_dragon',  slot: 'castle', name: 'Dračí doupě',   value: '🐉', price: 450 },
+  { id: 'ca_crown',   slot: 'castle', name: 'Královský trůn',value: '👑', price: 600 },
 
   // ---- barvy na mapě (null = přidělí hra) ----
   { id: 'co_auto',   slot: 'color', name: 'Podle hry',  value: null,      price: 0 },
@@ -49,6 +92,14 @@ const ITEMS = [
   { id: 'co_orange', slot: 'color', name: 'Oranžová',   value: '#e67e22', price: 120 },
   { id: 'co_gold',   slot: 'color', name: 'Zlatá',      value: '#c9a227', price: 200 },
   { id: 'co_black',  slot: 'color', name: 'Černá',      value: '#2d3436', price: 200 },
+  { id: 'co_lime',   slot: 'color', name: 'Limetková',  value: '#7cb518', price: 120 },
+  { id: 'co_sky',    slot: 'color', name: 'Nebeská',    value: '#3fa7d6', price: 120 },
+  { id: 'co_brown',  slot: 'color', name: 'Čokoládová', value: '#8b5a2b', price: 120 },
+  { id: 'co_navy',   slot: 'color', name: 'Námořnická', value: '#243b6b', price: 150 },
+  { id: 'co_wine',   slot: 'color', name: 'Vínová',     value: '#8e1b3a', price: 150 },
+  { id: 'co_mint',   slot: 'color', name: 'Mátová',     value: '#2ec4a6', price: 150 },
+  { id: 'co_coral',  slot: 'color', name: 'Korálová',   value: '#ff6f59', price: 150 },
+  { id: 'co_silver', slot: 'color', name: 'Stříbrná',   value: '#8d99ae', price: 200 },
 
   // ---- titulky ----
   { id: 'ti_none',     slot: 'title', name: 'Bez titulu',       value: '',                 price: 0 },
@@ -63,6 +114,56 @@ const ITEMS = [
   { id: 'ti_terror',   slot: 'title', name: 'Postrach krajů',   value: 'Postrach krajů',   price: 300 },
   { id: 'ti_unbeat',   slot: 'title', name: 'Neporazitelný',    value: 'Neporazitelný',    price: 400 },
   { id: 'ti_legend',   slot: 'title', name: 'Legenda',          value: 'Legenda',          price: 600 },
+  { id: 'ti_rookie',   slot: 'title', name: 'Zelenáč',          value: 'Zelenáč',          price: 30 },
+  { id: 'ti_lucky',    slot: 'title', name: 'Kliďas',           value: 'Kliďas',           price: 60 },
+  { id: 'ti_strat',    slot: 'title', name: 'Stratég',          value: 'Stratég',          price: 120 },
+  { id: 'ti_sniper',   slot: 'title', name: 'Ostrostřelec',     value: 'Ostrostřelec',     price: 150 },
+  { id: 'ti_wall',     slot: 'title', name: 'Nedobytný hrad',   value: 'Nedobytný hrad',   price: 200 },
+  { id: 'ti_wiki',     slot: 'title', name: 'Chodící Wikipedie',value: 'Chodící Wikipedie',price: 250 },
+  { id: 'ti_king',     slot: 'title', name: 'Král Riskuj',      value: 'Král Riskuj',      price: 300 },
+  { id: 'ti_queen',    slot: 'title', name: 'Královna Riskuj',  value: 'Královna Riskuj',  price: 300 },
+  { id: 'ti_emperor',  slot: 'title', name: 'Císař',            value: 'Císař',            price: 500 },
+  { id: 'ti_goat',     slot: 'title', name: 'Nejlepší všech dob', value: 'Nejlepší všech dob', price: 800 },
+
+  // ---- barva jména (CSS třída nc-<value>) ----
+  { id: 'nc_none',    slot: 'namecolor', name: 'Obyčejná',  value: 'none',    price: 0 },
+  { id: 'nc_gold',    slot: 'namecolor', name: 'Zlatá',     value: 'gold',    price: 120 },
+  { id: 'nc_red',     slot: 'namecolor', name: 'Ohnivá',    value: 'red',     price: 120 },
+  { id: 'nc_blue',    slot: 'namecolor', name: 'Ledová',    value: 'blue',    price: 120 },
+  { id: 'nc_green',   slot: 'namecolor', name: 'Neonová',   value: 'green',   price: 150 },
+  { id: 'nc_sunset',  slot: 'namecolor', name: 'Západ slunce', value: 'sunset', price: 250 },
+  { id: 'nc_rainbow', slot: 'namecolor', name: 'Duhová',    value: 'rainbow', price: 400 },
+
+  // ---- emoty (posílají se během hry; koupené emoty se nenasazují, máš je všechny) ----
+  { id: 'em_thumb',   slot: 'emote', name: 'Palec',      value: '👍', price: 0 },
+  { id: 'em_laugh',   slot: 'emote', name: 'Smích',      value: '😂', price: 0 },
+  { id: 'em_wow',     slot: 'emote', name: 'Úžas',       value: '😮', price: 0 },
+  { id: 'em_clap',    slot: 'emote', name: 'Potlesk',    value: '👏', price: 0 },
+  { id: 'em_fire',    slot: 'emote', name: 'Oheň',       value: '🔥', price: 40 },
+  { id: 'em_cool',    slot: 'emote', name: 'Frajer',     value: '😎', price: 40 },
+  { id: 'em_think',   slot: 'emote', name: 'Přemýšlím',  value: '🤔', price: 40 },
+  { id: 'em_cry',     slot: 'emote', name: 'Pláč',       value: '😭', price: 50 },
+  { id: 'em_party',   slot: 'emote', name: 'Oslava',     value: '🥳', price: 50 },
+  { id: 'em_angry',   slot: 'emote', name: 'Vztek',      value: '😡', price: 50 },
+  { id: 'em_mind',    slot: 'emote', name: 'Vybuchlá hlava', value: '🤯', price: 60 },
+  { id: 'em_pray',    slot: 'emote', name: 'Prosím',     value: '🙏', price: 60 },
+  { id: 'em_eyes',    slot: 'emote', name: 'Koukám',     value: '👀', price: 60 },
+  { id: 'em_sword',   slot: 'emote', name: 'Do útoku',   value: '⚔️', price: 80 },
+  { id: 'em_shield',  slot: 'emote', name: 'Obrana',     value: '🛡️', price: 80 },
+  { id: 'em_clown',   slot: 'emote', name: 'Klaun',      value: '🤡', price: 80 },
+  { id: 'em_skull',   slot: 'emote', name: 'Jsem mrtvej', value: '💀', price: 80 },
+  { id: 'em_snail',   slot: 'emote', name: 'Šnek',       value: '🐌', price: 80 },
+  { id: 'em_goat',    slot: 'emote', name: 'Koza (GOAT)', value: '🐐', price: 100 },
+  { id: 'em_crown',   slot: 'emote', name: 'Král',       value: '👑', price: 120 },
+  { id: 'em_bomb',    slot: 'emote', name: 'Bomba',      value: '💣', price: 120 },
+  { id: 'tx_gg',      slot: 'emote', name: 'GG',         value: 'GG', price: 60 },
+  { id: 'tx_close',   slot: 'emote', name: 'O fous!',    value: 'To bylo o fous!', price: 80 },
+  { id: 'tx_luck',    slot: 'emote', name: 'Kliku máš!', value: 'Ty máš ale kliku!', price: 80 },
+  { id: 'tx_easy',    slot: 'emote', name: 'Brnkačka',   value: 'Tohle byla brnkačka 😏', price: 100 },
+  { id: 'tx_revenge', slot: 'emote', name: 'Odplata',    value: 'To ti vrátím! 😤', price: 100 },
+  { id: 'tx_bye',     slot: 'emote', name: 'Pá pá hrade',value: 'Pá pá, hrade! 👋🏰', price: 150 },
+  { id: 'tx_genius',  slot: 'emote', name: 'Génius',     value: 'Já jsem prostě génius 🧠', price: 150 },
+  { id: 'tx_sorry',   slot: 'emote', name: 'Promiň',     value: 'Promiň, nešlo to jinak 😇', price: 150 },
 ];
 
 const SLOTS = [
@@ -71,16 +172,18 @@ const SLOTS = [
   { id: 'castle', name: 'Hrady' },
   { id: 'color',  name: 'Barvy' },
   { id: 'title',  name: 'Titulky' },
+  { id: 'namecolor', name: 'Barva jména' },
+  { id: 'emote',  name: 'Emoty' },
 ];
 
 const byId = new Map(ITEMS.map((i) => [i.id, i]));
 const find = (id) => byId.get(id);
-const DEFAULT_EQUIPPED = { avatar: 'av_free_0', frame: 'fr_none', castle: 'ca_castle', color: 'co_auto', title: 'ti_none' };
+const DEFAULT_EQUIPPED = { avatar: 'av_free_0', frame: 'fr_none', castle: 'ca_castle', color: 'co_auto', title: 'ti_none', namecolor: 'nc_none' };
 
 // Převede vybavení účtu na to, co uvidí ostatní ve hře
 function look(equipped = {}) {
   const v = (slot) => (find(equipped[slot]) || find(DEFAULT_EQUIPPED[slot])).value;
-  return { avatar: v('avatar'), frame: v('frame'), castle: v('castle'), prefColor: v('color'), title: v('title') };
+  return { avatar: v('avatar'), frame: v('frame'), castle: v('castle'), prefColor: v('color'), title: v('title'), nameColor: v('namecolor') };
 }
 
 module.exports = { ITEMS, SLOTS, FREE_AVATARS, find, look, DEFAULT_EQUIPPED };

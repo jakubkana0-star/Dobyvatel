@@ -39,6 +39,26 @@
    "id": "mix",
    "name": "Jídlo a všehochuť",
    "icon": "🍲"
+  },
+  {
+   "id": "film",
+   "name": "Film a hudba",
+   "icon": "🎬"
+  },
+  {
+   "id": "vesmir",
+   "name": "Vesmír",
+   "icon": "🚀"
+  },
+  {
+   "id": "jazyk",
+   "name": "Jazyk a slova",
+   "icon": "🗣️"
+  },
+  {
+   "id": "telo",
+   "name": "Lidské tělo a zdraví",
+   "icon": "🫀"
   }
  ],
  "_poznamka": "U výběrových otázek je SPRÁVNÁ ODPOVĚĎ VŽDY PRVNÍ v poli a. Hra je při zobrazení zamíchá. U tipovaček je n správné číslo a u jednotka.",
@@ -5192,6 +5212,1696 @@
     "Linecké",
     "Vanilkové rohlíčky"
    ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo režíroval film Titanic?",
+   "a": [
+    "James Cameron",
+    "Steven Spielberg",
+    "Christopher Nolan",
+    "Ridley Scott"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje lví mládě, hlavní hrdina Lvího krále?",
+   "a": [
+    "Simba",
+    "Mufasa",
+    "Scar",
+    "Nala"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo hrál kapitána Jacka Sparrowa?",
+   "a": [
+    "Johnny Depp",
+    "Orlando Bloom",
+    "Brad Pitt",
+    "Leonardo DiCaprio"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Ve které filmové sérii vystupují rytíři Jedi?",
+   "a": [
+    "Star Wars",
+    "Star Trek",
+    "Matrix",
+    "Pán prstenů"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje čaroděj z Pána prstenů, který je nejdřív Šedý a pak Bílý?",
+   "a": [
+    "Gandalf",
+    "Saruman",
+    "Radagast",
+    "Brumbál"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo hrál Forresta Gumpa?",
+   "a": [
+    "Tom Hanks",
+    "Tom Cruise",
+    "Kevin Costner",
+    "Robin Williams"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje škola čar a kouzel z Harryho Pottera?",
+   "a": [
+    "Bradavice",
+    "Krásnohůlky",
+    "Kruval",
+    "Godrikův důl"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Ze které země pochází zpěvačka Adele?",
+   "a": [
+    "Ze Spojeného království",
+    "Z USA",
+    "Z Irska",
+    "Z Kanady"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo složil hudbu k filmům Star Wars a Jurský park?",
+   "a": [
+    "John Williams",
+    "Hans Zimmer",
+    "Ennio Morricone",
+    "Howard Shore"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje zelený zlobr z animovaného filmu?",
+   "a": [
+    "Shrek",
+    "Hulk",
+    "Grinch",
+    "Yoda"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo hrál Jamese Bonda ve filmu Casino Royale (2006)?",
+   "a": [
+    "Daniel Craig",
+    "Pierce Brosnan",
+    "Sean Connery",
+    "Roger Moore"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje sněhulák z Ledového království?",
+   "a": [
+    "Olaf",
+    "Sven",
+    "Kristoff",
+    "Hans"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo hrál v Pelíškách vojáka Šebka?",
+   "a": [
+    "Miroslav Donutil",
+    "Jiří Kodet",
+    "Bolek Polívka",
+    "Ondřej Vetchý"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Ve které zemi sídlí filmový průmysl přezdívaný Bollywood?",
+   "a": [
+    "V Indii",
+    "V Pákistánu",
+    "V Bangladéši",
+    "Na Srí Lance"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje syn Homera Simpsona?",
+   "a": [
+    "Bart",
+    "Ned",
+    "Milhouse",
+    "Moe"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Na jaký nástroj hrál Jimi Hendrix?",
+   "a": [
+    "Na kytaru",
+    "Na bicí",
+    "Na saxofon",
+    "Na klavír"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo nazpíval píseň Billie Jean?",
+   "a": [
+    "Michael Jackson",
+    "Prince",
+    "Stevie Wonder",
+    "Elton John"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Ze které země pochází kapela U2?",
+   "a": [
+    "Z Irska",
+    "Z Velké Británie",
+    "Z USA",
+    "Z Austrálie"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo složil hudbu k Třem oříškům pro Popelku?",
+   "a": [
+    "Karel Svoboda",
+    "Jaroslav Uhlíř",
+    "Petr Hapka",
+    "Zdeněk Merta"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo nazpíval píseň Jožin z bažin?",
+   "a": [
+    "Ivan Mládek",
+    "Karel Gott",
+    "Jiří Suchý",
+    "Michal David"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo zpíval píseň Půlnoční?",
+   "a": [
+    "Václav Neckář",
+    "Karel Gott",
+    "Michal David",
+    "Petr Janda"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kolik členů měli Beatles?",
+   "a": [
+    "4",
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo byl bubeníkem Beatles?",
+   "a": [
+    "Ringo Starr",
+    "Paul McCartney",
+    "George Harrison",
+    "John Lennon"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje mořská víla z Disneyho filmu?",
+   "a": [
+    "Ariel",
+    "Elsa",
+    "Merida",
+    "Jasmína"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém městě se odehrává seriál Přátelé?",
+   "a": [
+    "V New Yorku",
+    "V Los Angeles",
+    "V Chicagu",
+    "V Bostonu"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo hrál Terminátora?",
+   "a": [
+    "Arnold Schwarzenegger",
+    "Sylvester Stallone",
+    "Bruce Willis",
+    "Jean-Claude Van Damme"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Kdo napsal a nazpíval píseň Imagine?",
+   "a": [
+    "John Lennon",
+    "Paul McCartney",
+    "Bob Dylan",
+    "David Bowie"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje Rumcajsova žena?",
+   "a": [
+    "Manka",
+    "Anča",
+    "Bětka",
+    "Mařenka"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jaká zvířata jsou Bob a Bobek z večerníčku?",
+   "a": [
+    "Králíci",
+    "Zajíci",
+    "Myši",
+    "Psi"
+   ]
+  },
+  {
+   "c": "film",
+   "q": "Jak se jmenuje rybka, kterou hledá její táta Marlin?",
+   "a": [
+    "Nemo",
+    "Dory",
+    "Bubbles",
+    "Gill"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Která planeta Sluneční soustavy je nejmenší?",
+   "a": [
+    "Merkur",
+    "Mars",
+    "Venuše",
+    "Pluto"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenuje hvězdná soustava nejbližší Slunci?",
+   "a": [
+    "Alfa Centauri",
+    "Sírius",
+    "Vega",
+    "Betelgeuze"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Na které planetě trvá den déle než rok?",
+   "a": [
+    "Na Venuši",
+    "Na Merkuru",
+    "Na Marsu",
+    "Na Jupiteru"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenovala první žena ve vesmíru?",
+   "a": [
+    "Valentina Těreškovová",
+    "Sally Rideová",
+    "Světlana Savická",
+    "Peggy Whitsonová"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Ve kterém roce poprvé přistál člověk na Měsíci?",
+   "a": [
+    "1969",
+    "1965",
+    "1972",
+    "1961"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenoval americký program přistání na Měsíci?",
+   "a": [
+    "Apollo",
+    "Gemini",
+    "Mercury",
+    "Vostok"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Kolem které planety obíhá měsíc Io?",
+   "a": [
+    "Kolem Jupiteru",
+    "Kolem Saturnu",
+    "Kolem Neptunu",
+    "Kolem Uranu"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Které těleso bylo do roku 2006 vedeno jako devátá planeta?",
+   "a": [
+    "Pluto",
+    "Ceres",
+    "Eris",
+    "Makemake"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Co měří světelný rok?",
+   "a": [
+    "Vzdálenost",
+    "Čas",
+    "Rychlost",
+    "Hmotnost"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenuje vesmírný dalekohled vypuštěný v roce 1990?",
+   "a": [
+    "Hubbleův",
+    "Keplerův",
+    "Webbův",
+    "Herschelův"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Kdo jako první vystoupil do volného vesmíru?",
+   "a": [
+    "Alexej Leonov",
+    "Jurij Gagarin",
+    "Neil Armstrong",
+    "Ed White"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Která planeta obíhá Slunce „vleže na boku“?",
+   "a": [
+    "Uran",
+    "Neptun",
+    "Saturn",
+    "Venuše"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se nazývá hranice černé díry, odkud už nic neunikne?",
+   "a": [
+    "Horizont událostí",
+    "Singularita",
+    "Akreční disk",
+    "Fotosféra"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Z čeho jsou převážně Saturnovy prstence?",
+   "a": [
+    "Z ledu",
+    "Z plynu",
+    "Z písku",
+    "Ze železa"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenuje největší sopka Sluneční soustavy?",
+   "a": [
+    "Olympus Mons",
+    "Mauna Kea",
+    "Etna",
+    "Valles Marineris"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Které těleso září na noční obloze nejjasněji hned po Měsíci?",
+   "a": [
+    "Venuše",
+    "Sírius",
+    "Jupiter",
+    "Polárka"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenuje vesmírná stanice, která obíhá Zemi od roku 1998?",
+   "a": [
+    "ISS (Mezinárodní vesmírná stanice)",
+    "Mir",
+    "Skylab",
+    "Saljut"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Na které planetě jezdí rover Perseverance?",
+   "a": [
+    "Na Marsu",
+    "Na Měsíci",
+    "Na Venuši",
+    "Na Merkuru"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Kolik planet Sluneční soustavy má prstence?",
+   "a": [
+    "4",
+    "1",
+    "2",
+    "8"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Která velká spirální galaxie je nejblíž Mléčné dráze?",
+   "a": [
+    "Galaxie v Andromedě",
+    "Galaxie v Trojúhelníku",
+    "Vírová galaxie",
+    "Galaxie Sombrero"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Kterou planetu objevil William Herschel?",
+   "a": [
+    "Uran",
+    "Neptun",
+    "Saturn",
+    "Pluto"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Která sonda je nejdál od Země?",
+   "a": [
+    "Voyager 1",
+    "Voyager 2",
+    "Pioneer 10",
+    "New Horizons"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Která vrstva atmosféry chrání Zemi před UV zářením?",
+   "a": [
+    "Ozonová vrstva",
+    "Ionosféra",
+    "Magnetosféra",
+    "Troposféra"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Která kometa se k Zemi vrací zhruba každých 76 let?",
+   "a": [
+    "Halleyova",
+    "Hale-Boppova",
+    "Enckeova",
+    "Shoemaker-Levy 9"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenovala první československá družice?",
+   "a": [
+    "Magion",
+    "Sputnik",
+    "Mimosa",
+    "Remek"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Ve kterém souhvězdí je Polárka?",
+   "a": [
+    "V Malém voze",
+    "Ve Velkém voze",
+    "V Orionu",
+    "V Kasiopeji"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Které souhvězdí má „pás“ ze tří hvězd v řadě?",
+   "a": [
+    "Orion",
+    "Štír",
+    "Labuť",
+    "Lev"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenuje mohutný výbuch hvězdy na konci jejího života?",
+   "a": [
+    "Supernova",
+    "Kvasar",
+    "Pulsar",
+    "Mlhovina"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Co je exoplaneta?",
+   "a": [
+    "Planeta mimo Sluneční soustavu",
+    "Trpasličí planeta",
+    "Měsíc obří planety",
+    "Planeta bez atmosféry"
+   ]
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak se jmenuje raketa SpaceX, která běžně létá na oběžnou dráhu?",
+   "a": [
+    "Falcon 9",
+    "Saturn V",
+    "Sojuz",
+    "Ariane 5"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik pádů má čeština?",
+   "a": [
+    "7",
+    "6",
+    "5",
+    "8"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje 5. pád v češtině?",
+   "a": [
+    "Vokativ",
+    "Lokál",
+    "Instrumentál",
+    "Dativ"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Které z těchto slov je vyjmenované po B?",
+   "a": [
+    "bydlit",
+    "bílý",
+    "bitva",
+    "bič"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se anglicky řekne „kniha“?",
+   "a": [
+    "Book",
+    "Livre",
+    "Buch",
+    "Libro"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Co znamená německé slovo „Danke“?",
+   "a": [
+    "Děkuji",
+    "Ahoj",
+    "Prosím",
+    "Na shledanou"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Které slovo má opačný význam než „starý“?",
+   "a": [
+    "Mladý",
+    "Moudrý",
+    "Pomalý",
+    "Malý"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Které slovo znamená totéž co „rychlý“?",
+   "a": [
+    "Hbitý",
+    "Líný",
+    "Pomalý",
+    "Těžký"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik písmen má anglická abeceda?",
+   "a": [
+    "26",
+    "24",
+    "28",
+    "30"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jaký jazyk je úřední v Argentině?",
+   "a": [
+    "Španělština",
+    "Portugalština",
+    "Italština",
+    "Angličtina"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Ve které zemi se mluví persky (farsí)?",
+   "a": [
+    "V Íránu",
+    "V Iráku",
+    "V Turecku",
+    "V Egyptě"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se španělsky řekne „děkuji“?",
+   "a": [
+    "Gracias",
+    "Merci",
+    "Grazie",
+    "Obrigado"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se italsky řekne „ahoj“?",
+   "a": [
+    "Ciao",
+    "Hola",
+    "Salut",
+    "Hallo"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Z jakého jazyka pochází slovo „tsunami“?",
+   "a": [
+    "Z japonštiny",
+    "Z čínštiny",
+    "Z korejštiny",
+    "Z havajštiny"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje znaménko nad písmenem „á“?",
+   "a": [
+    "Čárka",
+    "Háček",
+    "Kroužek",
+    "Přehláska"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje znaménko nad písmenem „ů“?",
+   "a": [
+    "Kroužek",
+    "Čárka",
+    "Háček",
+    "Tečka"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jaký slovní druh je slovo „rychle“?",
+   "a": [
+    "Příslovce",
+    "Přídavné jméno",
+    "Sloveso",
+    "Předložka"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jaký slovní druh je slovo „pes“?",
+   "a": [
+    "Podstatné jméno",
+    "Sloveso",
+    "Příslovce",
+    "Zájmeno"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik slovních druhů má čeština?",
+   "a": [
+    "10",
+    "8",
+    "9",
+    "12"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Které z těchto slov se píše s velkým počátečním písmenem?",
+   "a": [
+    "Vltava",
+    "pondělí",
+    "leden",
+    "čeština"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje slovo, které se čte stejně odpředu i odzadu (např. kajak)?",
+   "a": [
+    "Palindrom",
+    "Anagram",
+    "Homonymum",
+    "Synonymum"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje přesmyčka, kdy z písmen jednoho slova vznikne jiné (lampa – palma)?",
+   "a": [
+    "Anagram",
+    "Palindrom",
+    "Akronym",
+    "Antonymum"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Kterým jazykem mluví jako mateřským nejvíc lidí na světě?",
+   "a": [
+    "Čínštinou",
+    "Angličtinou",
+    "Španělštinou",
+    "Hindštinou"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje první písmeno řecké abecedy?",
+   "a": [
+    "Alfa",
+    "Beta",
+    "Omega",
+    "Delta"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje poslední písmeno řecké abecedy?",
+   "a": [
+    "Omega",
+    "Zéta",
+    "Omikron",
+    "Ypsilon"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se francouzsky řekne „dobrý den“?",
+   "a": [
+    "Bonjour",
+    "Bonsoir",
+    "Buongiorno",
+    "Guten Tag"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Které z těchto slov je zdrobnělina?",
+   "a": [
+    "Domeček",
+    "Domov",
+    "Domácí",
+    "Dómy"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje slovo s opačným významem?",
+   "a": [
+    "Antonymum",
+    "Synonymum",
+    "Homonymum",
+    "Pseudonym"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Jak se jmenuje smyšlené jméno, pod kterým autor píše?",
+   "a": [
+    "Pseudonym",
+    "Anonym",
+    "Antonym",
+    "Akronym"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Který z těchto jazyků je slovanský?",
+   "a": [
+    "Polština",
+    "Maďarština",
+    "Rumunština",
+    "Litevština"
+   ]
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik úředních jazyků má Švýcarsko?",
+   "a": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Který orgán pumpuje krev do celého těla?",
+   "a": [
+    "Srdce",
+    "Játra",
+    "Plíce",
+    "Ledviny"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Ve které části těla je čéška?",
+   "a": [
+    "V koleni",
+    "V lokti",
+    "V rameni",
+    "V kotníku"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenuje nejdelší kost v lidském těle?",
+   "a": [
+    "Stehenní kost",
+    "Holenní kost",
+    "Pažní kost",
+    "Vřetenní kost"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Která látka v krvi přenáší kyslík?",
+   "a": [
+    "Hemoglobin",
+    "Inzulin",
+    "Adrenalin",
+    "Melanin"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Který orgán vyrábí inzulin?",
+   "a": [
+    "Slinivka břišní",
+    "Játra",
+    "Ledviny",
+    "Žaludek"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kolik smyslů má člověk podle tradičního dělení?",
+   "a": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kde je v těle sval biceps?",
+   "a": [
+    "V paži",
+    "Ve stehně",
+    "V lýtku",
+    "Na zádech"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Která část oka určuje jeho barvu?",
+   "a": [
+    "Duhovka",
+    "Zornice",
+    "Sítnice",
+    "Čočka"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kolik krevních skupin rozlišuje systém AB0?",
+   "a": [
+    "4",
+    "3",
+    "2",
+    "8"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Která krevní skupina je univerzální dárce?",
+   "a": [
+    "0 negativní",
+    "AB pozitivní",
+    "A pozitivní",
+    "B negativní"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Který orgán tvoří žluč?",
+   "a": [
+    "Játra",
+    "Žlučník",
+    "Slinivka břišní",
+    "Žaludek"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenuje lékař pro děti?",
+   "a": [
+    "Pediatr",
+    "Geriatr",
+    "Ortoped",
+    "Dermatolog"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenuje lékař, který léčí kůži?",
+   "a": [
+    "Dermatolog",
+    "Kardiolog",
+    "Neurolog",
+    "Urolog"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Co léčí kardiolog?",
+   "a": [
+    "Srdce",
+    "Mozek",
+    "Kosti",
+    "Oči"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kterého vitaminu je hodně v citrusech?",
+   "a": [
+    "Vitaminu C",
+    "Vitaminu D",
+    "Vitaminu K",
+    "Vitaminu B12"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenuje tvrdá vrstva na povrchu zubů?",
+   "a": [
+    "Sklovina",
+    "Dentin",
+    "Zubní cement",
+    "Dřeň"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Co spojuje svaly s kostmi?",
+   "a": [
+    "Šlachy",
+    "Vazy",
+    "Chrupavky",
+    "Nervy"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenují nejmenší cévy v těle?",
+   "a": [
+    "Vlásečnice",
+    "Tepny",
+    "Žíly",
+    "Aorty"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenuje největší tepna v těle?",
+   "a": [
+    "Aorta",
+    "Krkavice",
+    "Plicnice",
+    "Stehenní tepna"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Která kost chrání mozek?",
+   "a": [
+    "Lebka",
+    "Hrudní kost",
+    "Pánev",
+    "Obratel"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Který hormon tělo vyplaví, když se lekneme?",
+   "a": [
+    "Adrenalin",
+    "Inzulin",
+    "Melatonin",
+    "Estrogen"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Který hormon pomáhá řídit spánek?",
+   "a": [
+    "Melatonin",
+    "Adrenalin",
+    "Inzulin",
+    "Testosteron"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kde máme nejvíc chuťových pohárků?",
+   "a": [
+    "Na jazyku",
+    "V nose",
+    "V uších",
+    "Na rtech"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kde v těle je Achillova šlacha?",
+   "a": [
+    "Nad patou",
+    "Ve stehně",
+    "V rameni",
+    "V zápěstí"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kolik obratlů má krční páteř člověka?",
+   "a": [
+    "7",
+    "5",
+    "12",
+    "9"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenuje kost v nadloktí?",
+   "a": [
+    "Kost pažní",
+    "Kost loketní",
+    "Kost vřetenní",
+    "Kost klíční"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Který vnitřní orgán je největší?",
+   "a": [
+    "Játra",
+    "Plíce",
+    "Srdce",
+    "Žaludek"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Kdo popsal krevní oběh v roce 1628?",
+   "a": [
+    "William Harvey",
+    "Hippokratés",
+    "Louis Pasteur",
+    "Galénos"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Jak se jmenuje lékař, který léčí oči?",
+   "a": [
+    "Oftalmolog",
+    "Otorinolaryngolog",
+    "Ortoped",
+    "Onkolog"
+   ]
+  },
+  {
+   "c": "telo",
+   "q": "Co spojuje kosti navzájem v kloubu?",
+   "a": [
+    "Vazy",
+    "Šlachy",
+    "Svaly",
+    "Cévy"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Řecka?",
+   "a": [
+    "Athény",
+    "Soluň",
+    "Patra",
+    "Heraklion"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Indie?",
+   "a": [
+    "Nové Dillí",
+    "Bombaj",
+    "Kalkata",
+    "Bengalúru"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Číny?",
+   "a": [
+    "Peking",
+    "Šanghaj",
+    "Hongkong",
+    "Kanton"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Jaké je hlavní město Švédska?",
+   "a": [
+    "Stockholm",
+    "Göteborg",
+    "Malmö",
+    "Oslo"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Které zemi se říká země ohně a ledu?",
+   "a": [
+    "Islandu",
+    "Norsku",
+    "Grónsku",
+    "Finsku"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Ve kterém státě USA je hora Rushmore s tvářemi prezidentů?",
+   "a": [
+    "V Jižní Dakotě",
+    "Ve Wyomingu",
+    "V Montaně",
+    "V Coloradu"
+   ]
+  },
+  {
+   "c": "zemepis",
+   "q": "Které jezero je rozlohou největší na světě?",
+   "a": [
+    "Kaspické moře",
+    "Bajkal",
+    "Viktoriino jezero",
+    "Hořejší jezero"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo se stal prvním císařem Francouzů?",
+   "a": [
+    "Napoleon Bonaparte",
+    "Ludvík XIV.",
+    "Karel Veliký",
+    "Ludvík XVI."
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce byl zavražděn Abraham Lincoln?",
+   "a": [
+    "1865",
+    "1861",
+    "1870",
+    "1859"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Jak se jmenovala první trvalá anglická osada v Americe?",
+   "a": [
+    "Jamestown",
+    "Plymouth",
+    "Boston",
+    "Roanoke"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo vedl Sovětský svaz za 2. světové války?",
+   "a": [
+    "Josif Stalin",
+    "Vladimir Iljič Lenin",
+    "Nikita Chruščov",
+    "Leonid Brežněv"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Které město bylo hlavním městem Inků?",
+   "a": [
+    "Cusco",
+    "Lima",
+    "Quito",
+    "Machu Picchu"
+   ]
+  },
+  {
+   "c": "historie",
+   "q": "Kdo jako první doplul kolem Afriky až do Indie?",
+   "a": [
+    "Vasco da Gama",
+    "Kryštof Kolumbus",
+    "Fernão de Magalhães",
+    "Bartolomeu Dias"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Které město je druhé největší v Česku?",
+   "a": [
+    "Brno",
+    "Ostrava",
+    "Plzeň",
+    "Olomouc"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Která řeka pramení v Beskydech a dala jméno Ostravě?",
+   "a": [
+    "Ostravice",
+    "Odra",
+    "Opava",
+    "Olše"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo je autorem jezdecké sochy sv. Václava na Václavském náměstí?",
+   "a": [
+    "Josef Václav Myslbek",
+    "Ladislav Šaloun",
+    "Jan Štursa",
+    "Bohumil Kafka"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kolik hlavních věží má Týnský chrám?",
+   "a": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Které jezero je největší přírodní jezero v Česku?",
+   "a": [
+    "Černé jezero",
+    "Plešné jezero",
+    "Máchovo jezero",
+    "Lipno"
+   ]
+  },
+  {
+   "c": "cesko",
+   "q": "Kdo napsal knížku Dášeňka čili život štěněte?",
+   "a": [
+    "Karel Čapek",
+    "Josef Lada",
+    "Jaroslav Seifert",
+    "Ondřej Sekora"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která ryba je největší na světě?",
+   "a": [
+    "Žralok obrovský (velrybí)",
+    "Žralok bílý",
+    "Vorvaň",
+    "Měsíčník svítivý"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje samec ovce?",
+   "a": [
+    "Beran",
+    "Kozel",
+    "Býk",
+    "Hřebec"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Jak se jmenuje mládě krávy?",
+   "a": [
+    "Tele",
+    "Hříbě",
+    "Sele",
+    "Jehně"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Které z těchto zvířat má paroží (a ne rohy)?",
+   "a": [
+    "Jelen",
+    "Kamzík",
+    "Koza",
+    "Muflon"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Na kterém stromě rostou jedlé kaštany?",
+   "a": [
+    "Na kaštanovníku jedlém",
+    "Na jírovci maďalu",
+    "Na lípě",
+    "Na buku"
+   ]
+  },
+  {
+   "c": "priroda",
+   "q": "Která rostlina je symbolem Irska?",
+   "a": [
+    "Jetel (trojlístek)",
+    "Růže",
+    "Lilie",
+    "Bodlák"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je chemická značka vápníku?",
+   "a": [
+    "Ca",
+    "V",
+    "Va",
+    "C"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jaká je chemická značka mědi?",
+   "a": [
+    "Cu",
+    "Me",
+    "Md",
+    "Co"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Kdo sestrojil slavnou parní lokomotivu Rocket?",
+   "a": [
+    "George Stephenson",
+    "James Watt",
+    "Robert Fulton",
+    "Nikola Tesla"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Co měří ampérmetr?",
+   "a": [
+    "Elektrický proud",
+    "Napětí",
+    "Odpor",
+    "Výkon"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Které z těchto čísel je prvočíslo?",
+   "a": [
+    "17",
+    "21",
+    "27",
+    "33"
+   ]
+  },
+  {
+   "c": "veda",
+   "q": "Jak se jmenuje nejmenší částice chemického prvku, která má jeho vlastnosti?",
+   "a": [
+    "Atom",
+    "Molekula",
+    "Buňka",
+    "Krystal"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém městě stojí fotbalový stadion Camp Nou?",
+   "a": [
+    "V Barceloně",
+    "V Madridu",
+    "Ve Valencii",
+    "V Seville"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Který klub hraje na stadionu Old Trafford?",
+   "a": [
+    "Manchester United",
+    "Liverpool",
+    "Chelsea",
+    "Arsenal"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Kolik minut hrací doby má zápas v házené?",
+   "a": [
+    "60",
+    "40",
+    "70",
+    "90"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu se nevratnému podání říká „eso“?",
+   "a": [
+    "V tenise",
+    "V golfu",
+    "V šachu",
+    "V boxu"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Na jaké trati drží Usain Bolt rekord 9,58 s?",
+   "a": [
+    "Na 100 m",
+    "Na 200 m",
+    "Na 60 m",
+    "Na 400 m"
+   ]
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém sportu se jezdí Tour de France?",
+   "a": [
+    "V silniční cyklistice",
+    "V motokrosu",
+    "V automobilových závodech",
+    "V běhu na lyžích"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal román Pýcha a předsudek?",
+   "a": [
+    "Jane Austenová",
+    "Charlotte Brontëová",
+    "Virginia Woolfová",
+    "Agatha Christie"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal novelu Stařec a moře?",
+   "a": [
+    "Ernest Hemingway",
+    "John Steinbeck",
+    "Mark Twain",
+    "Jack London"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo namaloval Dívku s perlou?",
+   "a": [
+    "Jan Vermeer",
+    "Rembrandt",
+    "Peter Paul Rubens",
+    "Jan van Eyck"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil Bolero?",
+   "a": [
+    "Maurice Ravel",
+    "Claude Debussy",
+    "Erik Satie",
+    "Georges Bizet"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo složil operu Carmen?",
+   "a": [
+    "Georges Bizet",
+    "Giuseppe Verdi",
+    "Giacomo Puccini",
+    "Gioachino Rossini"
+   ]
+  },
+  {
+   "c": "kultura",
+   "q": "Kdo napsal román Mistr a Markétka?",
+   "a": [
+    "Michail Bulgakov",
+    "Lev Tolstoj",
+    "Boris Pasternak",
+    "Anton Čechov"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Kolik ramen má chobotnice?",
+   "a": [
+    "8",
+    "6",
+    "10",
+    "12"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jaké zvíře je ve znaku Ferrari?",
+   "a": [
+    "Kůň",
+    "Býk",
+    "Lev",
+    "Jaguár"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jaké zvíře je ve znaku Lamborghini?",
+   "a": [
+    "Býk",
+    "Kůň",
+    "Lev",
+    "Orel"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Ze kterého ovoce se suší rozinky?",
+   "a": [
+    "Z hroznového vína",
+    "Ze švestek",
+    "Z meruněk",
+    "Z fíků"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jakou barvu má smaragd?",
+   "a": [
+    "Zelenou",
+    "Modrou",
+    "Červenou",
+    "Fialovou"
+   ]
+  },
+  {
+   "c": "mix",
+   "q": "Jakou barvu má rubín?",
+   "a": [
+    "Červenou",
+    "Zelenou",
+    "Modrou",
+    "Žlutou"
+   ]
   }
  ],
  "estimate": [
@@ -6430,6 +8140,360 @@
    "q": "Kolik je 9 × 9 × 9?",
    "n": 729,
    "u": ""
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce měl premiéru první film Star Wars?",
+   "n": 1977,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce přišel do kin první Shrek?",
+   "n": 2001,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Kolik filmů o Harrym Potterovi vzniklo (hlavní série)?",
+   "n": 8,
+   "u": "filmů"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce vznikla kapela Queen?",
+   "n": 1970,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce měl premiéru film Jurský park?",
+   "n": 1993,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce se rozpadli Beatles?",
+   "n": 1970,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce se narodil Elvis Presley?",
+   "n": 1935,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce zemřel Michael Jackson?",
+   "n": 2009,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce přišlo do kin Ledové království?",
+   "n": 2013,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Kolik Oscarů získal film Pán prstenů: Návrat krále?",
+   "n": 11,
+   "u": ""
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce měl premiéru animovaný Lví král?",
+   "n": 1994,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Ve kterém roce začala Česká televize vysílat Večerníček?",
+   "n": 1965,
+   "u": "rok"
+  },
+  {
+   "c": "film",
+   "q": "Kolik minut trvá film Titanic?",
+   "n": 194,
+   "u": "min"
+  },
+  {
+   "c": "vesmir",
+   "q": "Kolik lidí se prošlo po Měsíci?",
+   "n": 12,
+   "u": "lidí"
+  },
+  {
+   "c": "vesmir",
+   "q": "Jaký průměr má Slunce?",
+   "n": 1392000,
+   "u": "km"
+  },
+  {
+   "c": "vesmir",
+   "q": "Kolikrát je průměr Jupiteru větší než průměr Země?",
+   "n": 11,
+   "u": "×"
+  },
+  {
+   "c": "vesmir",
+   "q": "Ve kterém roce byl vypuštěn Hubbleův dalekohled?",
+   "n": 1990,
+   "u": "rok"
+  },
+  {
+   "c": "vesmir",
+   "q": "Ve kterém roce odstartovala sonda Voyager 1?",
+   "n": 1977,
+   "u": "rok"
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak starý je vesmír (v miliardách let)?",
+   "n": 13.8,
+   "u": "mld. let"
+  },
+  {
+   "c": "vesmir",
+   "q": "Jak stará je Země (v miliardách let)?",
+   "n": 4.5,
+   "u": "mld. let"
+  },
+  {
+   "c": "vesmir",
+   "q": "Kolik hodin trvá jeden den na Marsu?",
+   "n": 24.6,
+   "u": "h"
+  },
+  {
+   "c": "vesmir",
+   "q": "Za kolik let oběhne Halleyova kometa Slunce?",
+   "n": 76,
+   "u": "let"
+  },
+  {
+   "c": "vesmir",
+   "q": "Kolik let trvá Neptunu jeden oběh kolem Slunce?",
+   "n": 165,
+   "u": "let"
+  },
+  {
+   "c": "vesmir",
+   "q": "Ve kterém roce přestalo být Pluto planetou?",
+   "n": 2006,
+   "u": "rok"
+  },
+  {
+   "c": "vesmir",
+   "q": "V jaké výšce zhruba obíhá Mezinárodní vesmírná stanice?",
+   "n": 400,
+   "u": "km"
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik písmen má řecká abeceda?",
+   "n": 24,
+   "u": "písmen"
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik pádů má finština?",
+   "n": 15,
+   "u": "pádů"
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik základních znaků má japonská hiragana?",
+   "n": 46,
+   "u": "znaků"
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik úředních jazyků má Evropská unie?",
+   "n": 24,
+   "u": "jazyků"
+  },
+  {
+   "c": "jazyk",
+   "q": "Ve kterém roce vzniklo esperanto?",
+   "n": 1887,
+   "u": "rok"
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik písmen má ruská azbuka?",
+   "n": 33,
+   "u": "písmen"
+  },
+  {
+   "c": "jazyk",
+   "q": "Ve kterém roce vydal Komenský Orbis pictus?",
+   "n": 1658,
+   "u": "rok"
+  },
+  {
+   "c": "jazyk",
+   "q": "Kolik jazyků uznává indická ústava jako plánované jazyky?",
+   "n": 22,
+   "u": "jazyků"
+  },
+  {
+   "c": "telo",
+   "q": "Kolik dní žije červená krvinka?",
+   "n": 120,
+   "u": "dní"
+  },
+  {
+   "c": "telo",
+   "q": "Od kolika °C se mluví o horečce?",
+   "n": 38,
+   "u": "°C"
+  },
+  {
+   "c": "telo",
+   "q": "Kolik kostí má lidská ruka i se zápěstím?",
+   "n": 27,
+   "u": "kostí"
+  },
+  {
+   "c": "telo",
+   "q": "Kolik kostí tvoří lidskou lebku?",
+   "n": 22,
+   "u": "kostí"
+  },
+  {
+   "c": "telo",
+   "q": "Kolik váží zhruba mozek dospělého člověka?",
+   "n": 1400,
+   "u": "g"
+  },
+  {
+   "c": "telo",
+   "q": "Kolik procent těla dospělého člověka tvoří voda?",
+   "n": 60,
+   "u": "%"
+  },
+  {
+   "c": "telo",
+   "q": "Ve kterém roce Alexander Fleming objevil penicilin?",
+   "n": 1928,
+   "u": "rok"
+  },
+  {
+   "c": "telo",
+   "q": "Ve kterém roce proběhla první transplantace lidského srdce?",
+   "n": 1967,
+   "u": "rok"
+  },
+  {
+   "c": "telo",
+   "q": "Kolikrát zhruba za minutu bije srdce dospělého v klidu?",
+   "n": 70,
+   "u": "úderů"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jakou rozlohu má Island?",
+   "n": 103000,
+   "u": "km²"
+  },
+  {
+   "c": "zemepis",
+   "q": "Jak vysoký je Elbrus?",
+   "n": 5642,
+   "u": "m"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce přistáli otcové poutníci z lodi Mayflower?",
+   "n": 1620,
+   "u": "rok"
+  },
+  {
+   "c": "historie",
+   "q": "Ve kterém roce proběhla bitva u Moháče?",
+   "n": 1526,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce se narodil Karel IV.?",
+   "n": 1316,
+   "u": "rok"
+  },
+  {
+   "c": "cesko",
+   "q": "Ve kterém roce vznikl Pražský orloj?",
+   "n": 1410,
+   "u": "rok"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik tun váží zhruba dospělý slon africký?",
+   "n": 6,
+   "u": "t"
+  },
+  {
+   "c": "priroda",
+   "q": "Kolik zubů má dospělý pes?",
+   "n": 42,
+   "u": "zubů"
+  },
+  {
+   "c": "veda",
+   "q": "Při kolika °F taje led?",
+   "n": 32,
+   "u": "°F"
+  },
+  {
+   "c": "veda",
+   "q": "Ve kterém roce byl objeven elektron?",
+   "n": 1897,
+   "u": "rok"
+  },
+  {
+   "c": "sport",
+   "q": "Jaký je světový rekord Usaina Bolta na 200 m?",
+   "n": 19.19,
+   "u": "s"
+  },
+  {
+   "c": "sport",
+   "q": "Ve kterém roce se hrál první Wimbledon?",
+   "n": 1877,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce se narodil Pablo Picasso?",
+   "n": 1881,
+   "u": "rok"
+  },
+  {
+   "c": "kultura",
+   "q": "Ve kterém roce vyšel román Pýcha a předsudek?",
+   "n": 1813,
+   "u": "rok"
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 11 × 11?",
+   "n": 121,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik je 1000 − 7?",
+   "n": 993,
+   "u": ""
+  },
+  {
+   "c": "mix",
+   "q": "Kolik dní má 10 týdnů?",
+   "n": 70,
+   "u": "dní"
   }
  ]
 }

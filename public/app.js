@@ -5,10 +5,12 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => { if (n === null || n === undefined) return '—'; const r = Math.round(n * 100) / 100; return r.toLocaleString('cs-CZ'); };
 const cssColor = (c) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : '#888');
-const FRAMES = ['none', 'silver', 'gold', 'fire', 'ice', 'neon', 'rainbow'];
+const FRAMES = ['none', 'silver', 'gold', 'fire', 'ice', 'neon', 'rainbow', 'bronze', 'pink', 'purple', 'toxic', 'ocean', 'pulse', 'galaxy', 'diamond', 'legend'];
 // profilovka s rámečkem
 const avHtml = (avatar, frame) => `<span class="av fr-${FRAMES.includes(frame) ? frame : 'none'}">${esc(avatar)}</span>`;
 const titleHtml = (t) => (t ? `<span class="ptitle">${esc(t)}</span>` : '');
+const NAMECOLORS = ['none', 'gold', 'red', 'blue', 'green', 'sunset', 'rainbow'];
+const ncClass = (nc) => 'nc-' + (NAMECOLORS.includes(nc) ? nc : 'none');
 
 const socket = io();
 let MAP = null, CATALOG = null;
@@ -29,6 +31,8 @@ function show(id) {
   view = id;
   ['loading', 'auth', 'menu', 'shop', 'rules', 'lobby', 'game', 'rgame'].forEach((s) => $('#' + s).classList.toggle('hidden', s !== id));
   if (id !== 'game' && id !== 'rgame') $('#endOverlay').classList.add('hidden');
+  $('#emoteBtn').classList.toggle('hidden', !['lobby', 'game', 'rgame'].includes(id));
+  $('#emotePicker').classList.add('hidden');
   window.scrollTo(0, 0);
 }
 function toast(m, info) { const t = $('#toast'); t.textContent = m; t.className = 'toast' + (info ? ' info' : ''); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 3000); }
@@ -36,7 +40,7 @@ const P = (id) => S.players.find((p) => p.id === id) || { name: '?', avatar: '�
 const isHost = () => S && S.hostId === myId;
 const item = (id) => CATALOG && CATALOG.items.find((i) => i.id === id);
 function myLook() {
-  if (account) { const e = account.equipped; const v = (s) => (item(e[s]) || {}).value; return { name: account.name, avatar: v('avatar'), frame: v('frame') || 'none', castle: v('castle') || '🏰', color: v('color'), title: v('title') || '' }; }
+  if (account) { const e = account.equipped; const v = (s) => (item(e[s]) || {}).value; return { name: account.name, avatar: v('avatar'), frame: v('frame') || 'none', castle: v('castle') || '🏰', color: v('color'), title: v('title') || '', nameColor: v('namecolor') || 'none' }; }
   if (guest) return { name: guest.name, avatar: guest.avatar, frame: 'none', castle: '🏰', color: null, title: 'host' };
   return null;
 }
@@ -112,7 +116,7 @@ $('#guestBtn').onclick = () => {
 function renderMenu() {
   const l = myLook(); if (!l) return;
   const st = account ? account.stats : null;
-  $('#profileCard').innerHTML = `${avHtml(l.avatar, l.frame)}<div class="pinfo"><div class="pname">${esc(l.name)}</div>${titleHtml(account ? l.title : 'Host – mince se nesbírají')}` +
+  $('#profileCard').innerHTML = `${avHtml(l.avatar, l.frame)}<div class="pinfo"><div class="pname ${ncClass(l.nameColor)}">${esc(l.name)}</div>${titleHtml(account ? l.title : 'Host – mince se nesbírají')}` +
     (st ? `<div class="pstats">Odehráno ${st.games} · Výhry ${st.wins}</div>` : '') + '</div>' +
     (account ? `<div class="coins-pill big">🪙 ${account.coins}</div>` : `<button class="btn small" id="toRegister">Vytvořit účet</button>`);
   const tr = $('#toRegister'); if (tr) tr.onclick = () => { guest = null; LS.set('guest', null); show('auth'); $('#authTabs [data-mode="register"]').click(); };
@@ -143,6 +147,8 @@ function itemPreview(it, look) {
     case 'castle': return `<div class="prev castle-prev" style="background:${cssColor(look.color || '#e63946')}">${esc(it.value)}</div>`;
     case 'color':  return `<div class="prev swatch" style="background:${it.value ? cssColor(it.value) : 'conic-gradient(#e63946 0 25%,#1d7fd6 0 50%,#2a9d4b 0 75%,#f4a41c 0)'}"></div>`;
     case 'title':  return `<div class="prev">${it.value ? `<span class="ptitle">${esc(it.value)}</span>` : '<span class="muted">—</span>'}</div>`;
+    case 'namecolor': return `<div class="prev"><span class="pname ${ncClass(it.value)}">${esc(look.name)}</span></div>`;
+    case 'emote': return `<div class="prev">${it.id.startsWith('tx_') ? `<span class="emote-txt">${esc(it.value)}</span>` : `<span class="emote-big">${esc(it.value)}</span>`}</div>`;
   }
 }
 function renderShop() {
@@ -150,7 +156,7 @@ function renderShop() {
   $('#shopTabs').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.mode === shopMode));
   $('#shopCoins').textContent = account.coins;
   const look = myLook();
-  $('#shopPreview').innerHTML = `${avHtml(look.avatar, look.frame)}<div><div class="pname">${esc(look.name)}</div>${titleHtml(look.title)}</div>` +
+  $('#shopPreview').innerHTML = `${avHtml(look.avatar, look.frame)}<div><div class="pname ${ncClass(look.nameColor)}">${esc(look.name)}</div>${titleHtml(look.title)}</div>` +
     `<div class="castle-prev" style="background:${cssColor(look.color || '#e63946')}">${esc(look.castle)}</div>`;
   const sc = $('#slotChips'); sc.innerHTML = '';
   CATALOG.slots.forEach((s) => { const b = document.createElement('button'); b.className = 'chip' + (s.id === shopSlot ? ' on' : ''); b.textContent = s.name; b.onclick = () => { shopSlot = s.id; renderShop(); }; sc.appendChild(b); });
@@ -159,14 +165,17 @@ function renderShop() {
   list = shopMode === 'shop' ? list.filter((i) => i.price > 0) : list.filter((i) => i.price === 0 || owned.has(i.id));
   const grid = $('#itemsGrid'); grid.innerHTML = '';
   if (!list.length) grid.innerHTML = '<div class="muted empty">Tady zatím nic není.</div>';
+  if (shopSlot === 'emote') grid.insertAdjacentHTML('afterbegin', '<div class="muted empty">Emoty posíláš ostatním během hry tlačítkem 😊 vpravo dole. Koupené emoty máš všechny najednou.</div>');
   list.forEach((it) => {
-    const has = it.price === 0 || owned.has(it.id), on = account.equipped[it.slot] === it.id;
+    const isEmote = it.slot === 'emote';
+    const has = it.price === 0 || owned.has(it.id), on = !isEmote && account.equipped[it.slot] === it.id;
     const d = document.createElement('button');
     d.className = 'item' + (on ? ' on' : '') + (!has && account.coins < it.price ? ' poor' : '');
     d.innerHTML = itemPreview(it, look) + `<div class="iname">${esc(it.name)}</div>` +
-      `<div class="iprice">${on ? '✓ Nasazeno' : has ? (shopMode === 'shop' ? 'Vlastníš' : 'Nasadit') : '🪙 ' + it.price}</div>`;
+      `<div class="iprice">${on ? '✓ Nasazeno' : has ? (shopMode === 'shop' || isEmote ? 'Vlastníš' : 'Nasadit') : '🪙 ' + it.price}</div>`;
     d.onclick = () => {
       if (on) return;
+      if (has && isEmote) return toast('Emoty posíláš během hry tlačítkem 😊 vpravo dole', true);
       if (has) return socket.emit('equip', it.id);
       if (account.coins < it.price) return toast(`Chybí ti ${it.price - account.coins} 🪙. Zahraj si a vydělej je!`);
       confirmBuy(it, look);
@@ -221,8 +230,8 @@ function renderLobby() {
   $('#playerCount').textContent = `(${S.players.length}/4)`;
   const ul = $('#lobbyPlayers'); ul.innerHTML = '';
   S.players.forEach((p) => {
-    const li = document.createElement('li'); li.style.borderColor = cssColor(p.color);
-    li.innerHTML = avHtml(p.avatar, p.frame) + `<span class="nm">${esc(p.name)}${titleHtml(p.title)}</span>` +
+    const li = document.createElement('li'); li.style.borderColor = cssColor(p.color); li.dataset.pid = p.id;
+    li.innerHTML = avHtml(p.avatar, p.frame) + `<span class="nm"><span class="${ncClass(p.nameColor)}">${esc(p.name)}</span>${titleHtml(p.title)}</span>` +
       (p.id === S.hostId ? '<span class="tag">👑</span>' : '') + (p.isBot ? '<span class="tag">bot</span>' : '') +
       (p.id === myId ? '<span class="tag">ty</span>' : '') + (!p.connected && !p.isBot ? '<span class="tag">odpojen</span>' : '');
     if (isHost() && p.id !== myId) { const k = document.createElement('button'); k.className = 'kick'; k.textContent = '✕'; k.title = 'Odebrat'; k.onclick = () => socket.emit('kick', p.id); li.appendChild(k); }
@@ -240,7 +249,7 @@ function renderLobby() {
     cc.appendChild(b);
   });
   const rc = $('#roundChips'); rc.innerHTML = '';
-  [[0, '🏰 Do posledního hradu'], [3, '3 kola boje'], [5, '5 kol boje']].forEach(([n, label]) => { const b = document.createElement('button'); b.className = 'chip' + (S.settings.battleRounds === n ? ' on' : ''); b.textContent = label; b.onclick = () => socket.emit('settings', { battleRounds: n }); rc.appendChild(b); });
+  [[0, '🏰 Do posledního hradu (max 10 kol)'], [3, '3 kola boje'], [5, '5 kol boje']].forEach(([n, label]) => { const b = document.createElement('button'); b.className = 'chip' + (S.settings.battleRounds === n ? ' on' : ''); b.textContent = label; b.onclick = () => socket.emit('settings', { battleRounds: n }); rc.appendChild(b); });
   $('#startBtn').disabled = S.players.length < 2;
   $('#startBtn').textContent = S.players.length < 2 ? 'Čekám na další hráče… (nebo přidej bota)' : '⚔️ Spustit hru';
 }
@@ -304,7 +313,7 @@ function renderMap() {
 function phaseName() {
   if (S.phase === 'base') return '🏰 Stavba hradů';
   if (S.phase === 'expand') return `🗺️ Rozšiřování – kolo ${S.round}`;
-  if (S.phase === 'battle') return S.settings.battleRounds ? `⚔️ Boj – kolo ${S.round}/${S.settings.battleRounds}` : `⚔️ Boj – kolo ${S.round} (do posledního hradu)`;
+  if (S.phase === 'battle') { const max = S.settings.battleRounds || 10; return S.round >= max ? '🔥 Boj – poslední kolo' : `⚔️ Boj – kolo ${S.round}/${max}`; }
   if (S.phase === 'end') return '🏆 Konec hry';
   return '';
 }
@@ -314,8 +323,8 @@ function renderGame() {
   S.players.forEach((p) => {
     const d = document.createElement('div');
     d.className = 'pchip' + (p.alive ? '' : ' dead') + (p.connected || p.isBot ? '' : ' off') + (p.id === myId ? ' me' : '');
-    d.style.borderColor = cssColor(p.color); d.title = p.name;
-    d.innerHTML = `${avHtml(p.avatar, p.frame)}<span class="pn">${esc(p.name)}</span><span class="sc">${p.score}</span>`;
+    d.style.borderColor = cssColor(p.color); d.title = p.name; d.dataset.pid = p.id;
+    d.innerHTML = `${avHtml(p.avatar, p.frame)}<span class="pn ${ncClass(p.nameColor)}">${esc(p.name)}</span><span class="sc">${p.score}</span>`;
     bar.appendChild(d);
   });
   const at = S.action && S.action.type;
@@ -355,7 +364,7 @@ function renderPanel(force) {
     if (!me) { body.innerHTML = `<div class="pick-box">${avHtml(p.avatar, p.frame)}<div class="t">${esc(p.name)} vybírá…</div><div class="s">${esc(verb)}</div></div>`; return; }
     const list = a.allowed.map((id) => ({ id, label: MAP ? MAP.regions[id].label : id })).sort((x, y) => x.label.localeCompare(y.label, 'cs'));
     const sel = selectedRegion && a.allowed.includes(selectedRegion) ? selectedRegion : null;
-    body.innerHTML = `<div class="pick-box mine"><div class="t">Vyber, ${verb}</div><div class="s">${a.picksLeft > 1 ? `Bereš ${a.picksLeft} kraje – teď vybíráš první.` : 'Klepni na svítící kraj na mapě nebo ho vyber ze seznamu.'}</div></div>` +
+    body.innerHTML = `<div class="pick-box mine"><div class="t">Vyber, ${verb}</div><div class="s">${a.anywhere ? '🔥 Poslední kolo – můžeš útočit kamkoli!' : a.picksLeft > 1 ? `Bereš ${a.picksLeft} kraje – teď vybíráš první.` : 'Klepni na svítící kraj na mapě nebo ho vyber ze seznamu.'}</div></div>` +
       `<div class="region-list">${list.map((r) => `<button class="rchip${r.id === sel ? ' on' : ''}" data-id="${r.id}">${esc(r.label)}${S.territories[r.id].base ? ' 🏰' : ''}</button>`).join('')}</div>` +
       `<button id="pickOk" class="btn primary big" ${sel ? '' : 'disabled'}>${sel ? `${btn} ${esc(MAP.regions[sel].label)}` : 'Nejdřív vyber kraj'}</button>`;
     body.querySelectorAll('.rchip').forEach((b) => b.onclick = () => selectRegion(b.dataset.id));
@@ -455,7 +464,7 @@ function renderEnd() {
   $('#closeEndBtn').textContent = S.game === 'riskuj' ? 'Prohlédnout tabulku' : 'Prohlédnout mapu';
   ov.classList.remove('hidden');
   const medals = ['🥇', '🥈', '🥉', '4.'];
-  $('#endList').innerHTML = S.final.ranking.map((r, i) => { const p = P(r.id); return `<li style="border-color:${cssColor(p.color)}"><span class="pl">${medals[i]}</span>${avHtml(p.avatar, p.frame)}<span class="n">${esc(p.name)}${r.id === myId ? ' (ty)' : ''}</span><span class="s">${r.score}</span>${p.accountId ? `<span class="c">+${r.coins}🪙</span>` : ''}</li>`; }).join('');
+  $('#endList').innerHTML = S.final.ranking.map((r, i) => { const p = P(r.id); return `<li style="border-color:${cssColor(p.color)}"><span class="pl">${medals[i]}</span>${avHtml(p.avatar, p.frame)}<span class="n ${ncClass(p.nameColor)}">${esc(p.name)}${r.id === myId ? ' (ty)' : ''}</span><span class="s">${r.score}</span>${p.accountId ? `<span class="c">+${r.coins}🪙</span>` : ''}</li>`; }).join('');
   const me = S.final.ranking.find((r) => r.id === myId);
   $('#endCoins').textContent = !me ? '' : account ? `Získáváš ${me.coins} 🪙 · na účtu máš ${account.coins} 🪙` : `S účtem bys teď získal(a) ${me.coins} 🪙`;
   $('#toLobbyBtn').classList.toggle('hidden', !isHost());
@@ -477,3 +486,33 @@ function tick() {
 
 loadMap().then(() => { if (S && view === 'game') renderGame(); });
 requestAnimationFrame(tick);
+
+// ---------- emoty ----------
+function myEmotes() {
+  if (!CATALOG) return [];
+  return CATALOG.items.filter((i) => i.slot === 'emote' && (i.price === 0 || (account && account.owned.includes(i.id))));
+}
+$('#emoteBtn').onclick = () => {
+  const pk = $('#emotePicker');
+  if (!pk.classList.contains('hidden')) return pk.classList.add('hidden');
+  const list = myEmotes();
+  pk.innerHTML = list.map((i) => `<button data-id="${i.id}" class="${i.id.startsWith('tx_') ? 'tx' : ''}">${esc(i.value)}</button>`).join('') +
+    `<div class="emote-more">${account ? 'Další emoty koupíš v obchodě 🛒' : 'S účtem si koupíš další emoty'}</div>`;
+  pk.querySelectorAll('button').forEach((b) => b.onclick = () => { socket.emit('emote', b.dataset.id); pk.classList.add('hidden'); });
+  pk.classList.remove('hidden');
+};
+socket.on('emote', ({ pid, value, text }) => {
+  if (!S) return;
+  const p = S.players.find((x) => x.id === pid); if (!p) return;
+  const host = [...document.querySelectorAll(`[data-pid="${pid}"]`)].find((el) => el.offsetParent !== null);
+  const b = document.createElement('div');
+  b.className = 'emote-bubble' + (text ? ' text' : '');
+  b.style.borderColor = cssColor(p.color);
+  b.innerHTML = `${text ? `<b>${esc(p.name)}:</b> ` : ''}<span>${esc(value)}</span>`;
+  document.body.appendChild(b);
+  const r = host ? host.getBoundingClientRect() : { left: innerWidth / 2 - 40, bottom: 80, width: 80 };
+  const w = b.offsetWidth;
+  b.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
+  b.style.top = (r.bottom + 6) + 'px';
+  setTimeout(() => b.remove(), 3200);
+});

@@ -193,7 +193,7 @@ input:focus{border-color:var(--gold)}
 .av.fr-fire{box-shadow:0 0 0 3px #ff5a1f,0 0 12px #ff8c00;animation:fire 1.2s ease-in-out infinite alternate}
 .av.fr-ice{box-shadow:0 0 0 3px #8fe3ff,0 0 12px #4cc9f0}
 .av.fr-neon{box-shadow:0 0 0 3px #39ff14,0 0 14px #39ff14;animation:neon 1.6s ease-in-out infinite}
-.av.fr-rainbow::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ff3b3b,#ffb800,#3bff6b,#2fb8ff,#a43bff,#ff3b3b);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));animation:spin 3s linear infinite;pointer-events:none}
+.av.fr-rainbow::before,.av.fr-galaxy::before,.av.fr-legend::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ff3b3b,#ffb800,#3bff6b,#2fb8ff,#a43bff,#ff3b3b);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 4px));animation:spin 3s linear infinite;pointer-events:none}
 @keyframes fire{to{box-shadow:0 0 0 3px #ffb800,0 0 18px #ff3b00}}
 @keyframes neon{50%{box-shadow:0 0 0 3px #39ff14,0 0 4px #39ff14}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -228,7 +228,8 @@ input:focus{border-color:var(--gold)}
 .item{background:#0d1828;border:2px solid var(--line);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .item:hover{border-color:#5a77a3}
 .item.on{border-color:var(--gold);background:#22314b}
-.item.poor{opacity:.55}
+.item.poor .iprice{color:#ff8a8a}
+.item.poor .iname{color:var(--muted)}
 .prev{height:64px;display:grid;place-items:center}
 .prev .av{font-size:2rem}
 .prev.swatch{width:52px;height:52px;border-radius:50%;margin:6px 0}
@@ -381,3 +382,44 @@ input:focus{border-color:var(--gold)}
 .btn.pass{width:100%;margin-top:8px}
 .rk-queue{margin-top:12px;color:var(--muted);font-size:.85rem;text-align:center;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
 .rk-queue .av{font-size:.95rem}
+
+/* ---------- v5: nové rámečky, barvy jmen, emoty ---------- */
+.av.fr-bronze{box-shadow:0 0 0 3px #cd7f32,0 0 6px #cd7f32}
+.av.fr-pink{box-shadow:0 0 0 3px #ff6bcb,0 0 10px #ff6bcb}
+.av.fr-purple{box-shadow:0 0 0 3px #a259ff,0 0 10px #a259ff}
+.av.fr-toxic{box-shadow:0 0 0 3px #b6ff00,0 0 14px #6aff00;animation:toxic 1.4s ease-in-out infinite alternate}
+@keyframes toxic{to{box-shadow:0 0 0 3px #6aff00,0 0 22px #b6ff00}}
+.av.fr-ocean{box-shadow:0 0 0 3px #00b4d8,0 0 0 6px #0077b6,0 0 12px #48cae4}
+.av.fr-pulse{box-shadow:0 0 0 3px #ff3b6b;animation:pulsefr 1.2s ease-out infinite}
+@keyframes pulsefr{0%{box-shadow:0 0 0 3px #ff3b6b,0 0 0 3px rgba(255,59,107,.6)}100%{box-shadow:0 0 0 3px #ff3b6b,0 0 0 14px rgba(255,59,107,0)}}
+.av.fr-galaxy::before{background:conic-gradient(#3a0ca3,#7209b7,#f72585,#4cc9f0,#3a0ca3)}
+.av.fr-galaxy{box-shadow:0 0 14px rgba(114,9,183,.8)}
+.av.fr-diamond{box-shadow:0 0 0 3px #e0fbff,0 0 0 5px #7fdbff,0 0 16px #bff3ff;animation:diamond 2s ease-in-out infinite}
+@keyframes diamond{50%{box-shadow:0 0 0 3px #fff,0 0 0 5px #b9f2ff,0 0 24px #fff}}
+.av.fr-legend::before{background:conic-gradient(#fff3b0,#f4c430,#b8860b,#fff3b0,#f4c430,#b8860b,#fff3b0);inset:-5px}
+.av.fr-legend{box-shadow:0 0 18px rgba(244,196,48,.9)}
+
+.nc-gold{color:#f4c430!important}
+.nc-red{color:#ff6b4a!important;text-shadow:0 0 8px rgba(255,80,40,.5)}
+.nc-blue{color:#7fd8ff!important;text-shadow:0 0 8px rgba(80,200,255,.5)}
+.nc-green{color:#5dff8a!important;text-shadow:0 0 8px rgba(60,255,120,.5)}
+.nc-sunset,.nc-rainbow{background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.nc-sunset{background-image:linear-gradient(90deg,#ff7e5f,#feb47b,#ff5e9c)}
+.nc-rainbow{background-image:linear-gradient(90deg,#ff3b3b,#ffb800,#3bff6b,#2fb8ff,#a43bff,#ff3b3b);background-size:200% 100%;animation:rainbowtxt 3s linear infinite}
+@keyframes rainbowtxt{to{background-position:200% 0}}
+
+.emote-big{font-size:2.2rem}
+.emote-txt{font-size:.8rem;font-weight:700;background:#fff;color:#111;border-radius:12px;padding:5px 8px;display:inline-block;max-width:110px}
+.emote-btn{position:fixed;right:14px;bottom:18px;width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:#22385a;font-size:1.6rem;z-index:30;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+#game:not(.hidden) ~ .emote-btn{bottom:70px}
+#rgame:not(.hidden) ~ .emote-btn{bottom:16px}
+.emote-picker{position:fixed;right:14px;bottom:80px;z-index:31;width:min(320px,calc(100vw - 28px));max-height:50vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.emote-picker button{background:#0d1828;border:1px solid var(--line);border-radius:10px;font-size:1.5rem;padding:6px 0}
+.emote-picker button.tx{grid-column:span 5;font-size:.9rem;font-weight:700;padding:8px}
+.emote-picker button:hover{border-color:var(--gold)}
+.emote-more{grid-column:span 5;color:var(--muted);font-size:.8rem;text-align:center;padding-top:4px}
+.emote-bubble{position:fixed;z-index:40;background:#fff;color:#111;border:3px solid;border-radius:18px;padding:4px 10px;font-size:1.8rem;pointer-events:none;
+  animation:bubble 3.2s ease forwards;box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap}
+.emote-bubble.text{font-size:.95rem;max-width:80vw;white-space:normal}
+@keyframes bubble{0%{opacity:0;transform:translateY(10px) scale(.6)}10%{opacity:1;transform:translateY(0) scale(1.1)}18%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}

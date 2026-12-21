@@ -1,5 +1,6 @@
 // Herní logika Riskuj! – tabulka 6×5, hlášení, psaná odpověď, Riskuj políčka, 2 kola a finále.
 const DB = require('./riskuj.json');
+const recent = require('./recent');
 
 const SCALE = Number(process.env.TIME_SCALE || 1);
 const T = Object.fromEntries(Object.entries({
@@ -63,16 +64,16 @@ class RiskujGame {
     this.type = 'riskuj';
     this.code = code; this.onChange = onChange; this.onEmpty = onEmpty; this.onFinish = onFinish;
     this.players = []; this.hostId = null; this.phase = 'lobby'; this.settings = {};
-    this.log = []; this.runId = 0; this.usedSets = new Set(); this.usedFinals = new Set();
+    this.log = []; this.runId = 0; this.usedSets = recent.rkSets; this.usedFinals = recent.rkFinals;
     this.reset();
   }
   reset() { this.board = null; this.action = null; this.round = 0; this.final = null; this.pickerId = null; this.waiter = null; this.reveal = null; this.players.forEach((p) => { p.score = 0; }); }
 
   // ---------- hráči (stejné chování jako v Dobyvateli) ----------
-  addPlayer({ id, name, avatar, isBot = false, accountId = null, frame = 'none', title = '', castle = '🏰', prefColor = null }) {
+  addPlayer({ id, name, avatar, isBot = false, accountId = null, frame = 'none', title = '', castle = '🏰', prefColor = null, nameColor = 'none' }) {
     if (this.players.length >= MAX_PLAYERS) throw new Error('Místnost je plná (max ' + MAX_PLAYERS + ' hráči).');
     if (this.phase !== 'lobby') throw new Error('Hra už běží.');
-    const p = { id, accountId, name: String(name || 'Hráč').slice(0, 16), avatar: String(avatar || '🙂').slice(0, 8), frame, title, castle, prefColor,
+    const p = { id, accountId, name: String(name || 'Hráč').slice(0, 16), avatar: String(avatar || '🙂').slice(0, 8), frame, title, castle, prefColor, nameColor,
       color: null, isBot, connected: true, alive: true, score: 0, coins: 0 };
     this.players.push(p); this.assignColors();
     if (!this.hostId && !isBot) this.hostId = id;
@@ -217,7 +218,7 @@ class RiskujGame {
   pickSets(n) {
     let fresh = DB.sets.filter((s) => !this.usedSets.has(s.name));
     if (fresh.length < n) { this.usedSets.clear(); fresh = DB.sets.slice(); }
-    const chosen = shuffle(fresh).slice(0, n); chosen.forEach((s) => this.usedSets.add(s.name));
+    const chosen = shuffle(fresh).slice(0, n); chosen.forEach((s) => this.usedSets.add(s.name)); recent.touch();
     return chosen;
   }
 
@@ -319,7 +320,7 @@ class RiskujGame {
       this.changed(); await this.pause(T.msg, runId); return;
     }
     let pool = DB.final.filter((f) => !this.usedFinals.has(f.q)); if (!pool.length) { this.usedFinals.clear(); pool = DB.final; }
-    const fq = rnd(pool); this.usedFinals.add(fq.q);
+    const fq = rnd(pool); this.usedFinals.add(fq.q); recent.touch();
     this.action = { type: 'finalBet', category: fq.c, eligible, betDone: [], deadline: Date.now() + T.finalBet, total: T.finalBet };
     this.changed();
     const bw = await this.wait({ kind: 'finalBet', allowed: eligible, results: {} }, T.finalBet, runId);

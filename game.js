@@ -1,6 +1,7 @@
 // Herní logika Dobyvatele – server je jediný, kdo zná správné odpovědi a hlídá čas.
 const MAP = require('./map.json');
 const QDB = require('./questions.json');
+const recent = require('./recent');
 
 const COLORS = ['#e63946', '#1d7fd6', '#2a9d4b', '#f4a41c'];
 const SCALE = Number(process.env.TIME_SCALE || 1); // pro testy lze hru zrychlit
@@ -33,7 +34,7 @@ class QuestionDeck {
   take(kind) {
     const arr = this[kind], key = kind === 'choice' ? 'ci' : 'ei';
     if (this[key] >= arr.length) { this[kind] = shuffle(arr); this[key] = 0; }
-    const q = this[kind][this[key]++]; this.used.add(q.q); return q;
+    const q = this[kind][this[key]++]; this.used.add(q.q); recent.touch(); return q;
   }
   nextChoice() { return this.take('choice'); }
   nextEstimate() { return this.take('estimate'); }
@@ -65,10 +66,10 @@ class Game {
   }
 
   // ---------- hráči ----------
-  addPlayer({ id, name, avatar, isBot = false, accountId = null, frame = 'none', title = '', castle = '🏰', prefColor = null }) {
+  addPlayer({ id, name, avatar, isBot = false, accountId = null, frame = 'none', title = '', castle = '🏰', prefColor = null, nameColor = 'none' }) {
     if (this.players.length >= MAX_PLAYERS) throw new Error('Místnost je plná (max ' + MAX_PLAYERS + ' hráči).');
     if (this.phase !== 'lobby') throw new Error('Hra už běží.');
-    const p = { id, accountId, name: String(name || 'Hráč').slice(0, 16), avatar: String(avatar || '🙂').slice(0, 8), frame, title, castle, prefColor,
+    const p = { id, accountId, name: String(name || 'Hráč').slice(0, 16), avatar: String(avatar || '🙂').slice(0, 8), frame, title, castle, prefColor, nameColor,
       color: null, isBot, connected: true, alive: true, score: 0, coins: 0 };
     this.players.push(p);
     this.assignColors();
@@ -282,7 +283,7 @@ class Game {
     const runId = ++this.runId;
     this.resetBoard();
     this.players.forEach((p) => { p.alive = true; p.outAt = 0; });
-    this.deck = new QuestionDeck(this.settings.categories, this.usedQuestions);
+    this.deck = new QuestionDeck(this.settings.categories, recent.dob);
     this.log = [];
     try {
       await this.phaseBase(runId);
@@ -357,13 +358,15 @@ class Game {
   async phaseBattle(runId) {
     this.phase = 'battle';
     const elim = !this.settings.battleRounds;
-    const rounds = elim ? 30 : this.settings.battleRounds; // pojistka: max 30 kol
-    await this.intro('⚔️ Boj o kraje', (elim ? 'Hraje se, dokud jeden hráč nezničí hrady všech ostatních. ' : `Hraje se ${rounds} kola. `) +
+    const rounds = elim ? 10 : this.settings.battleRounds; // do posledního hradu, ale nejvýš 10 kol
+    await this.intro('⚔️ Boj o kraje', (elim ? 'Hraje se, dokud jeden hráč nezničí hrady všech ostatních – nejvýš 10 kol. ' : `Hraje se ${rounds} kol. `) + 'V posledním kole můžeš útočit kamkoli. ' +
       'Útočník a obránce odpovídají na stejnou otázku. Když mají pravdu oba, rozhodne tipovačka.', runId);
     for (let r = 1; r <= rounds; r++) {
       this.round = r;
       if (this.alivePlayers().length < 2) return;
-      await this.intro(`⚔️ ${r}. kolo boje`, elim ? `Ve hře zbývají ${this.alivePlayers().length} hráči` : `Kolo ${r} z ${rounds}`, runId, TIMES.short);
+      const last = r === rounds;
+      if (last) await this.intro('🔥 Poslední kolo!', 'Teď můžeš zaútočit na jakýkoli kraj soupeře – i na ten, se kterým nesousedíš.', runId);
+      else await this.intro(`⚔️ ${r}. kolo boje`, `Kolo ${r} z ${rounds}` + (elim ? ` · ve hře zbývají ${this.alivePlayers().length} hráči` : ''), runId, TIMES.short);
       const order = this.alivePlayers().map((p) => p.id);
       // každé kolo začíná někdo jiný
       for (let i = 0; i < r - 1; i++) order.push(order.shift());
@@ -375,11 +378,11 @@ class Game {
         this.turnNow = att.id; this.queue = order.slice(j + 1).concat(r < rounds ? next : []);
         const mine = this.ownedIds(att.id);
         const near = this.neighborsOf(mine);
-        let targets = Object.keys(this.territories).filter((id) => this.territories[id].owner && this.territories[id].owner !== att.id && near.has(id));
+        let targets = Object.keys(this.territories).filter((id) => this.territories[id].owner && this.territories[id].owner !== att.id && (last || near.has(id)));
         if (!targets.length) targets = Object.keys(this.territories).filter((id) => this.territories[id].owner && this.territories[id].owner !== att.id);
         if (!targets.length) continue;
-        const label = elim ? `Boj – kolo ${r}` : `Boj – kolo ${r}/${rounds}`;
-        const target = await this.askPick(att.id, targets, 'attack', runId, { label });
+        const label = last ? `Boj – poslední kolo` : `Boj – kolo ${r}/${rounds}`;
+        const target = await this.askPick(att.id, targets, 'attack', runId, { label, anywhere: last });
         // útok na hrad pokračuje, dokud útočník neprohraje nebo hrad nepadne
         let outcome = await this.duel(att, target, runId, label, false);
         while (outcome === 'hit' && att.alive) outcome = await this.duel(att, target, runId, label, true);

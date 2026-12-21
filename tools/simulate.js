@@ -61,6 +61,15 @@ function client(name) {
     check('ve hře je vidět drak', me().avatar === '🐉' && me().accountId === A.account.id);
     const B = client('B'); B.s.emit('join', { code: A.state.code, guest: { name: 'Bob', avatar: '🐻' } }); await until(() => B.state);
     check('host má označení', B.state.players.some((p) => p.name === 'Bob (host)'));
+    // emoty
+    let got = null; A.s.on('emote', (e) => (got = e));
+    B.s.emit('emote', 'em_thumb'); await until(() => got);
+    check('host poslal emote a ostatní ho vidí', got.value === '👍');
+    B.s.emit('emote', 'em_goat'); await sleep(300);
+    check('host nemůže poslat placený emote', got.value === '👍');
+    A.s.emit('buy', 'em_fire'); await until(() => A.account.owned.includes('em_fire')); await sleep(1300);
+    got = null; A.s.emit('emote', 'em_fire'); await until(() => got);
+    check('koupený emote jde poslat', got.value === '🔥');
     A.s.emit('addBot'); await sleep(200);
     A.s.emit('settings', { battleRounds: Number(process.env.SIM_ROUNDS ?? 2) }); await sleep(100);
     const coinsBefore = A.account.coins;
@@ -77,6 +86,15 @@ function client(name) {
     check(`mince připsány na účet (+${myRank.coins})`, true);
     check('statistika odehraných her', A.account.stats.games === 1);
     A.s.emit('lobby'); await until(() => A.state.phase === 'lobby'); check('návrat do lobby', true);
+    await sleep(3500);
+    if (!process.env.DATABASE_URL) {
+      const db = JSON.parse(fs.readFileSync(path.join(tmp, 'db.json'), 'utf8'));
+      check(`použité otázky se uložily (${(db.meta && db.meta.recent_dob || []).length})`, db.meta && db.meta.recent_dob && db.meta.recent_dob.length > 0);
+    } else {
+      const { Pool } = require('pg'); const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+      const r = await pool.query("SELECT jsonb_array_length(value) AS n FROM meta WHERE key='recent_dob'"); await pool.end();
+      check(`použité otázky se uložily do Postgresu (${r.rows[0] && r.rows[0].n})`, r.rows[0] && r.rows[0].n > 0);
+    }
   } catch (e) { errors.push(e.message); console.log('CHYBA', e.message); }
   const ok = !errors.length && checks.every((c) => c[1]);
   console.log(ok ? 'TEST OK' : 'TEST SELHAL');

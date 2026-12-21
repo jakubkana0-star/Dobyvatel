@@ -1,245 +1,1417 @@
 {
-  "_poznamka": "Každý okruh má 5 otázek od nejlehčí po nejtěžší. Odpověď: první je ta zobrazená, další možnosti odděl svislítkem |. Hra ignoruje velká písmena, diakritiku i drobné překlepy.",
-  "sets": [
-    { "name": "Hlavní města", "q": [
-      ["Hlavní město Francie", "Paříž|Paris"],
-      ["Hlavní město Rakouska", "Vídeň|Wien"],
-      ["Hlavní město Norska", "Oslo"],
-      ["Hlavní město Austrálie", "Canberra|Kanbera"],
-      ["Hlavní město Kazachstánu", "Astana|Nur-Sultan"] ] },
-    { "name": "Česká města", "q": [
-      ["Město, kde se vaří Pilsner Urquell", "Plzeň"],
-      ["Město spojené s obuvnickou firmou Baťa", "Zlín"],
-      ["Krajské město na soutoku Labe a Orlice", "Hradec Králové|Hradec"],
-      ["Město v zákrutu Vltavy se zámkem zapsaným v UNESCO", "Český Krumlov|Krumlov"],
-      ["Nejvýchodnější krajské město Česka", "Ostrava"] ] },
-    { "name": "Zvířata", "q": [
-      ["Největší kočkovitá šelma", "tygr"],
-      ["Pták, který je symbolem míru", "holubice|holub"],
-      ["Savec, který klade vejce a má kachní zobák", "ptakopysk"],
-      ["Jak se jmenuje samec kachny", "kačer"],
-      ["Pták, který je při střemhlavém letu nejrychlejší na světě", "sokol stěhovavý|sokol"] ] },
-    { "name": "Pohádky a večerníčky", "q": [
-      ["Kdo spolu s pejskem pekl dort?", "kočička"],
-      ["Dva nešikovní kutilové z animovaného seriálu", "Pat a Mat|Pat & Mat"],
-      ["Kdo bydlel v pařezové chaloupce?", "Křemílek a Vochomůrka|Křemílek|Vochomůrka"],
-      ["Jak se jmenoval Rumcajsův syn?", "Cipísek"],
-      ["Ve kterém městě je ševcem Rumcajs?", "Jičín"] ] },
-    { "name": "Sport", "q": [
-      ["Kolik hráčů má fotbalový tým na hřišti?", "11|jedenáct"],
-      ["Hokejista, který proslavil číslo 68", "Jaromír Jágr|Jágr"],
-      ["Disciplína, ve které vynikal Jan Železný", "hod oštěpem|oštěp"],
-      ["Slavný překážkový dostih v Pardubicích", "Velká pardubická|Velká Pardubická"],
-      ["Ve kterém roce vyhráli čeští hokejisté olympiádu v Naganu?", "1998"] ] },
-    { "name": "Chemické značky", "q": [
-      ["Prvek se značkou O", "kyslík"],
-      ["Prvek se značkou Fe", "železo"],
-      ["Prvek se značkou Au", "zlato"],
-      ["Prvek se značkou Pb", "olovo"],
-      ["Prvek se značkou Hg", "rtuť"] ] },
-    { "name": "České filmy", "q": [
-      ["Oscarový film Jana Svěráka o violoncellistovi a ruském chlapci", "Kolja"],
-      ["Vánoční film Jana Hřebejka z roku 1999", "Pelíšky"],
-      ["Pohádka, ve které jezdí Popelka na koni Juráškovi", "Tři oříšky pro Popelku|Popelka"],
-      ["Režisér filmů Amadeus a Přelet nad kukaččím hnízdem", "Miloš Forman|Forman"],
-      ["Film Jiřího Menzela o vesnici a řidiči Pávkovi s Otíkem", "Vesničko má středisková|Vesničko má, středisková"] ] },
-    { "name": "Hudba", "q": [
-      ["Kapela, jejímž zpěvákem byl Freddie Mercury", "Queen"],
-      ["Zpěvák s přezdívkou Zlatý slavík a Božský Kája", "Karel Gott|Gott"],
-      ["Skladatel cyklu Má vlast", "Bedřich Smetana|Smetana"],
-      ["Hudební nástroj s 88 klávesami", "klavír|piano"],
-      ["Kolik strun mají housle?", "4|čtyři"] ] },
-    { "name": "Česká literatura", "q": [
-      ["Autorka Babičky", "Božena Němcová|Němcová"],
-      ["Autor hry R.U.R.", "Karel Čapek|Čapek"],
-      ["Autor Osudů dobrého vojáka Švejka", "Jaroslav Hašek|Hašek"],
-      ["Autor básně Máj", "Karel Hynek Mácha|Mácha|K. H. Mácha"],
-      ["Autor sbírky Kytice", "Karel Jaromír Erben|Erben|K. J. Erben"] ] },
-    { "name": "Vesmír", "q": [
-      ["Hvězda, která je Zemi nejblíž", "Slunce"],
-      ["Planeta, které se říká Rudá", "Mars"],
-      ["Největší planeta Sluneční soustavy", "Jupiter"],
-      ["Jak se jmenuje naše galaxie?", "Mléčná dráha"],
-      ["Jak se jmenoval první pes na oběžné dráze?", "Lajka"] ] },
-    { "name": "České dějiny", "q": [
-      ["Příjmení prvního prezidenta Československa", "Masaryk|T. G. Masaryk|Tomáš Garrigue Masaryk"],
-      ["Rok vzniku Československa", "1918"],
-      ["Kdo byl roku 1415 upálen v Kostnici?", "Jan Hus|Hus"],
-      ["Slepý husitský vojevůdce", "Jan Žižka|Žižka"],
-      ["Poslední český král z rodu Přemyslovců", "Václav III.|Václav III|Václav třetí"] ] },
-    { "name": "Jídlo", "q": [
-      ["Z čeho se dělají hranolky?", "brambory|z brambor|brambor"],
-      ["Hlavní surovina guacamole", "avokádo"],
-      ["Sýr na pizze Margherita", "mozzarella|mozarela|mozzarela"],
-      ["Japonský pokrm z rýže a syrových ryb", "sushi|suši"],
-      ["Koření, kterému se říká nejdražší na světě", "šafrán"] ] },
-    { "name": "Lidské tělo", "q": [
-      ["Orgán, kterým dýcháme", "plíce"],
-      ["Kolik zubů má dospělý člověk i se zuby moudrosti?", "32"],
-      ["Největší orgán lidského těla", "kůže"],
-      ["Kolik kostí má dospělý člověk?", "206"],
-      ["Jak se jmenuje nejmenší kost v lidském těle?", "třmínek"] ] },
-    { "name": "Matematika", "q": [
-      ["Kolik je 7 × 8?", "56"],
-      ["Kolik stran má šestiúhelník?", "6|šest"],
-      ["Kolik je druhá odmocnina ze 144?", "12"],
-      ["Kolik stupňů má pravý úhel?", "90"],
-      ["Jaké číslo je římsky MCM?", "1900"] ] },
-    { "name": "Řeky", "q": [
-      ["Nejdelší řeka, která teče jen po českém území", "Vltava"],
-      ["Řeka, která protéká Paříží", "Seina|Seine"],
-      ["Řeka, která protéká Londýnem", "Temže|Thames"],
-      ["Řeka, která protéká Vídní i Budapeští", "Dunaj"],
-      ["Řeka, která protéká Římem", "Tibera|Tiber"] ] },
-    { "name": "Vynálezy a vynálezci", "q": [
-      ["Příjmení Čecha, který vynalezl měkké kontaktní čočky", "Wichterle|Otto Wichterle"],
-      ["Švéd, který vynalezl dynamit a založil slavné ceny", "Alfred Nobel|Nobel"],
-      ["Kdo si roku 1876 patentoval telefon?", "Alexander Graham Bell|Bell|Graham Bell"],
-      ["Vynálezce lodního šroubu", "Josef Ressel|Ressel"],
-      ["Český kněz, který sestrojil bleskosvod", "Prokop Diviš|Diviš"] ] },
-    { "name": "Hory", "q": [
-      ["Nejvyšší hora Česka", "Sněžka"],
-      ["Nejvyšší hora světa", "Mount Everest|Everest|Čomolungma"],
-      ["Nejvyšší hora Alp", "Mont Blanc|Montblanc"],
-      ["Nejvyšší hora Afriky", "Kilimandžáro|Kilimanjaro"],
-      ["Nejvyšší hora Slovenska", "Gerlachovský štít|Gerlach|Gerlachovský"] ] },
-    { "name": "Malíři", "q": [
-      ["Kdo namaloval Monu Lisu?", "Leonardo da Vinci|Leonardo|da Vinci"],
-      ["Holandský malíř Hvězdné noci a Slunečnic", "Vincent van Gogh|van Gogh|Gogh"],
-      ["Norský malíř obrazu Výkřik", "Edvard Munch|Munch"],
-      ["Rakouský malíř zlatého Polibku", "Gustav Klimt|Klimt"],
-      ["Český secesní malíř slavných plakátů", "Alfons Mucha|Mucha"] ] },
-    { "name": "Skladatelé", "q": [
-      ["Autor symfonie Z Nového světa", "Antonín Dvořák|Dvořák"],
-      ["Autor opery Kouzelná flétna", "Wolfgang Amadeus Mozart|Mozart"],
-      ["Autor Čtvera ročních dob", "Antonio Vivaldi|Vivaldi"],
-      ["Autor baletu Labutí jezero", "Petr Iljič Čajkovskij|Čajkovskij"],
-      ["Autor opery Její pastorkyňa", "Leoš Janáček|Janáček"] ] },
-    { "name": "Olympiáda", "q": [
-      ["Kolik kruhů má olympijský symbol?", "5|pět"],
-      ["Ve kterém městě se konaly letní olympijské hry 2024?", "Paříž|Paris"],
-      ["Ve kterém městě se konaly první novodobé olympijské hry?", "Athény|Atény"],
-      ["Běžec, kterému se říkalo Česká lokomotiva", "Emil Zátopek|Zátopek"],
-      ["Česká gymnastka se sedmi olympijskými zlatými", "Věra Čáslavská|Čáslavská"] ] },
-    { "name": "Vlajky", "q": [
-      ["Stát s javorovým listem na vlajce", "Kanada"],
-      ["Stát s červeným kruhem na bílé vlajce", "Japonsko"],
-      ["Kolik hvězd má vlajka USA?", "50"],
-      ["Stát, který má na vlajce cedr", "Libanon"],
-      ["Jediný stát, jehož vlajka není obdélník", "Nepál"] ] },
-    { "name": "Auta", "q": [
-      ["Automobilka z Mladé Boleslavi", "Škoda"],
-      ["Automobilka z Kopřivnice", "Tatra"],
-      ["Italská značka se vzpínajícím se koníkem", "Ferrari"],
-      ["Německá značka se čtyřmi kruhy", "Audi"],
-      ["Značka s trojcípou hvězdou ve znaku", "Mercedes-Benz|Mercedes"] ] },
-    { "name": "Počítače a internet", "q": [
-      ["Kolik bitů má jeden bajt?", "8|osm"],
-      ["Spoluzakladatel Microsoftu", "Bill Gates|Gates"],
-      ["Spoluzakladatel Applu, který představil iPhone", "Steve Jobs|Jobs"],
-      ["Zakladatel Facebooku", "Mark Zuckerberg|Zuckerberg"],
-      ["Co znamená zkratka WWW?", "World Wide Web"] ] },
-    { "name": "Ptáci", "q": [
-      ["Pták, který klade vejce do cizích hnízd", "kukačka"],
-      ["Největší pták světa", "pštros|pštros dvouprstý"],
-      ["Nelétavý pták z Antarktidy", "tučňák"],
-      ["Pták, který je symbolem moudrosti", "sova"],
-      ["Skupina ptáků, kam patří nejmenší pták světa", "kolibříci|kolibřík"] ] },
-    { "name": "Staré pověsti české", "q": [
-      ["Kněžna, která věštila slávu Prahy", "Libuše"],
-      ["Hora, ve které spí rytíři", "Blaník"],
-      ["Hora, na kterou vystoupil praotec Čech", "Říp"],
-      ["Oráč, kterého si vzala Libuše za muže", "Přemysl|Přemysl Oráč"],
-      ["Vůdkyně dívek v dívčí válce", "Vlasta"] ] },
-    { "name": "Evropa", "q": [
-      ["Stát ve tvaru boty", "Itálie"],
-      ["Nejmenší stát světa", "Vatikán"],
-      ["Země tulipánů a větrných mlýnů", "Nizozemsko|Holandsko"],
-      ["Ostrovní stát s hlavním městem Valletta", "Malta"],
-      ["Stát s hlavním městem Lublaň", "Slovinsko"] ] },
-    { "name": "Ovoce a zelenina", "q": [
-      ["Žluté ovoce, které mají rády opice", "banán"],
-      ["Ovoce, které podle legendy spadlo Newtonovi na hlavu", "jablko"],
-      ["Exotické ovoce s korunkou z listů", "ananas"],
-      ["Zelenina, ze které se dělá kečup", "rajče|rajčata"],
-      ["Zelenina, která barví boršč do ruda", "červená řepa|řepa"] ] },
-    { "name": "Čísla", "q": [
-      ["Kolik minut má hodina?", "60"],
-      ["Kolik kusů je tucet?", "12"],
-      ["Kolik kusů je kopa?", "60"],
-      ["Kolik dní má přestupný rok?", "366"],
-      ["Kolik sekund má hodina?", "3600"] ] },
-    { "name": "Svátky a tradice", "q": [
-      ["Kdo chodí 5. prosince s čertem a andělem?", "Mikuláš|svatý Mikuláš"],
-      ["Jak se jmenuje poslední den roku?", "Silvestr"],
-      ["Jaká ryba se tradičně jí na Štědrý večer?", "kapr"],
-      ["Čím chlapci o Velikonocích šlehají děvčata?", "pomlázka|pomlázkou|pomlázky"],
-      ["Ve kterém měsíci jsou Dušičky?", "listopad|v listopadu"] ] },
-    { "name": "Fyzika", "q": [
-      ["Při kolika °C vře voda za normálního tlaku?", "100"],
-      ["Jednotka síly", "newton"],
-      ["Jednotka elektrického proudu", "ampér|amper"],
-      ["Jednotka frekvence", "hertz|herc"],
-      ["Jak se jmenuje přechod z pevného skupenství přímo v plyn?", "sublimace"] ] },
-    { "name": "Česká příroda", "q": [
-      ["Nejvyšší české pohoří", "Krkonoše"],
-      ["Národní park s Pravčickou bránou", "České Švýcarsko"],
-      ["Slavná propast v Moravském krasu", "Macocha"],
-      ["Největší vodní nádrž v Česku", "Lipno"],
-      ["Nejvyšší hora Moravy", "Praděd"] ] },
-    { "name": "Morava", "q": [
-      ["Hrad, který stojí nad Brnem", "Špilberk"],
-      ["Jaké zvíře je ve skutečnosti brněnský drak?", "krokodýl"],
-      ["Město se Sloupem Nejsvětější Trojice v UNESCO", "Olomouc"],
-      ["Řeka, která protéká Brnem a začíná na S", "Svratka"],
-      ["Jihomoravská oblast zámků a parků zapsaná v UNESCO", "Lednicko-valtický areál|Lednice|Lednice-Valtice"] ] },
-    { "name": "Praha", "q": [
-      ["Most přes Vltavu se 30 sochami", "Karlův most"],
-      ["Na které budově je Pražský orloj?", "Staroměstská radnice|na Staroměstské radnici|Staroměstské náměstí"],
-      ["Které katedrále dominuje Pražský hrad?", "katedrála svatého Víta|svatý Vít|sv. Vít|Svatovítská"],
-      ["Kopec s rozhlednou, která připomíná Eiffelovku", "Petřín"],
-      ["Ve které čtvrti stojí televizní vysílač s miminky?", "Žižkov"] ] },
-    { "name": "Mytologie", "q": [
-      ["Nejvyšší řecký bůh", "Zeus"],
-      ["Římský bůh války", "Mars"],
-      ["Severský bůh hromu s kladivem", "Thor|Tór"],
-      ["Okřídlený kůň z řeckých bájí", "Pegas|Pegasus"],
-      ["Hrdina, který splnil 12 úkolů", "Héraklés|Herakles|Herkules"] ] },
-    { "name": "Jazyky", "q": [
-      ["Úřední jazyk Rakouska", "němčina|německy|německý"],
-      ["Jakým jazykem se mluví v Mexiku?", "španělština|španělsky|španělský"],
-      ["Jakým písmem se píše ruština?", "azbuka|azbukou|cyrilice"],
-      ["Jakým jazykem se mluví v Brazílii?", "portugalština|portugalsky|portugalský"],
-      ["Ve které zemi se mluví vlámsky, francouzsky i německy?", "Belgie"] ] },
-    { "name": "Zkratky", "q": [
-      ["Co znamená zkratka USA (česky)?", "Spojené státy americké|Spojené státy"],
-      ["Co znamená zkratka ČT?", "Česká televize"],
-      ["Co znamená zkratka OSN?", "Organizace spojených národů"],
-      ["Co znamená zkratka DPH?", "daň z přidané hodnoty"],
-      ["Co znamená zkratka SPZ?", "státní poznávací značka"] ] }
-  ],
-  "final": [
-    { "c": "Čeští panovníci", "q": "Který český král a římský císař založil Nové Město pražské?", "a": "Karel IV.|Karel IV|Karel čtvrtý" },
-    { "c": "Zeměpis", "q": "Ve kterém městě sídlí vláda Bolívie a je to nejvýše položené sídlo vlády na světě?", "a": "La Paz|Lapaz" },
-    { "c": "Chemie", "q": "Jak se jmenuje nejlehčí chemický prvek?", "a": "vodík" },
-    { "c": "Literatura", "q": "Kdo napsal knihu Malý princ?", "a": "Antoine de Saint-Exupéry|Saint-Exupéry|Exupéry" },
-    { "c": "Cestovatelé", "q": "Jak se jmenovala loď, na které Charles Darwin plul kolem světa?", "a": "Beagle" },
-    { "c": "Sport", "q": "Ve kterém městě získal Emil Zátopek v roce 1952 tři zlaté medaile?", "a": "Helsinky|Helsinki" },
-    { "c": "Opera", "q": "Ve které Dvořákově opeře zazní árie Měsíčku na nebi hlubokém?", "a": "Rusalka" },
-    { "c": "Umění", "q": "Ve kterém muzeu visí Mona Lisa?", "a": "Louvre|Louvr" },
-    { "c": "Příroda", "q": "Jak se jmenuje největší žijící ještěr?", "a": "varan komodský|komodský drak|varan" },
-    { "c": "Vesmír", "q": "Jak se jmenuje největší měsíc Saturnu?", "a": "Titan" },
-    { "c": "Historie", "q": "Kdo byl posledním rakouským císařem?", "a": "Karel I.|Karel I|Karel první" },
-    { "c": "Zeměpis", "q": "Jak se jmenuje průliv mezi Evropou a Afrikou?", "a": "Gibraltarský průliv|Gibraltar" },
-    { "c": "České divadlo", "q": "Jak se jmenuje fiktivní český génius, o kterém hraje své hry divadlo Svěráka a Smoljaka?", "a": "Jára Cimrman|Cimrman" },
-    { "c": "Kosmonautika", "q": "Jak se jmenoval první československý kosmonaut?", "a": "Vladimír Remek|Remek" },
-    { "c": "Čeština", "q": "Které české slovo se díky bratrům Čapkovým rozšířilo do celého světa?", "a": "robot" },
-    { "c": "Matematika", "q": "Jak se jmenuje číslo, které začíná 3,14159?", "a": "pí|ludolfovo číslo|pi" },
-    { "c": "Zeměpis", "q": "Ve kterém slaném jezeře se nedá utopit, protože vás voda nadnáší?", "a": "Mrtvé moře" },
-    { "c": "Sport", "q": "Ve kterém sportu se hraje o Stanleyův pohár?", "a": "lední hokej|hokej" },
-    { "c": "Chemie", "q": "Který prvek má chemickou značku W?", "a": "wolfram" },
-    { "c": "Příroda", "q": "Který strom je národním stromem Česka?", "a": "lípa" },
-    { "c": "Historie", "q": "Jak se jmenoval egyptský faraon, jehož hrobku objevil Howard Carter?", "a": "Tutanchamon|Tutanchamón" },
-    { "c": "Hudba", "q": "Ze kterého anglického města pocházeli Beatles?", "a": "Liverpool" }
-  ]
+ "_poznamka": "Každý okruh má 5 otázek od nejlehčí po nejtěžší. Odpověď: první je ta zobrazená, další možnosti odděl svislítkem |. Hra ignoruje velká písmena, diakritiku i drobné překlepy.",
+ "sets": [
+  {
+   "name": "Hlavní města",
+   "q": [
+    [
+     "Hlavní město Francie",
+     "Paříž|Paris"
+    ],
+    [
+     "Hlavní město Rakouska",
+     "Vídeň|Wien"
+    ],
+    [
+     "Hlavní město Norska",
+     "Oslo"
+    ],
+    [
+     "Hlavní město Austrálie",
+     "Canberra|Kanbera"
+    ],
+    [
+     "Hlavní město Kazachstánu",
+     "Astana|Nur-Sultan"
+    ]
+   ]
+  },
+  {
+   "name": "Česká města",
+   "q": [
+    [
+     "Město, kde se vaří Pilsner Urquell",
+     "Plzeň"
+    ],
+    [
+     "Město spojené s obuvnickou firmou Baťa",
+     "Zlín"
+    ],
+    [
+     "Krajské město na soutoku Labe a Orlice",
+     "Hradec Králové|Hradec"
+    ],
+    [
+     "Město v zákrutu Vltavy se zámkem zapsaným v UNESCO",
+     "Český Krumlov|Krumlov"
+    ],
+    [
+     "Nejvýchodnější krajské město Česka",
+     "Ostrava"
+    ]
+   ]
+  },
+  {
+   "name": "Zvířata",
+   "q": [
+    [
+     "Největší kočkovitá šelma",
+     "tygr"
+    ],
+    [
+     "Pták, který je symbolem míru",
+     "holubice|holub"
+    ],
+    [
+     "Savec, který klade vejce a má kachní zobák",
+     "ptakopysk"
+    ],
+    [
+     "Jak se jmenuje samec kachny",
+     "kačer"
+    ],
+    [
+     "Pták, který je při střemhlavém letu nejrychlejší na světě",
+     "sokol stěhovavý|sokol"
+    ]
+   ]
+  },
+  {
+   "name": "Pohádky a večerníčky",
+   "q": [
+    [
+     "Kdo spolu s pejskem pekl dort?",
+     "kočička"
+    ],
+    [
+     "Dva nešikovní kutilové z animovaného seriálu",
+     "Pat a Mat|Pat & Mat"
+    ],
+    [
+     "Kdo bydlel v pařezové chaloupce?",
+     "Křemílek a Vochomůrka|Křemílek|Vochomůrka"
+    ],
+    [
+     "Jak se jmenoval Rumcajsův syn?",
+     "Cipísek"
+    ],
+    [
+     "Ve kterém městě je ševcem Rumcajs?",
+     "Jičín"
+    ]
+   ]
+  },
+  {
+   "name": "Sport",
+   "q": [
+    [
+     "Kolik hráčů má fotbalový tým na hřišti?",
+     "11|jedenáct"
+    ],
+    [
+     "Hokejista, který proslavil číslo 68",
+     "Jaromír Jágr|Jágr"
+    ],
+    [
+     "Disciplína, ve které vynikal Jan Železný",
+     "hod oštěpem|oštěp"
+    ],
+    [
+     "Slavný překážkový dostih v Pardubicích",
+     "Velká pardubická|Velká Pardubická"
+    ],
+    [
+     "Ve kterém roce vyhráli čeští hokejisté olympiádu v Naganu?",
+     "1998"
+    ]
+   ]
+  },
+  {
+   "name": "Chemické značky",
+   "q": [
+    [
+     "Prvek se značkou O",
+     "kyslík"
+    ],
+    [
+     "Prvek se značkou Fe",
+     "železo"
+    ],
+    [
+     "Prvek se značkou Au",
+     "zlato"
+    ],
+    [
+     "Prvek se značkou Pb",
+     "olovo"
+    ],
+    [
+     "Prvek se značkou Hg",
+     "rtuť"
+    ]
+   ]
+  },
+  {
+   "name": "České filmy",
+   "q": [
+    [
+     "Oscarový film Jana Svěráka o violoncellistovi a ruském chlapci",
+     "Kolja"
+    ],
+    [
+     "Vánoční film Jana Hřebejka z roku 1999",
+     "Pelíšky"
+    ],
+    [
+     "Pohádka, ve které jezdí Popelka na koni Juráškovi",
+     "Tři oříšky pro Popelku|Popelka"
+    ],
+    [
+     "Režisér filmů Amadeus a Přelet nad kukaččím hnízdem",
+     "Miloš Forman|Forman"
+    ],
+    [
+     "Film Jiřího Menzela o vesnici a řidiči Pávkovi s Otíkem",
+     "Vesničko má středisková|Vesničko má, středisková"
+    ]
+   ]
+  },
+  {
+   "name": "Hudba",
+   "q": [
+    [
+     "Kapela, jejímž zpěvákem byl Freddie Mercury",
+     "Queen"
+    ],
+    [
+     "Zpěvák s přezdívkou Zlatý slavík a Božský Kája",
+     "Karel Gott|Gott"
+    ],
+    [
+     "Skladatel cyklu Má vlast",
+     "Bedřich Smetana|Smetana"
+    ],
+    [
+     "Hudební nástroj s 88 klávesami",
+     "klavír|piano"
+    ],
+    [
+     "Kolik strun mají housle?",
+     "4|čtyři"
+    ]
+   ]
+  },
+  {
+   "name": "Česká literatura",
+   "q": [
+    [
+     "Autorka Babičky",
+     "Božena Němcová|Němcová"
+    ],
+    [
+     "Autor hry R.U.R.",
+     "Karel Čapek|Čapek"
+    ],
+    [
+     "Autor Osudů dobrého vojáka Švejka",
+     "Jaroslav Hašek|Hašek"
+    ],
+    [
+     "Autor básně Máj",
+     "Karel Hynek Mácha|Mácha|K. H. Mácha"
+    ],
+    [
+     "Autor sbírky Kytice",
+     "Karel Jaromír Erben|Erben|K. J. Erben"
+    ]
+   ]
+  },
+  {
+   "name": "Vesmír",
+   "q": [
+    [
+     "Hvězda, která je Zemi nejblíž",
+     "Slunce"
+    ],
+    [
+     "Planeta, které se říká Rudá",
+     "Mars"
+    ],
+    [
+     "Největší planeta Sluneční soustavy",
+     "Jupiter"
+    ],
+    [
+     "Jak se jmenuje naše galaxie?",
+     "Mléčná dráha"
+    ],
+    [
+     "Jak se jmenoval první pes na oběžné dráze?",
+     "Lajka"
+    ]
+   ]
+  },
+  {
+   "name": "České dějiny",
+   "q": [
+    [
+     "Příjmení prvního prezidenta Československa",
+     "Masaryk|T. G. Masaryk|Tomáš Garrigue Masaryk"
+    ],
+    [
+     "Rok vzniku Československa",
+     "1918"
+    ],
+    [
+     "Kdo byl roku 1415 upálen v Kostnici?",
+     "Jan Hus|Hus"
+    ],
+    [
+     "Slepý husitský vojevůdce",
+     "Jan Žižka|Žižka"
+    ],
+    [
+     "Poslední český král z rodu Přemyslovců",
+     "Václav III.|Václav III|Václav třetí"
+    ]
+   ]
+  },
+  {
+   "name": "Jídlo",
+   "q": [
+    [
+     "Z čeho se dělají hranolky?",
+     "brambory|z brambor|brambor"
+    ],
+    [
+     "Hlavní surovina guacamole",
+     "avokádo"
+    ],
+    [
+     "Sýr na pizze Margherita",
+     "mozzarella|mozarela|mozzarela"
+    ],
+    [
+     "Japonský pokrm z rýže a syrových ryb",
+     "sushi|suši"
+    ],
+    [
+     "Koření, kterému se říká nejdražší na světě",
+     "šafrán"
+    ]
+   ]
+  },
+  {
+   "name": "Lidské tělo",
+   "q": [
+    [
+     "Orgán, kterým dýcháme",
+     "plíce"
+    ],
+    [
+     "Kolik zubů má dospělý člověk i se zuby moudrosti?",
+     "32"
+    ],
+    [
+     "Největší orgán lidského těla",
+     "kůže"
+    ],
+    [
+     "Kolik kostí má dospělý člověk?",
+     "206"
+    ],
+    [
+     "Jak se jmenuje nejmenší kost v lidském těle?",
+     "třmínek"
+    ]
+   ]
+  },
+  {
+   "name": "Matematika",
+   "q": [
+    [
+     "Kolik je 7 × 8?",
+     "56"
+    ],
+    [
+     "Kolik stran má šestiúhelník?",
+     "6|šest"
+    ],
+    [
+     "Kolik je druhá odmocnina ze 144?",
+     "12"
+    ],
+    [
+     "Kolik stupňů má pravý úhel?",
+     "90"
+    ],
+    [
+     "Jaké číslo je římsky MCM?",
+     "1900"
+    ]
+   ]
+  },
+  {
+   "name": "Řeky",
+   "q": [
+    [
+     "Nejdelší řeka, která teče jen po českém území",
+     "Vltava"
+    ],
+    [
+     "Řeka, která protéká Paříží",
+     "Seina|Seine"
+    ],
+    [
+     "Řeka, která protéká Londýnem",
+     "Temže|Thames"
+    ],
+    [
+     "Řeka, která protéká Vídní i Budapeští",
+     "Dunaj"
+    ],
+    [
+     "Řeka, která protéká Římem",
+     "Tibera|Tiber"
+    ]
+   ]
+  },
+  {
+   "name": "Vynálezy a vynálezci",
+   "q": [
+    [
+     "Příjmení Čecha, který vynalezl měkké kontaktní čočky",
+     "Wichterle|Otto Wichterle"
+    ],
+    [
+     "Švéd, který vynalezl dynamit a založil slavné ceny",
+     "Alfred Nobel|Nobel"
+    ],
+    [
+     "Kdo si roku 1876 patentoval telefon?",
+     "Alexander Graham Bell|Bell|Graham Bell"
+    ],
+    [
+     "Vynálezce lodního šroubu",
+     "Josef Ressel|Ressel"
+    ],
+    [
+     "Český kněz, který sestrojil bleskosvod",
+     "Prokop Diviš|Diviš"
+    ]
+   ]
+  },
+  {
+   "name": "Hory",
+   "q": [
+    [
+     "Nejvyšší hora Česka",
+     "Sněžka"
+    ],
+    [
+     "Nejvyšší hora světa",
+     "Mount Everest|Everest|Čomolungma"
+    ],
+    [
+     "Nejvyšší hora Alp",
+     "Mont Blanc|Montblanc"
+    ],
+    [
+     "Nejvyšší hora Afriky",
+     "Kilimandžáro|Kilimanjaro"
+    ],
+    [
+     "Nejvyšší hora Slovenska",
+     "Gerlachovský štít|Gerlach|Gerlachovský"
+    ]
+   ]
+  },
+  {
+   "name": "Malíři",
+   "q": [
+    [
+     "Kdo namaloval Monu Lisu?",
+     "Leonardo da Vinci|Leonardo|da Vinci"
+    ],
+    [
+     "Holandský malíř Hvězdné noci a Slunečnic",
+     "Vincent van Gogh|van Gogh|Gogh"
+    ],
+    [
+     "Norský malíř obrazu Výkřik",
+     "Edvard Munch|Munch"
+    ],
+    [
+     "Rakouský malíř zlatého Polibku",
+     "Gustav Klimt|Klimt"
+    ],
+    [
+     "Český secesní malíř slavných plakátů",
+     "Alfons Mucha|Mucha"
+    ]
+   ]
+  },
+  {
+   "name": "Skladatelé",
+   "q": [
+    [
+     "Autor symfonie Z Nového světa",
+     "Antonín Dvořák|Dvořák"
+    ],
+    [
+     "Autor opery Kouzelná flétna",
+     "Wolfgang Amadeus Mozart|Mozart"
+    ],
+    [
+     "Autor Čtvera ročních dob",
+     "Antonio Vivaldi|Vivaldi"
+    ],
+    [
+     "Autor baletu Labutí jezero",
+     "Petr Iljič Čajkovskij|Čajkovskij"
+    ],
+    [
+     "Autor opery Její pastorkyňa",
+     "Leoš Janáček|Janáček"
+    ]
+   ]
+  },
+  {
+   "name": "Olympiáda",
+   "q": [
+    [
+     "Kolik kruhů má olympijský symbol?",
+     "5|pět"
+    ],
+    [
+     "Ve kterém městě se konaly letní olympijské hry 2024?",
+     "Paříž|Paris"
+    ],
+    [
+     "Ve kterém městě se konaly první novodobé olympijské hry?",
+     "Athény|Atény"
+    ],
+    [
+     "Běžec, kterému se říkalo Česká lokomotiva",
+     "Emil Zátopek|Zátopek"
+    ],
+    [
+     "Česká gymnastka se sedmi olympijskými zlatými",
+     "Věra Čáslavská|Čáslavská"
+    ]
+   ]
+  },
+  {
+   "name": "Vlajky",
+   "q": [
+    [
+     "Stát s javorovým listem na vlajce",
+     "Kanada"
+    ],
+    [
+     "Stát s červeným kruhem na bílé vlajce",
+     "Japonsko"
+    ],
+    [
+     "Kolik hvězd má vlajka USA?",
+     "50"
+    ],
+    [
+     "Stát, který má na vlajce cedr",
+     "Libanon"
+    ],
+    [
+     "Jediný stát, jehož vlajka není obdélník",
+     "Nepál"
+    ]
+   ]
+  },
+  {
+   "name": "Auta",
+   "q": [
+    [
+     "Automobilka z Mladé Boleslavi",
+     "Škoda"
+    ],
+    [
+     "Automobilka z Kopřivnice",
+     "Tatra"
+    ],
+    [
+     "Italská značka se vzpínajícím se koníkem",
+     "Ferrari"
+    ],
+    [
+     "Německá značka se čtyřmi kruhy",
+     "Audi"
+    ],
+    [
+     "Značka s trojcípou hvězdou ve znaku",
+     "Mercedes-Benz|Mercedes"
+    ]
+   ]
+  },
+  {
+   "name": "Počítače a internet",
+   "q": [
+    [
+     "Kolik bitů má jeden bajt?",
+     "8|osm"
+    ],
+    [
+     "Spoluzakladatel Microsoftu",
+     "Bill Gates|Gates"
+    ],
+    [
+     "Spoluzakladatel Applu, který představil iPhone",
+     "Steve Jobs|Jobs"
+    ],
+    [
+     "Zakladatel Facebooku",
+     "Mark Zuckerberg|Zuckerberg"
+    ],
+    [
+     "Co znamená zkratka WWW?",
+     "World Wide Web"
+    ]
+   ]
+  },
+  {
+   "name": "Ptáci",
+   "q": [
+    [
+     "Pták, který klade vejce do cizích hnízd",
+     "kukačka"
+    ],
+    [
+     "Největší pták světa",
+     "pštros|pštros dvouprstý"
+    ],
+    [
+     "Nelétavý pták z Antarktidy",
+     "tučňák"
+    ],
+    [
+     "Pták, který je symbolem moudrosti",
+     "sova"
+    ],
+    [
+     "Skupina ptáků, kam patří nejmenší pták světa",
+     "kolibříci|kolibřík"
+    ]
+   ]
+  },
+  {
+   "name": "Staré pověsti české",
+   "q": [
+    [
+     "Kněžna, která věštila slávu Prahy",
+     "Libuše"
+    ],
+    [
+     "Hora, ve které spí rytíři",
+     "Blaník"
+    ],
+    [
+     "Hora, na kterou vystoupil praotec Čech",
+     "Říp"
+    ],
+    [
+     "Oráč, kterého si vzala Libuše za muže",
+     "Přemysl|Přemysl Oráč"
+    ],
+    [
+     "Vůdkyně dívek v dívčí válce",
+     "Vlasta"
+    ]
+   ]
+  },
+  {
+   "name": "Evropa",
+   "q": [
+    [
+     "Stát ve tvaru boty",
+     "Itálie"
+    ],
+    [
+     "Nejmenší stát světa",
+     "Vatikán"
+    ],
+    [
+     "Země tulipánů a větrných mlýnů",
+     "Nizozemsko|Holandsko"
+    ],
+    [
+     "Ostrovní stát s hlavním městem Valletta",
+     "Malta"
+    ],
+    [
+     "Stát s hlavním městem Lublaň",
+     "Slovinsko"
+    ]
+   ]
+  },
+  {
+   "name": "Ovoce a zelenina",
+   "q": [
+    [
+     "Žluté ovoce, které mají rády opice",
+     "banán"
+    ],
+    [
+     "Ovoce, které podle legendy spadlo Newtonovi na hlavu",
+     "jablko"
+    ],
+    [
+     "Exotické ovoce s korunkou z listů",
+     "ananas"
+    ],
+    [
+     "Zelenina, ze které se dělá kečup",
+     "rajče|rajčata"
+    ],
+    [
+     "Zelenina, která barví boršč do ruda",
+     "červená řepa|řepa"
+    ]
+   ]
+  },
+  {
+   "name": "Čísla",
+   "q": [
+    [
+     "Kolik minut má hodina?",
+     "60"
+    ],
+    [
+     "Kolik kusů je tucet?",
+     "12"
+    ],
+    [
+     "Kolik kusů je kopa?",
+     "60"
+    ],
+    [
+     "Kolik dní má přestupný rok?",
+     "366"
+    ],
+    [
+     "Kolik sekund má hodina?",
+     "3600"
+    ]
+   ]
+  },
+  {
+   "name": "Svátky a tradice",
+   "q": [
+    [
+     "Kdo chodí 5. prosince s čertem a andělem?",
+     "Mikuláš|svatý Mikuláš"
+    ],
+    [
+     "Jak se jmenuje poslední den roku?",
+     "Silvestr"
+    ],
+    [
+     "Jaká ryba se tradičně jí na Štědrý večer?",
+     "kapr"
+    ],
+    [
+     "Čím chlapci o Velikonocích šlehají děvčata?",
+     "pomlázka|pomlázkou|pomlázky"
+    ],
+    [
+     "Ve kterém měsíci jsou Dušičky?",
+     "listopad|v listopadu"
+    ]
+   ]
+  },
+  {
+   "name": "Fyzika",
+   "q": [
+    [
+     "Při kolika °C vře voda za normálního tlaku?",
+     "100"
+    ],
+    [
+     "Jednotka síly",
+     "newton"
+    ],
+    [
+     "Jednotka elektrického proudu",
+     "ampér|amper"
+    ],
+    [
+     "Jednotka frekvence",
+     "hertz|herc"
+    ],
+    [
+     "Jak se jmenuje přechod z pevného skupenství přímo v plyn?",
+     "sublimace"
+    ]
+   ]
+  },
+  {
+   "name": "Česká příroda",
+   "q": [
+    [
+     "Nejvyšší české pohoří",
+     "Krkonoše"
+    ],
+    [
+     "Národní park s Pravčickou bránou",
+     "České Švýcarsko"
+    ],
+    [
+     "Slavná propast v Moravském krasu",
+     "Macocha"
+    ],
+    [
+     "Největší vodní nádrž v Česku",
+     "Lipno"
+    ],
+    [
+     "Nejvyšší hora Moravy",
+     "Praděd"
+    ]
+   ]
+  },
+  {
+   "name": "Morava",
+   "q": [
+    [
+     "Hrad, který stojí nad Brnem",
+     "Špilberk"
+    ],
+    [
+     "Jaké zvíře je ve skutečnosti brněnský drak?",
+     "krokodýl"
+    ],
+    [
+     "Město se Sloupem Nejsvětější Trojice v UNESCO",
+     "Olomouc"
+    ],
+    [
+     "Řeka, která protéká Brnem a začíná na S",
+     "Svratka"
+    ],
+    [
+     "Jihomoravská oblast zámků a parků zapsaná v UNESCO",
+     "Lednicko-valtický areál|Lednice|Lednice-Valtice"
+    ]
+   ]
+  },
+  {
+   "name": "Praha",
+   "q": [
+    [
+     "Most přes Vltavu se 30 sochami",
+     "Karlův most"
+    ],
+    [
+     "Na které budově je Pražský orloj?",
+     "Staroměstská radnice|na Staroměstské radnici|Staroměstské náměstí"
+    ],
+    [
+     "Které katedrále dominuje Pražský hrad?",
+     "katedrála svatého Víta|svatý Vít|sv. Vít|Svatovítská"
+    ],
+    [
+     "Kopec s rozhlednou, která připomíná Eiffelovku",
+     "Petřín"
+    ],
+    [
+     "Ve které čtvrti stojí televizní vysílač s miminky?",
+     "Žižkov"
+    ]
+   ]
+  },
+  {
+   "name": "Mytologie",
+   "q": [
+    [
+     "Nejvyšší řecký bůh",
+     "Zeus"
+    ],
+    [
+     "Římský bůh války",
+     "Mars"
+    ],
+    [
+     "Severský bůh hromu s kladivem",
+     "Thor|Tór"
+    ],
+    [
+     "Okřídlený kůň z řeckých bájí",
+     "Pegas|Pegasus"
+    ],
+    [
+     "Hrdina, který splnil 12 úkolů",
+     "Héraklés|Herakles|Herkules"
+    ]
+   ]
+  },
+  {
+   "name": "Jazyky",
+   "q": [
+    [
+     "Úřední jazyk Rakouska",
+     "němčina|německy|německý"
+    ],
+    [
+     "Jakým jazykem se mluví v Mexiku?",
+     "španělština|španělsky|španělský"
+    ],
+    [
+     "Jakým písmem se píše ruština?",
+     "azbuka|azbukou|cyrilice"
+    ],
+    [
+     "Jakým jazykem se mluví v Brazílii?",
+     "portugalština|portugalsky|portugalský"
+    ],
+    [
+     "Ve které zemi se mluví vlámsky, francouzsky i německy?",
+     "Belgie"
+    ]
+   ]
+  },
+  {
+   "name": "Zkratky",
+   "q": [
+    [
+     "Co znamená zkratka USA (česky)?",
+     "Spojené státy americké|Spojené státy"
+    ],
+    [
+     "Co znamená zkratka ČT?",
+     "Česká televize"
+    ],
+    [
+     "Co znamená zkratka OSN?",
+     "Organizace spojených národů"
+    ],
+    [
+     "Co znamená zkratka DPH?",
+     "daň z přidané hodnoty"
+    ],
+    [
+     "Co znamená zkratka SPZ?",
+     "státní poznávací značka"
+    ]
+   ]
+  },
+  {
+   "name": "Disney a Pixar",
+   "q": [
+    [
+     "Sněhulák z Ledového království",
+     "Olaf"
+    ],
+    [
+     "Mořská víla z Disneyho filmu",
+     "Ariel"
+    ],
+    [
+     "Lví mládě, hrdina Lvího krále",
+     "Simba"
+    ],
+    [
+     "Slavná myš, symbol Disneyho",
+     "Mickey|Mickey Mouse|Myšák Mickey"
+    ],
+    [
+     "Rybka, kterou hledá její táta Marlin",
+     "Nemo"
+    ]
+   ]
+  },
+  {
+   "name": "Planety",
+   "q": [
+    [
+     "Planeta, na které žijeme",
+     "Země"
+    ],
+    [
+     "Planeta s nejvýraznějšími prstenci",
+     "Saturn"
+    ],
+    [
+     "Planeta s nejteplejším povrchem",
+     "Venuše"
+    ],
+    [
+     "Planeta, kterou objevil William Herschel",
+     "Uran"
+    ],
+    [
+     "Nejmenší planeta Sluneční soustavy",
+     "Merkur"
+    ]
+   ]
+  },
+  {
+   "name": "Lékaři",
+   "q": [
+    [
+     "Lékař, který léčí zuby",
+     "zubař|stomatolog"
+    ],
+    [
+     "Lékař pro děti",
+     "pediatr|dětský lékař"
+    ],
+    [
+     "Lékař, který léčí srdce",
+     "kardiolog"
+    ],
+    [
+     "Lékař, který léčí kůži",
+     "dermatolog|kožní lékař"
+    ],
+    [
+     "Odborný název očního lékaře",
+     "oftalmolog"
+    ]
+   ]
+  },
+  {
+   "name": "Superhrdinové",
+   "q": [
+    [
+     "Hrdina, který leze po zdech a střílí pavučiny",
+     "Spider-Man|Spiderman|Spajdrmen"
+    ],
+    [
+     "Netopýří muž z Gothamu",
+     "Batman"
+    ],
+    [
+     "Zelený obr, který se rozzlobí",
+     "Hulk"
+    ],
+    [
+     "Bůh hromu s kladivem z Marvelu",
+     "Thor"
+    ],
+    [
+     "Příjmení Supermana v civilu (Clark …)",
+     "Kent|Clark Kent"
+    ]
+   ]
+  },
+  {
+   "name": "Hudební nástroje",
+   "q": [
+    [
+     "Strunný nástroj se šesti strunami",
+     "kytara"
+    ],
+    [
+     "Nástroj, na který se hraje paličkami a má činely",
+     "bicí|bicí souprava|bubny"
+    ],
+    [
+     "Velký strunný nástroj, na který se hraje vsedě mezi koleny",
+     "violoncello|cello"
+    ],
+    [
+     "Žesťový nástroj s posuvným tahem",
+     "pozoun|trombon"
+    ],
+    [
+     "Dlouhý dechový nástroj australských domorodců",
+     "didgeridoo|didžeridu"
+    ]
+   ]
+  },
+  {
+   "name": "Pohoří",
+   "q": [
+    [
+     "Pohoří s nejvyšší horou Česka",
+     "Krkonoše"
+    ],
+    [
+     "Pohoří s horou Mont Blanc",
+     "Alpy"
+    ],
+    [
+     "Pohoří s Mount Everestem",
+     "Himálaj|Himaláje"
+    ],
+    [
+     "Pohoří na hranici Španělska a Francie",
+     "Pyreneje"
+    ],
+    [
+     "Nejdelší pohoří světa v Jižní Americe",
+     "Andy"
+    ]
+   ]
+  },
+  {
+   "name": "Ostrovy",
+   "q": [
+    [
+     "Největší ostrov světa",
+     "Grónsko"
+    ],
+    [
+     "Italský ostrov se sopkou Etnou",
+     "Sicílie"
+    ],
+    [
+     "Ostrov, kde se narodil Napoleon",
+     "Korsika"
+    ],
+    [
+     "Řecký ostrov s palácem v Knóssu",
+     "Kréta"
+    ],
+    [
+     "Ostrov u Afriky, domov lemurů",
+     "Madagaskar"
+    ]
+   ]
+  },
+  {
+   "name": "Hrady a zámky",
+   "q": [
+    [
+     "Hrad, který dal postavit Karel IV.",
+     "Karlštejn"
+    ],
+    [
+     "Sídlo českého prezidenta",
+     "Pražský hrad|Hrad"
+    ],
+    [
+     "Jihočeský zámek, který připomíná anglický Windsor",
+     "Hluboká|Hluboká nad Vltavou"
+    ],
+    [
+     "Zřícenina se dvěma věžemi v Českém ráji",
+     "Trosky"
+    ],
+    [
+     "Věž na Pražském hradě, kde byl vězněn rytíř Dalibor",
+     "Daliborka"
+    ]
+   ]
+  },
+  {
+   "name": "Doprava",
+   "q": [
+    [
+     "Vůz, který jezdí po kolejích v ulicích města",
+     "tramvaj|šalina"
+    ],
+    [
+     "Letadlo s vrtulí nahoře, které umí viset na místě",
+     "vrtulník|helikoptéra"
+    ],
+    [
+     "Loď, která pluje pod vodou",
+     "ponorka"
+    ],
+    [
+     "Česká značka motocyklů z Týnce nad Sázavou",
+     "Jawa"
+    ],
+    [
+     "Do kterého města jezdila koněspřežka z Českých Budějovic?",
+     "Linec|Linz"
+    ]
+   ]
+  },
+  {
+   "name": "Kuchyně světa",
+   "q": [
+    [
+     "Mexická placka z kukuřičné nebo pšeničné mouky",
+     "tortilla"
+    ],
+    [
+     "Francouzský rohlíček z listového těsta",
+     "croissant|kroasan"
+    ],
+    [
+     "Španělské jídlo z rýže a mořských plodů",
+     "paella"
+    ],
+    [
+     "Japonská polévka s nudlemi",
+     "ramen|rámen"
+    ],
+    [
+     "Italské těstoviny ve tvaru trubiček se šikmým koncem",
+     "penne"
+    ]
+   ]
+  },
+  {
+   "name": "Pohádkové bytosti",
+   "q": [
+    [
+     "Kdo bydlí v rybníce a schovává dušičky pod hrnečky?",
+     "vodník"
+    ],
+    [
+     "Kdo chodí s Mikulášem a nosí zlobivým uhlí?",
+     "čert"
+    ],
+    [
+     "Krakonoš je duch kterých hor?",
+     "Krkonoše|Krkonoš"
+    ],
+    [
+     "Světýlko, které v bažinách svádí poutníky z cesty",
+     "bludička"
+    ],
+    [
+     "Lesní žena z českých pověstí, která unáší děti",
+     "divoženka|divá žena"
+    ]
+   ]
+  },
+  {
+   "name": "Hlavní města II",
+   "q": [
+    [
+     "Hlavní město Řecka",
+     "Athény|Atény"
+    ],
+    [
+     "Hlavní město Dánska",
+     "Kodaň"
+    ],
+    [
+     "Hlavní město Kanady",
+     "Ottawa"
+    ],
+    [
+     "Hlavní město Turecka",
+     "Ankara"
+    ],
+    [
+     "Hlavní město Nového Zélandu",
+     "Wellington"
+    ]
+   ]
+  },
+  {
+   "name": "Čeština",
+   "q": [
+    [
+     "Kolik pádů má čeština?",
+     "7|sedm"
+    ],
+    [
+     "Jak se jmenuje 5. pád?",
+     "vokativ|oslovení"
+    ],
+    [
+     "Znaménko nad písmenem ů",
+     "kroužek"
+    ],
+    [
+     "Slovo, které se čte stejně odpředu i odzadu",
+     "palindrom"
+    ],
+    [
+     "Slovo poskládané přeházením písmen jiného slova",
+     "anagram|přesmyčka"
+    ]
+   ]
+  },
+  {
+   "name": "Fotbal",
+   "q": [
+    [
+     "Kolik hráčů je v týmu na hřišti?",
+     "11|jedenáct"
+    ],
+    [
+     "Jak dlouho trvá poločas?",
+     "45 minut|45"
+    ],
+    [
+     "Český fotbalista, který získal Zlatý míč v roce 2003",
+     "Pavel Nedvěd|Nedvěd"
+    ],
+    [
+     "Stadion FC Barcelona",
+     "Camp Nou|Nou Camp"
+    ],
+    [
+     "Stát, který vyhrál první mistrovství světa",
+     "Uruguay"
+    ]
+   ]
+  }
+ ],
+ "final": [
+  {
+   "c": "Čeští panovníci",
+   "q": "Který český král a římský císař založil Nové Město pražské?",
+   "a": "Karel IV.|Karel IV|Karel čtvrtý"
+  },
+  {
+   "c": "Zeměpis",
+   "q": "Ve kterém městě sídlí vláda Bolívie a je to nejvýše položené sídlo vlády na světě?",
+   "a": "La Paz|Lapaz"
+  },
+  {
+   "c": "Chemie",
+   "q": "Jak se jmenuje nejlehčí chemický prvek?",
+   "a": "vodík"
+  },
+  {
+   "c": "Literatura",
+   "q": "Kdo napsal knihu Malý princ?",
+   "a": "Antoine de Saint-Exupéry|Saint-Exupéry|Exupéry"
+  },
+  {
+   "c": "Cestovatelé",
+   "q": "Jak se jmenovala loď, na které Charles Darwin plul kolem světa?",
+   "a": "Beagle"
+  },
+  {
+   "c": "Sport",
+   "q": "Ve kterém městě získal Emil Zátopek v roce 1952 tři zlaté medaile?",
+   "a": "Helsinky|Helsinki"
+  },
+  {
+   "c": "Opera",
+   "q": "Ve které Dvořákově opeře zazní árie Měsíčku na nebi hlubokém?",
+   "a": "Rusalka"
+  },
+  {
+   "c": "Umění",
+   "q": "Ve kterém muzeu visí Mona Lisa?",
+   "a": "Louvre|Louvr"
+  },
+  {
+   "c": "Příroda",
+   "q": "Jak se jmenuje největší žijící ještěr?",
+   "a": "varan komodský|komodský drak|varan"
+  },
+  {
+   "c": "Vesmír",
+   "q": "Jak se jmenuje největší měsíc Saturnu?",
+   "a": "Titan"
+  },
+  {
+   "c": "Historie",
+   "q": "Kdo byl posledním rakouským císařem?",
+   "a": "Karel I.|Karel I|Karel první"
+  },
+  {
+   "c": "Zeměpis",
+   "q": "Jak se jmenuje průliv mezi Evropou a Afrikou?",
+   "a": "Gibraltarský průliv|Gibraltar"
+  },
+  {
+   "c": "České divadlo",
+   "q": "Jak se jmenuje fiktivní český génius, o kterém hraje své hry divadlo Svěráka a Smoljaka?",
+   "a": "Jára Cimrman|Cimrman"
+  },
+  {
+   "c": "Kosmonautika",
+   "q": "Jak se jmenoval první československý kosmonaut?",
+   "a": "Vladimír Remek|Remek"
+  },
+  {
+   "c": "Čeština",
+   "q": "Které české slovo se díky bratrům Čapkovým rozšířilo do celého světa?",
+   "a": "robot"
+  },
+  {
+   "c": "Matematika",
+   "q": "Jak se jmenuje číslo, které začíná 3,14159?",
+   "a": "pí|ludolfovo číslo|pi"
+  },
+  {
+   "c": "Zeměpis",
+   "q": "Ve kterém slaném jezeře se nedá utopit, protože vás voda nadnáší?",
+   "a": "Mrtvé moře"
+  },
+  {
+   "c": "Sport",
+   "q": "Ve kterém sportu se hraje o Stanleyův pohár?",
+   "a": "lední hokej|hokej"
+  },
+  {
+   "c": "Chemie",
+   "q": "Který prvek má chemickou značku W?",
+   "a": "wolfram"
+  },
+  {
+   "c": "Příroda",
+   "q": "Který strom je národním stromem Česka?",
+   "a": "lípa"
+  },
+  {
+   "c": "Historie",
+   "q": "Jak se jmenoval egyptský faraon, jehož hrobku objevil Howard Carter?",
+   "a": "Tutanchamon|Tutanchamón"
+  },
+  {
+   "c": "Hudba",
+   "q": "Ze kterého anglického města pocházeli Beatles?",
+   "a": "Liverpool"
+  },
+  {
+   "c": "Zeměpis",
+   "q": "Jak se jmenuje nejdelší řeka Evropy?",
+   "a": "Volha"
+  },
+  {
+   "c": "Lidské tělo",
+   "q": "Kolik kostí má dospělý člověk?",
+   "a": "206"
+  },
+  {
+   "c": "Literatura",
+   "q": "Jak se jmenoval kůň Dona Quijota?",
+   "a": "Rocinante|Rosinanta"
+  },
+  {
+   "c": "Moderní dějiny",
+   "q": "Ve kterém roce vznikla samostatná Česká republika?",
+   "a": "1993"
+  },
+  {
+   "c": "Mytologie",
+   "q": "Jak se jmenuje řecká bohyně moudrosti?",
+   "a": "Athéna|Athena|Pallas Athéna"
+  },
+  {
+   "c": "Zeměpis",
+   "q": "Jaké je hlavní město Islandu?",
+   "a": "Reykjavík|Reykjavik"
+  },
+  {
+   "c": "Vesmír",
+   "q": "Jak se jmenuje největší sopka Sluneční soustavy?",
+   "a": "Olympus Mons|Olympus"
+  },
+  {
+   "c": "Film",
+   "q": "Kdo režíroval film Titanic?",
+   "a": "James Cameron|Cameron"
+  },
+  {
+   "c": "Česká hudba",
+   "q": "Kdo složil hudbu k Třem oříškům pro Popelku?",
+   "a": "Karel Svoboda|Svoboda"
+  },
+  {
+   "c": "Příroda",
+   "q": "Jak se jmenuje největší ryba na světě?",
+   "a": "žralok obrovský|žralok velrybí"
+  }
+ ]
 }

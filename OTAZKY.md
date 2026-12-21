@@ -1,10 +1,12 @@
-# Okruhy a otázky – Dobyvatel
+# Otázky – Dobyvatel a Riskuj!
 
-Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravují v souboru questions.json.
+## 🏰 Dobyvatel
 
-## 🌍 Zeměpis
+Celkem **684** otázek se 4 možnostmi a **265** tipovaček ve 12 okruzích. Upravují se v souboru questions.json.
 
-### Výběr ze 4 možností (70)
+### 🌍 Zeměpis
+
+**Výběr ze 4 možností (77)**
 
 1. Která hora je nejvyšší v Africe? – **Kilimandžáro** (dále: Mount Kenya, Tubkal, Ruwenzori)
 2. Jaké je hlavní město Austrálie? – **Canberra** (dále: Sydney, Melbourne, Perth)
@@ -76,8 +78,15 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 68. Do kterého moře se vlévá Dunaj? – **Do Černého** (dále: Do Jaderského, Do Egejského, Do Baltského)
 69. Které velké město leží na dvou kontinentech? – **Istanbul** (dále: Káhira, Moskva, Athény)
 70. Kolik hlavních měst má Jihoafrická republika? – **3** (dále: 1, 2, 4)
+71. Jaké je hlavní město Řecka? – **Athény** (dále: Soluň, Patra, Heraklion)
+72. Jaké je hlavní město Indie? – **Nové Dillí** (dále: Bombaj, Kalkata, Bengalúru)
+73. Jaké je hlavní město Číny? – **Peking** (dále: Šanghaj, Hongkong, Kanton)
+74. Jaké je hlavní město Švédska? – **Stockholm** (dále: Göteborg, Malmö, Oslo)
+75. Které zemi se říká země ohně a ledu? – **Islandu** (dále: Norsku, Grónsku, Finsku)
+76. Ve kterém státě USA je hora Rushmore s tvářemi prezidentů? – **V Jižní Dakotě** (dále: Ve Wyomingu, V Montaně, V Coloradu)
+77. Které jezero je rozlohou největší na světě? – **Kaspické moře** (dále: Bajkal, Viktoriino jezero, Hořejší jezero)
 
-### Tipovačky (29)
+**Tipovačky (31)**
 
 1. Jak vysoký je Mount Everest? – **8 849 m**
 2. Jak dlouhý je zemský rovník? – **40 075 km**
@@ -108,10 +117,12 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 27. Jaká je nejnižší teplota naměřená na Zemi (stanice Vostok)? – **-89,2 °C**
 28. Jaká je vzdálenost Praha – Bratislava vzdušnou čarou? – **290 km**
 29. Jak vysoká je hora Denali? – **6 190 m**
+30. Jakou rozlohu má Island? – **103 000 km²**
+31. Jak vysoký je Elbrus? – **5 642 m**
 
-## 🏛️ Historie
+### 🏛️ Historie
 
-### Výběr ze 4 možností (62)
+**Výběr ze 4 možností (68)**
 
 1. Ve kterém roce začala 1. světová válka? – **1914** (dále: 1912, 1916, 1918)
 2. Kdo byl prvním prezidentem USA? – **George Washington** (dále: Thomas Jefferson, Abraham Lincoln, John Adams)
@@ -175,8 +186,14 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 60. Ve kterém městě stál starověký maják, jeden ze sedmi divů světa? – **V Alexandrii** (dále: Na Rhodu, V Athénách, V Kartágu)
 61. Kdo zásadně zdokonalil parní stroj? – **James Watt** (dále: George Stephenson, Robert Fulton, Isambard Brunel)
 62. Která rakouská panovnice vládla i českým zemím a měla 16 dětí? – **Marie Terezie** (dále: Alžběta Bavorská, Marie Antoinetta, Kateřina Veliká)
+63. Kdo se stal prvním císařem Francouzů? – **Napoleon Bonaparte** (dále: Ludvík XIV., Karel Veliký, Ludvík XVI.)
+64. Ve kterém roce byl zavražděn Abraham Lincoln? – **1865** (dále: 1861, 1870, 1859)
+65. Jak se jmenovala první trvalá anglická osada v Americe? – **Jamestown** (dále: Plymouth, Boston, Roanoke)
+66. Kdo vedl Sovětský svaz za 2. světové války? – **Josif Stalin** (dále: Vladimir Iljič Lenin, Nikita Chruščov, Leonid Brežněv)
+67. Které město bylo hlavním městem Inků? – **Cusco** (dále: Lima, Quito, Machu Picchu)
+68. Kdo jako první doplul kolem Afriky až do Indie? – **Vasco da Gama** (dále: Kryštof Kolumbus, Fernão de Magalhães, Bartolomeu Dias)
 
-### Tipovačky (26)
+**Tipovačky (28)**
 
 1. Ve kterém roce dobyli Osmané Konstantinopol? – **1 453 rok**
 2. Ve kterém roce přistálo Apollo 11 na Měsíci? – **1 969 rok**
@@ -204,10 +221,12 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 24. Ve kterém roce začala stoletá válka? – **1 337 rok**
 25. Ve kterém roce zemřel Alexandr Veliký? (př. n. l.) – **323 př. n. l.**
 26. Ve kterém roce byl zavražděn Julius Caesar? (př. n. l.) – **44 př. n. l.**
+27. Ve kterém roce přistáli otcové poutníci z lodi Mayflower? – **1 620 rok**
+28. Ve kterém roce proběhla bitva u Moháče? – **1 526 rok**
 
-## 🇨🇿 Česko a Češi
+### 🇨🇿 Česko a Češi
 
-### Výběr ze 4 možností (65)
+**Výběr ze 4 možností (71)**
 
 1. Která hora je nejvyšší v Česku? – **Sněžka** (dále: Praděd, Lysá hora, Plechý)
 2. Která je nejdelší řeka tekoucí jen po českém území? – **Vltava** (dále: Labe, Morava, Odra)
@@ -274,8 +293,14 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 63. Která kněžna podle pověsti věštila slávu Prahy? – **Libuše** (dále: Ludmila, Drahomíra, Šárka)
 64. Ve kterém roce vstoupilo Česko do Evropské unie? – **2004** (dále: 2002, 2007, 1999)
 65. Jak se jmenuje nejstarší dochovaná česká duchovní píseň? – **Hospodine, pomiluj ny** (dále: Svatý Václave, Kde domov můj, Ktož jsú boží bojovníci)
+66. Které město je druhé největší v Česku? – **Brno** (dále: Ostrava, Plzeň, Olomouc)
+67. Která řeka pramení v Beskydech a dala jméno Ostravě? – **Ostravice** (dále: Odra, Opava, Olše)
+68. Kdo je autorem jezdecké sochy sv. Václava na Václavském náměstí? – **Josef Václav Myslbek** (dále: Ladislav Šaloun, Jan Štursa, Bohumil Kafka)
+69. Kolik hlavních věží má Týnský chrám? – **2** (dále: 1, 3, 4)
+70. Které jezero je největší přírodní jezero v Česku? – **Černé jezero** (dále: Plešné jezero, Máchovo jezero, Lipno)
+71. Kdo napsal knížku Dášeňka čili život štěněte? – **Karel Čapek** (dále: Josef Lada, Jaroslav Seifert, Ondřej Sekora)
 
-### Tipovačky (28)
+**Tipovačky (30)**
 
 1. Jak vysoká je Sněžka? – **1 603 m n. m.**
 2. Jakou rozlohu má Česko? – **78 871 km²**
@@ -305,10 +330,12 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 26. Ve kterém roce proběhla sametová revoluce? – **1 989 rok**
 27. Jak hluboká je propast Macocha? – **138,5 m**
 28. Ve kterém roce byl korunován Karel IV. českým králem? – **1 347 rok**
+29. Ve kterém roce se narodil Karel IV.? – **1 316 rok**
+30. Ve kterém roce vznikl Pražský orloj? – **1 410 rok**
 
-## 🦊 Příroda a zvířata
+### 🦊 Příroda a zvířata
 
-### Výběr ze 4 možností (61)
+**Výběr ze 4 možností (67)**
 
 1. Který savec je největší na světě? – **Plejtvák obrovský** (dále: Slon africký, Vorvaň, Kosatka)
 2. Kolik nohou má pavouk? – **8** (dále: 6, 10, 12)
@@ -371,8 +398,14 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 59. Které zvíře je spolu s emu v australském státním znaku? – **Klokan** (dále: Koala, Dingo, Vombat)
 60. Jak se nazývá mládě srny? – **Srnče** (dále: Hříbě, Sele, Kůzle)
 61. Kolik párů chromozomů má člověk? – **23** (dále: 21, 46, 24)
+62. Která ryba je největší na světě? – **Žralok obrovský (velrybí)** (dále: Žralok bílý, Vorvaň, Měsíčník svítivý)
+63. Jak se jmenuje samec ovce? – **Beran** (dále: Kozel, Býk, Hřebec)
+64. Jak se jmenuje mládě krávy? – **Tele** (dále: Hříbě, Sele, Jehně)
+65. Které z těchto zvířat má paroží (a ne rohy)? – **Jelen** (dále: Kamzík, Koza, Muflon)
+66. Na kterém stromě rostou jedlé kaštany? – **Na kaštanovníku jedlém** (dále: Na jírovci maďalu, Na lípě, Na buku)
+67. Která rostlina je symbolem Irska? – **Jetel (trojlístek)** (dále: Růže, Lilie, Bodlák)
 
-### Tipovačky (19)
+**Tipovačky (21)**
 
 1. Kolik kostí má dospělý člověk? – **206 kostí**
 2. Kolik zubů má dospělý člověk (i se zuby moudrosti)? – **32 zubů**
@@ -393,10 +426,12 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 17. Jakou rychlostí dokáže běžet gepard? – **110 km/h**
 18. Kolik nohou má pavouk a moucha dohromady? – **14 nohou**
 19. Jaká je normální teplota lidského těla? – **36,6 °C**
+20. Kolik tun váží zhruba dospělý slon africký? – **6 t**
+21. Kolik zubů má dospělý pes? – **42 zubů**
 
-## 🔬 Věda a technika
+### 🔬 Věda a technika
 
-### Výběr ze 4 možností (62)
+**Výběr ze 4 možností (68)**
 
 1. Jaká je chemická značka zlata? – **Au** (dále: Ag, Gd, Zn)
 2. Kolik planet má Sluneční soustava? – **8** (dále: 9, 7, 10)
@@ -460,8 +495,14 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 60. Co znamená zkratka USB? – **Universal Serial Bus** (dále: Unified System Bus, Universal Signal Board, User Serial Bridge)
 61. Který kov vede elektřinu nejlépe? – **Stříbro** (dále: Měď, Zlato, Hliník)
 62. Jaká je chemická značka olova? – **Pb** (dále: Ol, Pl, Sn)
+63. Jaká je chemická značka vápníku? – **Ca** (dále: V, Va, C)
+64. Jaká je chemická značka mědi? – **Cu** (dále: Me, Md, Co)
+65. Kdo sestrojil slavnou parní lokomotivu Rocket? – **George Stephenson** (dále: James Watt, Robert Fulton, Nikola Tesla)
+66. Co měří ampérmetr? – **Elektrický proud** (dále: Napětí, Odpor, Výkon)
+67. Které z těchto čísel je prvočíslo? – **17** (dále: 21, 27, 33)
+68. Jak se jmenuje nejmenší částice chemického prvku, která má jeho vlastnosti? – **Atom** (dále: Molekula, Buňka, Krystal)
 
-### Tipovačky (27)
+**Tipovačky (29)**
 
 1. Jaká je průměrná vzdálenost Země – Měsíc? – **384 400 km**
 2. Jak rychle se šíří světlo ve vakuu? – **299 792 km/s**
@@ -490,10 +531,12 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 25. Jaké je protonové číslo uhlíku? – **6**
 26. Jaké je protonové číslo železa? – **26**
 27. Kolik bitů má 1 kilobajt (1024 bajtů)? – **8 192 bitů**
+28. Při kolika °F taje led? – **32 °F**
+29. Ve kterém roce byl objeven elektron? – **1 897 rok**
 
-## ⚽ Sport
+### ⚽ Sport
 
-### Výběr ze 4 možností (61)
+**Výběr ze 4 možností (67)**
 
 1. Kolik hráčů má fotbalový tým na hřišti? – **11** (dále: 10, 9, 12)
 2. Ve kterém městě se konaly letní olympijské hry 2024? – **Paříž** (dále: Los Angeles, Tokio, Londýn)
@@ -556,8 +599,14 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 59. Ve kterém městě se budou konat letní olympijské hry 2028? – **V Los Angeles** (dále: V Brisbane, V Paříži, V Madridu)
 60. Ve kterém sportu závodila Gabriela Koukalová? – **V biatlonu** (dále: V rychlobruslení, Ve skocích na lyžích, Ve snowboardingu)
 61. Kolik hráčů má tým v pozemním hokeji na hřišti? – **11** (dále: 6, 9, 7)
+62. Ve kterém městě stojí fotbalový stadion Camp Nou? – **V Barceloně** (dále: V Madridu, Ve Valencii, V Seville)
+63. Který klub hraje na stadionu Old Trafford? – **Manchester United** (dále: Liverpool, Chelsea, Arsenal)
+64. Kolik minut hrací doby má zápas v házené? – **60** (dále: 40, 70, 90)
+65. Ve kterém sportu se nevratnému podání říká „eso“? – **V tenise** (dále: V golfu, V šachu, V boxu)
+66. Na jaké trati drží Usain Bolt rekord 9,58 s? – **Na 100 m** (dále: Na 200 m, Na 60 m, Na 400 m)
+67. Ve kterém sportu se jezdí Tour de France? – **V silniční cyklistice** (dále: V motokrosu, V automobilových závodech, V běhu na lyžích)
 
-### Tipovačky (25)
+**Tipovačky (27)**
 
 1. Jak dlouhý je maraton v metrech? – **42 195 m**
 2. Jaký je světový rekord Jana Železného v hodu oštěpem? – **98,48 m**
@@ -584,10 +633,12 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 23. Kolik bodů nasbíral Jaromír Jágr v základní části NHL? – **1 921 bodů**
 24. Jak dlouhá je bowlingová dráha (od čáry přešlapu k první kuželce)? – **18,29 m**
 25. Kolik grandslamových titulů ve dvouhře vyhrála Martina Navrátilová? – **18 titulů**
+26. Jaký je světový rekord Usaina Bolta na 200 m? – **19,19 s**
+27. Ve kterém roce se hrál první Wimbledon? – **1 877 rok**
 
-## 🎭 Kultura a umění
+### 🎭 Kultura a umění
 
-### Výběr ze 4 možností (66)
+**Výběr ze 4 možností (72)**
 
 1. Kdo napsal Romea a Julii? – **William Shakespeare** (dále: Charles Dickens, Molière, J. W. Goethe)
 2. Kdo namaloval Monu Lisu? – **Leonardo da Vinci** (dále: Michelangelo, Raffael, Sandro Botticelli)
@@ -655,8 +706,14 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 64. Ve kterém městě stojí Michelangelův David? – **Ve Florencii** (dále: V Římě, V Benátkách, V Miláně)
 65. Která kapela vydala album Abbey Road? – **The Beatles** (dále: Queen, The Rolling Stones, Pink Floyd)
 66. Kdo ilustroval Osudy dobrého vojáka Švejka? – **Josef Lada** (dále: Jiří Trnka, Zdeněk Miler, Adolf Born)
+67. Kdo napsal román Pýcha a předsudek? – **Jane Austenová** (dále: Charlotte Brontëová, Virginia Woolfová, Agatha Christie)
+68. Kdo napsal novelu Stařec a moře? – **Ernest Hemingway** (dále: John Steinbeck, Mark Twain, Jack London)
+69. Kdo namaloval Dívku s perlou? – **Jan Vermeer** (dále: Rembrandt, Peter Paul Rubens, Jan van Eyck)
+70. Kdo složil Bolero? – **Maurice Ravel** (dále: Claude Debussy, Erik Satie, Georges Bizet)
+71. Kdo složil operu Carmen? – **Georges Bizet** (dále: Giuseppe Verdi, Giacomo Puccini, Gioachino Rossini)
+72. Kdo napsal román Mistr a Markétka? – **Michail Bulgakov** (dále: Lev Tolstoj, Boris Pasternak, Anton Čechov)
 
-### Tipovačky (25)
+**Tipovačky (27)**
 
 1. Ve kterém roce měla premiéru Prodaná nevěsta? – **1 866 rok**
 2. Ve kterém roce se narodil W. A. Mozart? – **1 756 rok**
@@ -683,10 +740,12 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 23. Ve kterém roce vznikl první film s Krtečkem? – **1 957 rok**
 24. Kolik knih má hlavní řada o Harrym Potterovi? – **7**
 25. Ve kterém roce měl premiéru film Kolja? – **1 996 rok**
+26. Ve kterém roce se narodil Pablo Picasso? – **1 881 rok**
+27. Ve kterém roce vyšel román Pýcha a předsudek? – **1 813 rok**
 
-## 🍲 Jídlo a všehochuť
+### 🍲 Jídlo a všehochuť
 
-### Výběr ze 4 možností (68)
+**Výběr ze 4 možností (74)**
 
 1. Ze které země pochází pizza? – **Z Itálie** (dále: Z Řecka, Z Francie, Ze Španělska)
 2. Co je hlavní surovinou guacamole? – **Avokádo** (dále: Okurka, Hrách, Zelená rajčata)
@@ -756,8 +815,14 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 66. Ve které zemi vznikla Kofola? – **V Československu** (dále: V Polsku, V Maďarsku, V Rakousku)
 67. Jaké pečivo se tradičně peče na Vánoce ve tvaru spleteného copu? – **Vánočka** (dále: Mazanec, Bábovka, Štola)
 68. Co se v Česku tradičně peče na Velikonoce? – **Mazanec** (dále: Vánočka, Linecké, Vanilkové rohlíčky)
+69. Kolik ramen má chobotnice? – **8** (dále: 6, 10, 12)
+70. Jaké zvíře je ve znaku Ferrari? – **Kůň** (dále: Býk, Lev, Jaguár)
+71. Jaké zvíře je ve znaku Lamborghini? – **Býk** (dále: Kůň, Lev, Orel)
+72. Ze kterého ovoce se suší rozinky? – **Z hroznového vína** (dále: Ze švestek, Z meruněk, Z fíků)
+73. Jakou barvu má smaragd? – **Zelenou** (dále: Modrou, Červenou, Fialovou)
+74. Jakou barvu má rubín? – **Červenou** (dále: Zelenou, Modrou, Žlutou)
 
-### Tipovačky (27)
+**Tipovačky (30)**
 
 1. Kolik sekund má jeden den? – **86 400 s**
 2. Kolik hodin má týden? – **168 h**
@@ -786,4 +851,639 @@ Celkem **515** otázek se 4 možnostmi a **206** tipovaček. Otázky se upravuj�
 25. Kolik je 1234 + 4321? – **5 555**
 26. Kolik dní mají dohromady všechny měsíce s 31 dny? – **217 dní**
 27. Kolik je 9 × 9 × 9? – **729**
+28. Kolik je 11 × 11? – **121**
+29. Kolik je 1000 − 7? – **993**
+30. Kolik dní má 10 týdnů? – **70 dní**
 
+### 🎬 Film a hudba
+
+**Výběr ze 4 možností (30)**
+
+1. Kdo režíroval film Titanic? – **James Cameron** (dále: Steven Spielberg, Christopher Nolan, Ridley Scott)
+2. Jak se jmenuje lví mládě, hlavní hrdina Lvího krále? – **Simba** (dále: Mufasa, Scar, Nala)
+3. Kdo hrál kapitána Jacka Sparrowa? – **Johnny Depp** (dále: Orlando Bloom, Brad Pitt, Leonardo DiCaprio)
+4. Ve které filmové sérii vystupují rytíři Jedi? – **Star Wars** (dále: Star Trek, Matrix, Pán prstenů)
+5. Jak se jmenuje čaroděj z Pána prstenů, který je nejdřív Šedý a pak Bílý? – **Gandalf** (dále: Saruman, Radagast, Brumbál)
+6. Kdo hrál Forresta Gumpa? – **Tom Hanks** (dále: Tom Cruise, Kevin Costner, Robin Williams)
+7. Jak se jmenuje škola čar a kouzel z Harryho Pottera? – **Bradavice** (dále: Krásnohůlky, Kruval, Godrikův důl)
+8. Ze které země pochází zpěvačka Adele? – **Ze Spojeného království** (dále: Z USA, Z Irska, Z Kanady)
+9. Kdo složil hudbu k filmům Star Wars a Jurský park? – **John Williams** (dále: Hans Zimmer, Ennio Morricone, Howard Shore)
+10. Jak se jmenuje zelený zlobr z animovaného filmu? – **Shrek** (dále: Hulk, Grinch, Yoda)
+11. Kdo hrál Jamese Bonda ve filmu Casino Royale (2006)? – **Daniel Craig** (dále: Pierce Brosnan, Sean Connery, Roger Moore)
+12. Jak se jmenuje sněhulák z Ledového království? – **Olaf** (dále: Sven, Kristoff, Hans)
+13. Kdo hrál v Pelíškách vojáka Šebka? – **Miroslav Donutil** (dále: Jiří Kodet, Bolek Polívka, Ondřej Vetchý)
+14. Ve které zemi sídlí filmový průmysl přezdívaný Bollywood? – **V Indii** (dále: V Pákistánu, V Bangladéši, Na Srí Lance)
+15. Jak se jmenuje syn Homera Simpsona? – **Bart** (dále: Ned, Milhouse, Moe)
+16. Na jaký nástroj hrál Jimi Hendrix? – **Na kytaru** (dále: Na bicí, Na saxofon, Na klavír)
+17. Kdo nazpíval píseň Billie Jean? – **Michael Jackson** (dále: Prince, Stevie Wonder, Elton John)
+18. Ze které země pochází kapela U2? – **Z Irska** (dále: Z Velké Británie, Z USA, Z Austrálie)
+19. Kdo složil hudbu k Třem oříškům pro Popelku? – **Karel Svoboda** (dále: Jaroslav Uhlíř, Petr Hapka, Zdeněk Merta)
+20. Kdo nazpíval píseň Jožin z bažin? – **Ivan Mládek** (dále: Karel Gott, Jiří Suchý, Michal David)
+21. Kdo zpíval píseň Půlnoční? – **Václav Neckář** (dále: Karel Gott, Michal David, Petr Janda)
+22. Kolik členů měli Beatles? – **4** (dále: 3, 5, 6)
+23. Kdo byl bubeníkem Beatles? – **Ringo Starr** (dále: Paul McCartney, George Harrison, John Lennon)
+24. Jak se jmenuje mořská víla z Disneyho filmu? – **Ariel** (dále: Elsa, Merida, Jasmína)
+25. Ve kterém městě se odehrává seriál Přátelé? – **V New Yorku** (dále: V Los Angeles, V Chicagu, V Bostonu)
+26. Kdo hrál Terminátora? – **Arnold Schwarzenegger** (dále: Sylvester Stallone, Bruce Willis, Jean-Claude Van Damme)
+27. Kdo napsal a nazpíval píseň Imagine? – **John Lennon** (dále: Paul McCartney, Bob Dylan, David Bowie)
+28. Jak se jmenuje Rumcajsova žena? – **Manka** (dále: Anča, Bětka, Mařenka)
+29. Jaká zvířata jsou Bob a Bobek z večerníčku? – **Králíci** (dále: Zajíci, Myši, Psi)
+30. Jak se jmenuje rybka, kterou hledá její táta Marlin? – **Nemo** (dále: Dory, Bubbles, Gill)
+
+**Tipovačky (13)**
+
+1. Ve kterém roce měl premiéru první film Star Wars? – **1 977 rok**
+2. Ve kterém roce přišel do kin první Shrek? – **2 001 rok**
+3. Kolik filmů o Harrym Potterovi vzniklo (hlavní série)? – **8 filmů**
+4. Ve kterém roce vznikla kapela Queen? – **1 970 rok**
+5. Ve kterém roce měl premiéru film Jurský park? – **1 993 rok**
+6. Ve kterém roce se rozpadli Beatles? – **1 970 rok**
+7. Ve kterém roce se narodil Elvis Presley? – **1 935 rok**
+8. Ve kterém roce zemřel Michael Jackson? – **2 009 rok**
+9. Ve kterém roce přišlo do kin Ledové království? – **2 013 rok**
+10. Kolik Oscarů získal film Pán prstenů: Návrat krále? – **11**
+11. Ve kterém roce měl premiéru animovaný Lví král? – **1 994 rok**
+12. Ve kterém roce začala Česká televize vysílat Večerníček? – **1 965 rok**
+13. Kolik minut trvá film Titanic? – **194 min**
+
+### 🚀 Vesmír
+
+**Výběr ze 4 možností (30)**
+
+1. Která planeta Sluneční soustavy je nejmenší? – **Merkur** (dále: Mars, Venuše, Pluto)
+2. Jak se jmenuje hvězdná soustava nejbližší Slunci? – **Alfa Centauri** (dále: Sírius, Vega, Betelgeuze)
+3. Na které planetě trvá den déle než rok? – **Na Venuši** (dále: Na Merkuru, Na Marsu, Na Jupiteru)
+4. Jak se jmenovala první žena ve vesmíru? – **Valentina Těreškovová** (dále: Sally Rideová, Světlana Savická, Peggy Whitsonová)
+5. Ve kterém roce poprvé přistál člověk na Měsíci? – **1969** (dále: 1965, 1972, 1961)
+6. Jak se jmenoval americký program přistání na Měsíci? – **Apollo** (dále: Gemini, Mercury, Vostok)
+7. Kolem které planety obíhá měsíc Io? – **Kolem Jupiteru** (dále: Kolem Saturnu, Kolem Neptunu, Kolem Uranu)
+8. Které těleso bylo do roku 2006 vedeno jako devátá planeta? – **Pluto** (dále: Ceres, Eris, Makemake)
+9. Co měří světelný rok? – **Vzdálenost** (dále: Čas, Rychlost, Hmotnost)
+10. Jak se jmenuje vesmírný dalekohled vypuštěný v roce 1990? – **Hubbleův** (dále: Keplerův, Webbův, Herschelův)
+11. Kdo jako první vystoupil do volného vesmíru? – **Alexej Leonov** (dále: Jurij Gagarin, Neil Armstrong, Ed White)
+12. Která planeta obíhá Slunce „vleže na boku“? – **Uran** (dále: Neptun, Saturn, Venuše)
+13. Jak se nazývá hranice černé díry, odkud už nic neunikne? – **Horizont událostí** (dále: Singularita, Akreční disk, Fotosféra)
+14. Z čeho jsou převážně Saturnovy prstence? – **Z ledu** (dále: Z plynu, Z písku, Ze železa)
+15. Jak se jmenuje největší sopka Sluneční soustavy? – **Olympus Mons** (dále: Mauna Kea, Etna, Valles Marineris)
+16. Které těleso září na noční obloze nejjasněji hned po Měsíci? – **Venuše** (dále: Sírius, Jupiter, Polárka)
+17. Jak se jmenuje vesmírná stanice, která obíhá Zemi od roku 1998? – **ISS (Mezinárodní vesmírná stanice)** (dále: Mir, Skylab, Saljut)
+18. Na které planetě jezdí rover Perseverance? – **Na Marsu** (dále: Na Měsíci, Na Venuši, Na Merkuru)
+19. Kolik planet Sluneční soustavy má prstence? – **4** (dále: 1, 2, 8)
+20. Která velká spirální galaxie je nejblíž Mléčné dráze? – **Galaxie v Andromedě** (dále: Galaxie v Trojúhelníku, Vírová galaxie, Galaxie Sombrero)
+21. Kterou planetu objevil William Herschel? – **Uran** (dále: Neptun, Saturn, Pluto)
+22. Která sonda je nejdál od Země? – **Voyager 1** (dále: Voyager 2, Pioneer 10, New Horizons)
+23. Která vrstva atmosféry chrání Zemi před UV zářením? – **Ozonová vrstva** (dále: Ionosféra, Magnetosféra, Troposféra)
+24. Která kometa se k Zemi vrací zhruba každých 76 let? – **Halleyova** (dále: Hale-Boppova, Enckeova, Shoemaker-Levy 9)
+25. Jak se jmenovala první československá družice? – **Magion** (dále: Sputnik, Mimosa, Remek)
+26. Ve kterém souhvězdí je Polárka? – **V Malém voze** (dále: Ve Velkém voze, V Orionu, V Kasiopeji)
+27. Které souhvězdí má „pás“ ze tří hvězd v řadě? – **Orion** (dále: Štír, Labuť, Lev)
+28. Jak se jmenuje mohutný výbuch hvězdy na konci jejího života? – **Supernova** (dále: Kvasar, Pulsar, Mlhovina)
+29. Co je exoplaneta? – **Planeta mimo Sluneční soustavu** (dále: Trpasličí planeta, Měsíc obří planety, Planeta bez atmosféry)
+30. Jak se jmenuje raketa SpaceX, která běžně létá na oběžnou dráhu? – **Falcon 9** (dále: Saturn V, Sojuz, Ariane 5)
+
+**Tipovačky (12)**
+
+1. Kolik lidí se prošlo po Měsíci? – **12 lidí**
+2. Jaký průměr má Slunce? – **1 392 000 km**
+3. Kolikrát je průměr Jupiteru větší než průměr Země? – **11 ×**
+4. Ve kterém roce byl vypuštěn Hubbleův dalekohled? – **1 990 rok**
+5. Ve kterém roce odstartovala sonda Voyager 1? – **1 977 rok**
+6. Jak starý je vesmír (v miliardách let)? – **13,8 mld. let**
+7. Jak stará je Země (v miliardách let)? – **4,5 mld. let**
+8. Kolik hodin trvá jeden den na Marsu? – **24,6 h**
+9. Za kolik let oběhne Halleyova kometa Slunce? – **76 let**
+10. Kolik let trvá Neptunu jeden oběh kolem Slunce? – **165 let**
+11. Ve kterém roce přestalo být Pluto planetou? – **2 006 rok**
+12. V jaké výšce zhruba obíhá Mezinárodní vesmírná stanice? – **400 km**
+
+### 🗣️ Jazyk a slova
+
+**Výběr ze 4 možností (30)**
+
+1. Kolik pádů má čeština? – **7** (dále: 6, 5, 8)
+2. Jak se jmenuje 5. pád v češtině? – **Vokativ** (dále: Lokál, Instrumentál, Dativ)
+3. Které z těchto slov je vyjmenované po B? – **bydlit** (dále: bílý, bitva, bič)
+4. Jak se anglicky řekne „kniha“? – **Book** (dále: Livre, Buch, Libro)
+5. Co znamená německé slovo „Danke“? – **Děkuji** (dále: Ahoj, Prosím, Na shledanou)
+6. Které slovo má opačný význam než „starý“? – **Mladý** (dále: Moudrý, Pomalý, Malý)
+7. Které slovo znamená totéž co „rychlý“? – **Hbitý** (dále: Líný, Pomalý, Těžký)
+8. Kolik písmen má anglická abeceda? – **26** (dále: 24, 28, 30)
+9. Jaký jazyk je úřední v Argentině? – **Španělština** (dále: Portugalština, Italština, Angličtina)
+10. Ve které zemi se mluví persky (farsí)? – **V Íránu** (dále: V Iráku, V Turecku, V Egyptě)
+11. Jak se španělsky řekne „děkuji“? – **Gracias** (dále: Merci, Grazie, Obrigado)
+12. Jak se italsky řekne „ahoj“? – **Ciao** (dále: Hola, Salut, Hallo)
+13. Z jakého jazyka pochází slovo „tsunami“? – **Z japonštiny** (dále: Z čínštiny, Z korejštiny, Z havajštiny)
+14. Jak se jmenuje znaménko nad písmenem „á“? – **Čárka** (dále: Háček, Kroužek, Přehláska)
+15. Jak se jmenuje znaménko nad písmenem „ů“? – **Kroužek** (dále: Čárka, Háček, Tečka)
+16. Jaký slovní druh je slovo „rychle“? – **Příslovce** (dále: Přídavné jméno, Sloveso, Předložka)
+17. Jaký slovní druh je slovo „pes“? – **Podstatné jméno** (dále: Sloveso, Příslovce, Zájmeno)
+18. Kolik slovních druhů má čeština? – **10** (dále: 8, 9, 12)
+19. Které z těchto slov se píše s velkým počátečním písmenem? – **Vltava** (dále: pondělí, leden, čeština)
+20. Jak se jmenuje slovo, které se čte stejně odpředu i odzadu (např. kajak)? – **Palindrom** (dále: Anagram, Homonymum, Synonymum)
+21. Jak se jmenuje přesmyčka, kdy z písmen jednoho slova vznikne jiné (lampa – palma)? – **Anagram** (dále: Palindrom, Akronym, Antonymum)
+22. Kterým jazykem mluví jako mateřským nejvíc lidí na světě? – **Čínštinou** (dále: Angličtinou, Španělštinou, Hindštinou)
+23. Jak se jmenuje první písmeno řecké abecedy? – **Alfa** (dále: Beta, Omega, Delta)
+24. Jak se jmenuje poslední písmeno řecké abecedy? – **Omega** (dále: Zéta, Omikron, Ypsilon)
+25. Jak se francouzsky řekne „dobrý den“? – **Bonjour** (dále: Bonsoir, Buongiorno, Guten Tag)
+26. Které z těchto slov je zdrobnělina? – **Domeček** (dále: Domov, Domácí, Dómy)
+27. Jak se jmenuje slovo s opačným významem? – **Antonymum** (dále: Synonymum, Homonymum, Pseudonym)
+28. Jak se jmenuje smyšlené jméno, pod kterým autor píše? – **Pseudonym** (dále: Anonym, Antonym, Akronym)
+29. Který z těchto jazyků je slovanský? – **Polština** (dále: Maďarština, Rumunština, Litevština)
+30. Kolik úředních jazyků má Švýcarsko? – **4** (dále: 2, 3, 5)
+
+**Tipovačky (8)**
+
+1. Kolik písmen má řecká abeceda? – **24 písmen**
+2. Kolik pádů má finština? – **15 pádů**
+3. Kolik základních znaků má japonská hiragana? – **46 znaků**
+4. Kolik úředních jazyků má Evropská unie? – **24 jazyků**
+5. Ve kterém roce vzniklo esperanto? – **1 887 rok**
+6. Kolik písmen má ruská azbuka? – **33 písmen**
+7. Ve kterém roce vydal Komenský Orbis pictus? – **1 658 rok**
+8. Kolik jazyků uznává indická ústava jako plánované jazyky? – **22 jazyků**
+
+### 🫀 Lidské tělo a zdraví
+
+**Výběr ze 4 možností (30)**
+
+1. Který orgán pumpuje krev do celého těla? – **Srdce** (dále: Játra, Plíce, Ledviny)
+2. Ve které části těla je čéška? – **V koleni** (dále: V lokti, V rameni, V kotníku)
+3. Jak se jmenuje nejdelší kost v lidském těle? – **Stehenní kost** (dále: Holenní kost, Pažní kost, Vřetenní kost)
+4. Která látka v krvi přenáší kyslík? – **Hemoglobin** (dále: Inzulin, Adrenalin, Melanin)
+5. Který orgán vyrábí inzulin? – **Slinivka břišní** (dále: Játra, Ledviny, Žaludek)
+6. Kolik smyslů má člověk podle tradičního dělení? – **5** (dále: 4, 6, 7)
+7. Kde je v těle sval biceps? – **V paži** (dále: Ve stehně, V lýtku, Na zádech)
+8. Která část oka určuje jeho barvu? – **Duhovka** (dále: Zornice, Sítnice, Čočka)
+9. Kolik krevních skupin rozlišuje systém AB0? – **4** (dále: 3, 2, 8)
+10. Která krevní skupina je univerzální dárce? – **0 negativní** (dále: AB pozitivní, A pozitivní, B negativní)
+11. Který orgán tvoří žluč? – **Játra** (dále: Žlučník, Slinivka břišní, Žaludek)
+12. Jak se jmenuje lékař pro děti? – **Pediatr** (dále: Geriatr, Ortoped, Dermatolog)
+13. Jak se jmenuje lékař, který léčí kůži? – **Dermatolog** (dále: Kardiolog, Neurolog, Urolog)
+14. Co léčí kardiolog? – **Srdce** (dále: Mozek, Kosti, Oči)
+15. Kterého vitaminu je hodně v citrusech? – **Vitaminu C** (dále: Vitaminu D, Vitaminu K, Vitaminu B12)
+16. Jak se jmenuje tvrdá vrstva na povrchu zubů? – **Sklovina** (dále: Dentin, Zubní cement, Dřeň)
+17. Co spojuje svaly s kostmi? – **Šlachy** (dále: Vazy, Chrupavky, Nervy)
+18. Jak se jmenují nejmenší cévy v těle? – **Vlásečnice** (dále: Tepny, Žíly, Aorty)
+19. Jak se jmenuje největší tepna v těle? – **Aorta** (dále: Krkavice, Plicnice, Stehenní tepna)
+20. Která kost chrání mozek? – **Lebka** (dále: Hrudní kost, Pánev, Obratel)
+21. Který hormon tělo vyplaví, když se lekneme? – **Adrenalin** (dále: Inzulin, Melatonin, Estrogen)
+22. Který hormon pomáhá řídit spánek? – **Melatonin** (dále: Adrenalin, Inzulin, Testosteron)
+23. Kde máme nejvíc chuťových pohárků? – **Na jazyku** (dále: V nose, V uších, Na rtech)
+24. Kde v těle je Achillova šlacha? – **Nad patou** (dále: Ve stehně, V rameni, V zápěstí)
+25. Kolik obratlů má krční páteř člověka? – **7** (dále: 5, 12, 9)
+26. Jak se jmenuje kost v nadloktí? – **Kost pažní** (dále: Kost loketní, Kost vřetenní, Kost klíční)
+27. Který vnitřní orgán je největší? – **Játra** (dále: Plíce, Srdce, Žaludek)
+28. Kdo popsal krevní oběh v roce 1628? – **William Harvey** (dále: Hippokratés, Louis Pasteur, Galénos)
+29. Jak se jmenuje lékař, který léčí oči? – **Oftalmolog** (dále: Otorinolaryngolog, Ortoped, Onkolog)
+30. Co spojuje kosti navzájem v kloubu? – **Vazy** (dále: Šlachy, Svaly, Cévy)
+
+**Tipovačky (9)**
+
+1. Kolik dní žije červená krvinka? – **120 dní**
+2. Od kolika °C se mluví o horečce? – **38 °C**
+3. Kolik kostí má lidská ruka i se zápěstím? – **27 kostí**
+4. Kolik kostí tvoří lidskou lebku? – **22 kostí**
+5. Kolik váží zhruba mozek dospělého člověka? – **1 400 g**
+6. Kolik procent těla dospělého člověka tvoří voda? – **60 %**
+7. Ve kterém roce Alexander Fleming objevil penicilin? – **1 928 rok**
+8. Ve kterém roce proběhla první transplantace lidského srdce? – **1 967 rok**
+9. Kolikrát zhruba za minutu bije srdce dospělého v klidu? – **70 úderů**
+
+## 💰 Riskuj!
+
+**50** okruhů po 5 otázkách a **32** finálových otázek. Upravují se v souboru riskuj.json.
+
+### Hlavní města
+
+1. Hlavní město Francie – **Paříž**
+2. Hlavní město Rakouska – **Vídeň**
+3. Hlavní město Norska – **Oslo**
+4. Hlavní město Austrálie – **Canberra**
+5. Hlavní město Kazachstánu – **Astana**
+
+### Česká města
+
+1. Město, kde se vaří Pilsner Urquell – **Plzeň**
+2. Město spojené s obuvnickou firmou Baťa – **Zlín**
+3. Krajské město na soutoku Labe a Orlice – **Hradec Králové**
+4. Město v zákrutu Vltavy se zámkem zapsaným v UNESCO – **Český Krumlov**
+5. Nejvýchodnější krajské město Česka – **Ostrava**
+
+### Zvířata
+
+1. Největší kočkovitá šelma – **tygr**
+2. Pták, který je symbolem míru – **holubice**
+3. Savec, který klade vejce a má kachní zobák – **ptakopysk**
+4. Jak se jmenuje samec kachny – **kačer**
+5. Pták, který je při střemhlavém letu nejrychlejší na světě – **sokol stěhovavý**
+
+### Pohádky a večerníčky
+
+1. Kdo spolu s pejskem pekl dort? – **kočička**
+2. Dva nešikovní kutilové z animovaného seriálu – **Pat a Mat**
+3. Kdo bydlel v pařezové chaloupce? – **Křemílek a Vochomůrka**
+4. Jak se jmenoval Rumcajsův syn? – **Cipísek**
+5. Ve kterém městě je ševcem Rumcajs? – **Jičín**
+
+### Sport
+
+1. Kolik hráčů má fotbalový tým na hřišti? – **11**
+2. Hokejista, který proslavil číslo 68 – **Jaromír Jágr**
+3. Disciplína, ve které vynikal Jan Železný – **hod oštěpem**
+4. Slavný překážkový dostih v Pardubicích – **Velká pardubická**
+5. Ve kterém roce vyhráli čeští hokejisté olympiádu v Naganu? – **1998**
+
+### Chemické značky
+
+1. Prvek se značkou O – **kyslík**
+2. Prvek se značkou Fe – **železo**
+3. Prvek se značkou Au – **zlato**
+4. Prvek se značkou Pb – **olovo**
+5. Prvek se značkou Hg – **rtuť**
+
+### České filmy
+
+1. Oscarový film Jana Svěráka o violoncellistovi a ruském chlapci – **Kolja**
+2. Vánoční film Jana Hřebejka z roku 1999 – **Pelíšky**
+3. Pohádka, ve které jezdí Popelka na koni Juráškovi – **Tři oříšky pro Popelku**
+4. Režisér filmů Amadeus a Přelet nad kukaččím hnízdem – **Miloš Forman**
+5. Film Jiřího Menzela o vesnici a řidiči Pávkovi s Otíkem – **Vesničko má středisková**
+
+### Hudba
+
+1. Kapela, jejímž zpěvákem byl Freddie Mercury – **Queen**
+2. Zpěvák s přezdívkou Zlatý slavík a Božský Kája – **Karel Gott**
+3. Skladatel cyklu Má vlast – **Bedřich Smetana**
+4. Hudební nástroj s 88 klávesami – **klavír**
+5. Kolik strun mají housle? – **4**
+
+### Česká literatura
+
+1. Autorka Babičky – **Božena Němcová**
+2. Autor hry R.U.R. – **Karel Čapek**
+3. Autor Osudů dobrého vojáka Švejka – **Jaroslav Hašek**
+4. Autor básně Máj – **Karel Hynek Mácha**
+5. Autor sbírky Kytice – **Karel Jaromír Erben**
+
+### Vesmír
+
+1. Hvězda, která je Zemi nejblíž – **Slunce**
+2. Planeta, které se říká Rudá – **Mars**
+3. Největší planeta Sluneční soustavy – **Jupiter**
+4. Jak se jmenuje naše galaxie? – **Mléčná dráha**
+5. Jak se jmenoval první pes na oběžné dráze? – **Lajka**
+
+### České dějiny
+
+1. Příjmení prvního prezidenta Československa – **Masaryk**
+2. Rok vzniku Československa – **1918**
+3. Kdo byl roku 1415 upálen v Kostnici? – **Jan Hus**
+4. Slepý husitský vojevůdce – **Jan Žižka**
+5. Poslední český král z rodu Přemyslovců – **Václav III.**
+
+### Jídlo
+
+1. Z čeho se dělají hranolky? – **brambory**
+2. Hlavní surovina guacamole – **avokádo**
+3. Sýr na pizze Margherita – **mozzarella**
+4. Japonský pokrm z rýže a syrových ryb – **sushi**
+5. Koření, kterému se říká nejdražší na světě – **šafrán**
+
+### Lidské tělo
+
+1. Orgán, kterým dýcháme – **plíce**
+2. Kolik zubů má dospělý člověk i se zuby moudrosti? – **32**
+3. Největší orgán lidského těla – **kůže**
+4. Kolik kostí má dospělý člověk? – **206**
+5. Jak se jmenuje nejmenší kost v lidském těle? – **třmínek**
+
+### Matematika
+
+1. Kolik je 7 × 8? – **56**
+2. Kolik stran má šestiúhelník? – **6**
+3. Kolik je druhá odmocnina ze 144? – **12**
+4. Kolik stupňů má pravý úhel? – **90**
+5. Jaké číslo je římsky MCM? – **1900**
+
+### Řeky
+
+1. Nejdelší řeka, která teče jen po českém území – **Vltava**
+2. Řeka, která protéká Paříží – **Seina**
+3. Řeka, která protéká Londýnem – **Temže**
+4. Řeka, která protéká Vídní i Budapeští – **Dunaj**
+5. Řeka, která protéká Římem – **Tibera**
+
+### Vynálezy a vynálezci
+
+1. Příjmení Čecha, který vynalezl měkké kontaktní čočky – **Wichterle**
+2. Švéd, který vynalezl dynamit a založil slavné ceny – **Alfred Nobel**
+3. Kdo si roku 1876 patentoval telefon? – **Alexander Graham Bell**
+4. Vynálezce lodního šroubu – **Josef Ressel**
+5. Český kněz, který sestrojil bleskosvod – **Prokop Diviš**
+
+### Hory
+
+1. Nejvyšší hora Česka – **Sněžka**
+2. Nejvyšší hora světa – **Mount Everest**
+3. Nejvyšší hora Alp – **Mont Blanc**
+4. Nejvyšší hora Afriky – **Kilimandžáro**
+5. Nejvyšší hora Slovenska – **Gerlachovský štít**
+
+### Malíři
+
+1. Kdo namaloval Monu Lisu? – **Leonardo da Vinci**
+2. Holandský malíř Hvězdné noci a Slunečnic – **Vincent van Gogh**
+3. Norský malíř obrazu Výkřik – **Edvard Munch**
+4. Rakouský malíř zlatého Polibku – **Gustav Klimt**
+5. Český secesní malíř slavných plakátů – **Alfons Mucha**
+
+### Skladatelé
+
+1. Autor symfonie Z Nového světa – **Antonín Dvořák**
+2. Autor opery Kouzelná flétna – **Wolfgang Amadeus Mozart**
+3. Autor Čtvera ročních dob – **Antonio Vivaldi**
+4. Autor baletu Labutí jezero – **Petr Iljič Čajkovskij**
+5. Autor opery Její pastorkyňa – **Leoš Janáček**
+
+### Olympiáda
+
+1. Kolik kruhů má olympijský symbol? – **5**
+2. Ve kterém městě se konaly letní olympijské hry 2024? – **Paříž**
+3. Ve kterém městě se konaly první novodobé olympijské hry? – **Athény**
+4. Běžec, kterému se říkalo Česká lokomotiva – **Emil Zátopek**
+5. Česká gymnastka se sedmi olympijskými zlatými – **Věra Čáslavská**
+
+### Vlajky
+
+1. Stát s javorovým listem na vlajce – **Kanada**
+2. Stát s červeným kruhem na bílé vlajce – **Japonsko**
+3. Kolik hvězd má vlajka USA? – **50**
+4. Stát, který má na vlajce cedr – **Libanon**
+5. Jediný stát, jehož vlajka není obdélník – **Nepál**
+
+### Auta
+
+1. Automobilka z Mladé Boleslavi – **Škoda**
+2. Automobilka z Kopřivnice – **Tatra**
+3. Italská značka se vzpínajícím se koníkem – **Ferrari**
+4. Německá značka se čtyřmi kruhy – **Audi**
+5. Značka s trojcípou hvězdou ve znaku – **Mercedes-Benz**
+
+### Počítače a internet
+
+1. Kolik bitů má jeden bajt? – **8**
+2. Spoluzakladatel Microsoftu – **Bill Gates**
+3. Spoluzakladatel Applu, který představil iPhone – **Steve Jobs**
+4. Zakladatel Facebooku – **Mark Zuckerberg**
+5. Co znamená zkratka WWW? – **World Wide Web**
+
+### Ptáci
+
+1. Pták, který klade vejce do cizích hnízd – **kukačka**
+2. Největší pták světa – **pštros**
+3. Nelétavý pták z Antarktidy – **tučňák**
+4. Pták, který je symbolem moudrosti – **sova**
+5. Skupina ptáků, kam patří nejmenší pták světa – **kolibříci**
+
+### Staré pověsti české
+
+1. Kněžna, která věštila slávu Prahy – **Libuše**
+2. Hora, ve které spí rytíři – **Blaník**
+3. Hora, na kterou vystoupil praotec Čech – **Říp**
+4. Oráč, kterého si vzala Libuše za muže – **Přemysl**
+5. Vůdkyně dívek v dívčí válce – **Vlasta**
+
+### Evropa
+
+1. Stát ve tvaru boty – **Itálie**
+2. Nejmenší stát světa – **Vatikán**
+3. Země tulipánů a větrných mlýnů – **Nizozemsko**
+4. Ostrovní stát s hlavním městem Valletta – **Malta**
+5. Stát s hlavním městem Lublaň – **Slovinsko**
+
+### Ovoce a zelenina
+
+1. Žluté ovoce, které mají rády opice – **banán**
+2. Ovoce, které podle legendy spadlo Newtonovi na hlavu – **jablko**
+3. Exotické ovoce s korunkou z listů – **ananas**
+4. Zelenina, ze které se dělá kečup – **rajče**
+5. Zelenina, která barví boršč do ruda – **červená řepa**
+
+### Čísla
+
+1. Kolik minut má hodina? – **60**
+2. Kolik kusů je tucet? – **12**
+3. Kolik kusů je kopa? – **60**
+4. Kolik dní má přestupný rok? – **366**
+5. Kolik sekund má hodina? – **3600**
+
+### Svátky a tradice
+
+1. Kdo chodí 5. prosince s čertem a andělem? – **Mikuláš**
+2. Jak se jmenuje poslední den roku? – **Silvestr**
+3. Jaká ryba se tradičně jí na Štědrý večer? – **kapr**
+4. Čím chlapci o Velikonocích šlehají děvčata? – **pomlázka**
+5. Ve kterém měsíci jsou Dušičky? – **listopad**
+
+### Fyzika
+
+1. Při kolika °C vře voda za normálního tlaku? – **100**
+2. Jednotka síly – **newton**
+3. Jednotka elektrického proudu – **ampér**
+4. Jednotka frekvence – **hertz**
+5. Jak se jmenuje přechod z pevného skupenství přímo v plyn? – **sublimace**
+
+### Česká příroda
+
+1. Nejvyšší české pohoří – **Krkonoše**
+2. Národní park s Pravčickou bránou – **České Švýcarsko**
+3. Slavná propast v Moravském krasu – **Macocha**
+4. Největší vodní nádrž v Česku – **Lipno**
+5. Nejvyšší hora Moravy – **Praděd**
+
+### Morava
+
+1. Hrad, který stojí nad Brnem – **Špilberk**
+2. Jaké zvíře je ve skutečnosti brněnský drak? – **krokodýl**
+3. Město se Sloupem Nejsvětější Trojice v UNESCO – **Olomouc**
+4. Řeka, která protéká Brnem a začíná na S – **Svratka**
+5. Jihomoravská oblast zámků a parků zapsaná v UNESCO – **Lednicko-valtický areál**
+
+### Praha
+
+1. Most přes Vltavu se 30 sochami – **Karlův most**
+2. Na které budově je Pražský orloj? – **Staroměstská radnice**
+3. Které katedrále dominuje Pražský hrad? – **katedrála svatého Víta**
+4. Kopec s rozhlednou, která připomíná Eiffelovku – **Petřín**
+5. Ve které čtvrti stojí televizní vysílač s miminky? – **Žižkov**
+
+### Mytologie
+
+1. Nejvyšší řecký bůh – **Zeus**
+2. Římský bůh války – **Mars**
+3. Severský bůh hromu s kladivem – **Thor**
+4. Okřídlený kůň z řeckých bájí – **Pegas**
+5. Hrdina, který splnil 12 úkolů – **Héraklés**
+
+### Jazyky
+
+1. Úřední jazyk Rakouska – **němčina**
+2. Jakým jazykem se mluví v Mexiku? – **španělština**
+3. Jakým písmem se píše ruština? – **azbuka**
+4. Jakým jazykem se mluví v Brazílii? – **portugalština**
+5. Ve které zemi se mluví vlámsky, francouzsky i německy? – **Belgie**
+
+### Zkratky
+
+1. Co znamená zkratka USA (česky)? – **Spojené státy americké**
+2. Co znamená zkratka ČT? – **Česká televize**
+3. Co znamená zkratka OSN? – **Organizace spojených národů**
+4. Co znamená zkratka DPH? – **daň z přidané hodnoty**
+5. Co znamená zkratka SPZ? – **státní poznávací značka**
+
+### Disney a Pixar
+
+1. Sněhulák z Ledového království – **Olaf**
+2. Mořská víla z Disneyho filmu – **Ariel**
+3. Lví mládě, hrdina Lvího krále – **Simba**
+4. Slavná myš, symbol Disneyho – **Mickey**
+5. Rybka, kterou hledá její táta Marlin – **Nemo**
+
+### Planety
+
+1. Planeta, na které žijeme – **Země**
+2. Planeta s nejvýraznějšími prstenci – **Saturn**
+3. Planeta s nejteplejším povrchem – **Venuše**
+4. Planeta, kterou objevil William Herschel – **Uran**
+5. Nejmenší planeta Sluneční soustavy – **Merkur**
+
+### Lékaři
+
+1. Lékař, který léčí zuby – **zubař**
+2. Lékař pro děti – **pediatr**
+3. Lékař, který léčí srdce – **kardiolog**
+4. Lékař, který léčí kůži – **dermatolog**
+5. Odborný název očního lékaře – **oftalmolog**
+
+### Superhrdinové
+
+1. Hrdina, který leze po zdech a střílí pavučiny – **Spider-Man**
+2. Netopýří muž z Gothamu – **Batman**
+3. Zelený obr, který se rozzlobí – **Hulk**
+4. Bůh hromu s kladivem z Marvelu – **Thor**
+5. Příjmení Supermana v civilu (Clark …) – **Kent**
+
+### Hudební nástroje
+
+1. Strunný nástroj se šesti strunami – **kytara**
+2. Nástroj, na který se hraje paličkami a má činely – **bicí**
+3. Velký strunný nástroj, na který se hraje vsedě mezi koleny – **violoncello**
+4. Žesťový nástroj s posuvným tahem – **pozoun**
+5. Dlouhý dechový nástroj australských domorodců – **didgeridoo**
+
+### Pohoří
+
+1. Pohoří s nejvyšší horou Česka – **Krkonoše**
+2. Pohoří s horou Mont Blanc – **Alpy**
+3. Pohoří s Mount Everestem – **Himálaj**
+4. Pohoří na hranici Španělska a Francie – **Pyreneje**
+5. Nejdelší pohoří světa v Jižní Americe – **Andy**
+
+### Ostrovy
+
+1. Největší ostrov světa – **Grónsko**
+2. Italský ostrov se sopkou Etnou – **Sicílie**
+3. Ostrov, kde se narodil Napoleon – **Korsika**
+4. Řecký ostrov s palácem v Knóssu – **Kréta**
+5. Ostrov u Afriky, domov lemurů – **Madagaskar**
+
+### Hrady a zámky
+
+1. Hrad, který dal postavit Karel IV. – **Karlštejn**
+2. Sídlo českého prezidenta – **Pražský hrad**
+3. Jihočeský zámek, který připomíná anglický Windsor – **Hluboká**
+4. Zřícenina se dvěma věžemi v Českém ráji – **Trosky**
+5. Věž na Pražském hradě, kde byl vězněn rytíř Dalibor – **Daliborka**
+
+### Doprava
+
+1. Vůz, který jezdí po kolejích v ulicích města – **tramvaj**
+2. Letadlo s vrtulí nahoře, které umí viset na místě – **vrtulník**
+3. Loď, která pluje pod vodou – **ponorka**
+4. Česká značka motocyklů z Týnce nad Sázavou – **Jawa**
+5. Do kterého města jezdila koněspřežka z Českých Budějovic? – **Linec**
+
+### Kuchyně světa
+
+1. Mexická placka z kukuřičné nebo pšeničné mouky – **tortilla**
+2. Francouzský rohlíček z listového těsta – **croissant**
+3. Španělské jídlo z rýže a mořských plodů – **paella**
+4. Japonská polévka s nudlemi – **ramen**
+5. Italské těstoviny ve tvaru trubiček se šikmým koncem – **penne**
+
+### Pohádkové bytosti
+
+1. Kdo bydlí v rybníce a schovává dušičky pod hrnečky? – **vodník**
+2. Kdo chodí s Mikulášem a nosí zlobivým uhlí? – **čert**
+3. Krakonoš je duch kterých hor? – **Krkonoše**
+4. Světýlko, které v bažinách svádí poutníky z cesty – **bludička**
+5. Lesní žena z českých pověstí, která unáší děti – **divoženka**
+
+### Hlavní města II
+
+1. Hlavní město Řecka – **Athény**
+2. Hlavní město Dánska – **Kodaň**
+3. Hlavní město Kanady – **Ottawa**
+4. Hlavní město Turecka – **Ankara**
+5. Hlavní město Nového Zélandu – **Wellington**
+
+### Čeština
+
+1. Kolik pádů má čeština? – **7**
+2. Jak se jmenuje 5. pád? – **vokativ**
+3. Znaménko nad písmenem ů – **kroužek**
+4. Slovo, které se čte stejně odpředu i odzadu – **palindrom**
+5. Slovo poskládané přeházením písmen jiného slova – **anagram**
+
+### Fotbal
+
+1. Kolik hráčů je v týmu na hřišti? – **11**
+2. Jak dlouho trvá poločas? – **45 minut**
+3. Český fotbalista, který získal Zlatý míč v roce 2003 – **Pavel Nedvěd**
+4. Stadion FC Barcelona – **Camp Nou**
+5. Stát, který vyhrál první mistrovství světa – **Uruguay**
+
+### 🏁 Finále
+
+1. [Čeští panovníci] Který český král a římský císař založil Nové Město pražské? – **Karel IV.**
+2. [Zeměpis] Ve kterém městě sídlí vláda Bolívie a je to nejvýše položené sídlo vlády na světě? – **La Paz**
+3. [Chemie] Jak se jmenuje nejlehčí chemický prvek? – **vodík**
+4. [Literatura] Kdo napsal knihu Malý princ? – **Antoine de Saint-Exupéry**
+5. [Cestovatelé] Jak se jmenovala loď, na které Charles Darwin plul kolem světa? – **Beagle**
+6. [Sport] Ve kterém městě získal Emil Zátopek v roce 1952 tři zlaté medaile? – **Helsinky**
+7. [Opera] Ve které Dvořákově opeře zazní árie Měsíčku na nebi hlubokém? – **Rusalka**
+8. [Umění] Ve kterém muzeu visí Mona Lisa? – **Louvre**
+9. [Příroda] Jak se jmenuje největší žijící ještěr? – **varan komodský**
+10. [Vesmír] Jak se jmenuje největší měsíc Saturnu? – **Titan**
+11. [Historie] Kdo byl posledním rakouským císařem? – **Karel I.**
+12. [Zeměpis] Jak se jmenuje průliv mezi Evropou a Afrikou? – **Gibraltarský průliv**
+13. [České divadlo] Jak se jmenuje fiktivní český génius, o kterém hraje své hry divadlo Svěráka a Smoljaka? – **Jára Cimrman**
+14. [Kosmonautika] Jak se jmenoval první československý kosmonaut? – **Vladimír Remek**
+15. [Čeština] Které české slovo se díky bratrům Čapkovým rozšířilo do celého světa? – **robot**
+16. [Matematika] Jak se jmenuje číslo, které začíná 3,14159? – **pí**
+17. [Zeměpis] Ve kterém slaném jezeře se nedá utopit, protože vás voda nadnáší? – **Mrtvé moře**
+18. [Sport] Ve kterém sportu se hraje o Stanleyův pohár? – **lední hokej**
+19. [Chemie] Který prvek má chemickou značku W? – **wolfram**
+20. [Příroda] Který strom je národním stromem Česka? – **lípa**
+21. [Historie] Jak se jmenoval egyptský faraon, jehož hrobku objevil Howard Carter? – **Tutanchamon**
+22. [Hudba] Ze kterého anglického města pocházeli Beatles? – **Liverpool**
+23. [Zeměpis] Jak se jmenuje nejdelší řeka Evropy? – **Volha**
+24. [Lidské tělo] Kolik kostí má dospělý člověk? – **206**
+25. [Literatura] Jak se jmenoval kůň Dona Quijota? – **Rocinante**
+26. [Moderní dějiny] Ve kterém roce vznikla samostatná Česká republika? – **1993**
+27. [Mytologie] Jak se jmenuje řecká bohyně moudrosti? – **Athéna**
+28. [Zeměpis] Jaké je hlavní město Islandu? – **Reykjavík**
+29. [Vesmír] Jak se jmenuje největší sopka Sluneční soustavy? – **Olympus Mons**
+30. [Film] Kdo režíroval film Titanic? – **James Cameron**
+31. [Česká hudba] Kdo složil hudbu k Třem oříškům pro Popelku? – **Karel Svoboda**
+32. [Příroda] Jak se jmenuje největší ryba na světě? – **žralok obrovský**

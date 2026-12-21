@@ -6,6 +6,7 @@ const { Game, MAP } = require('./game');
 const { RiskujGame } = require('./riskuj');
 const store = require('./store');
 const shop = require('./shop');
+const recent = require('./recent');
 
 const app = express();
 const server = http.createServer(app);
@@ -136,6 +137,16 @@ io.on('connection', (socket) => {
   });
   socket.on('leave', () => { if (game && me) { game.removePlayer(me, true); socket.leave(game.code); game = null; me = null; } });
 
+  // emoty: zdarma pro všechny, placené jen pro majitele; max jeden za 1,2 s
+  let lastEmote = 0;
+  socket.on('emote', (itemId) => {
+    if (!game || !me) return;
+    const it = shop.find(itemId); if (!it || it.slot !== 'emote') return;
+    if (it.price > 0 && !(account && account.owned.includes(it.id))) return fail(new Error('Tenhle emote ještě nemáš – kup si ho v obchodě.'));
+    const now = Date.now(); if (now - lastEmote < 1200) return; lastEmote = now;
+    io.to(game.code).emit('emote', { pid: me, value: it.value, text: it.id.startsWith('tx_') });
+  });
+
   socket.on('addBot', () => { try { if (game && me === game.hostId) game.addBot(); } catch (e) { fail(e); } });
   socket.on('kick', (pid) => { if (game && me === game.hostId && game.phase === 'lobby' && pid !== me) game.removePlayer(pid); });
   socket.on('settings', (s) => game && game.updateSettings(me, s || {}));
@@ -167,6 +178,6 @@ io.on('connection', (socket) => {
   });
 });
 
-store.init().then(() => {
+store.init().then(() => recent.load()).then(() => {
   server.listen(PORT, () => console.log(`Dobyvatel běží na http://localhost:${PORT}`));
 }).catch((e) => { console.error('Nepodařilo se připojit k databázi:', e.message); process.exit(1); });

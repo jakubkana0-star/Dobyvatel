@@ -22,8 +22,8 @@ function renderRiskuj() {
     const d = document.createElement('div');
     const turn = S.pickerId === p.id && S.action && S.action.type === 'pick';
     d.className = 'pchip' + (p.connected || p.isBot ? '' : ' off') + (p.id === myId ? ' me' : '') + (turn ? ' turn' : '');
-    d.style.borderColor = cssColor(p.color); d.title = p.name;
-    d.innerHTML = `${avHtml(p.avatar, p.frame)}<span class="pn">${esc(p.name)}</span><span class="sc${p.score < 0 ? ' neg' : ''}">${nf(p.score)}</span>`;
+    d.style.borderColor = cssColor(p.color); d.title = p.name; d.dataset.pid = p.id;
+    d.innerHTML = `${avHtml(p.avatar, p.frame)}<span class="pn ${ncClass(p.nameColor)}">${esc(p.name)}</span><span class="sc${p.score < 0 ? ' neg' : ''}">${nf(p.score)}</span>`;
     bar.appendChild(d);
   });
   renderRkBoard();
