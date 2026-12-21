@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<title>Dobyvatel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏰</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ÚVOD -->
+  <section id="home" class="screen">
+    <div class="home-card">
+      <h1 class="logo">🏰 DOBYVATEL</h1>
+      <p class="tagline">Dobývej kraje Česka znalostmi. S kamarády, online.</p>
+      <label class="lbl">Tvoje jméno</label>
+      <input id="nameInput" maxlength="16" placeholder="Např. Pepa" autocomplete="nickname">
+      <label class="lbl">Profilovka</label>
+      <div id="avatarGrid" class="avatar-grid"></div>
+      <button id="createBtn" class="btn primary big">Založit novou hru</button>
+      <div class="or">nebo se připoj ke kamarádovi</div>
+      <div class="join-row">
+        <input id="codeInput" maxlength="4" placeholder="KÓD" autocapitalize="characters">
+        <button id="joinBtn" class="btn">Připojit</button>
+      </div>
+      <div class="coins-home">🪙 <span id="coinsHome">0</span> mincí</div>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="lobby" class="screen hidden">
+    <div class="lobby-card">
+      <div class="lobby-head">
+        <div>
+          <div class="lbl">Kód místnosti</div>
+          <div id="roomCode" class="room-code">----</div>
+        </div>
+        <button id="shareBtn" class="btn">🔗 Pozvat</button>
+      </div>
+      <div class="lbl">Hráči <span id="playerCount"></span></div>
+      <ul id="lobbyPlayers" class="lobby-players"></ul>
+      <div id="hostControls">
+        <button id="addBotBtn" class="btn small">🤖 Přidat bota</button>
+        <div class="lbl">Okruhy otázek</div>
+        <div id="catChips" class="chips"></div>
+        <div class="lbl">Počet kol boje</div>
+        <div id="roundChips" class="chips"></div>
+        <button id="startBtn" class="btn primary big">⚔️ Spustit hru</button>
+      </div>
+      <div id="guestWait" class="wait">Čekáme, až zakladatel spustí hru…</div>
+      <button id="leaveBtn" class="btn ghost small">Odejít</button>
+    </div>
+  </section>
+
+  <!-- HRA -->
+  <section id="game" class="screen hidden">
+    <header id="topbar">
+      <div id="phaseLabel" class="phase"></div>
+      <div id="playersBar" class="players-bar"></div>
+    </header>
+    <main class="board">
+      <div id="mapWrap" class="map-wrap"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <aside id="panel" class="panel">
+        <div class="timer"><div id="timerFill"></div></div>
+        <div id="panelBody"></div>
+        <ul id="log" class="log"></ul>
+      </aside>
+    </main>
+  </section>
+
+  <!-- KONEC -->
+  <div id="endOverlay" class="overlay hidden">
+    <div class="end-card">
+      <h2>🏆 Konec hry</h2>
+      <ol id="endList" class="end-list"></ol>
+      <div id="endCoins" class="end-coins"></div>
+      <div class="end-actions">
+        <button id="toLobbyBtn" class="btn primary">Zpět do lobby</button>
+        <button id="closeEndBtn" class="btn ghost">Prohlédnout mapu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

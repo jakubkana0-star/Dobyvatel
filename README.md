@@ -1,0 +1,63 @@
+# 🏰 Dobyvatel – online vědomostní hra
+
+Klasický Dobyvatel pro 2–4 hráče: dobývejte kraje Česka znalostmi. Hraje se v prohlížeči na PC i na mobilu, kamarády pozveš kódem místnosti nebo odkazem. Když vás je málo, můžeš přidat bota.
+
+## Jak se hraje
+
+1. **Stavba hradů** – každý si vybere kraj pro svůj hrad (1000 bodů, 3 věže).
+2. **Rozšiřování** – všichni tipují číslo (tipovačka). Nejpřesnější si bere 2 kraje, druhý 1 kraj. Při stejné odchylce vyhrává ten, kdo odpověděl rychleji. Pokračuje se, dokud nejsou obsazené všechny kraje (každý kraj má 200 bodů).
+3. **Boj** – hráči se střídají v útocích na sousední kraje soupeřů. Útočník i obránce dostanou otázku se 4 možnostmi:
+   - útočník odpoví správně a obránce špatně → kraj získá útočník (hodnota kraje +200),
+   - útočník se splete → obránce kraj udrží (při správné odpovědi obránce má kraj +100),
+   - oba odpoví správně → rozhodne tipovačka (přesnější, při shodě rychlejší).
+   Útok na hrad mu ubere jednu věž. Kdo zboří všechny 3 věže, získá celé území poraženého.
+4. **Konec** – po zvoleném počtu kol vyhrává hráč s nejvíce body. Body se přepočítají na mince 🪙 (zatím se ukládají v prohlížeči).
+
+Ovládání na PC: u otázek klávesy A–D nebo 1–4, u tipovačky čísla, čárka, Backspace a Enter.
+
+## Spuštění u sebe
+
+Potřebuješ Node.js 18 nebo novější.
+
+```bash
+npm install
+npm start
+```
+
+Pak otevři http://localhost:3000. Kamarádi ve stejné Wi-Fi se připojí přes IP adresu tvého počítače, například http://192.168.1.20:3000.
+
+## Zveřejnění na internetu (zdarma, Render.com)
+
+1. Nahraj složku do repozitáře na GitHubu.
+2. Na https://render.com vytvoř **New → Blueprint** (použije přiložený `render.yaml`), nebo **New → Web Service** s Build Command `npm install` a Start Command `npm start`.
+3. Po nasazení dostaneš adresu typu `https://dobyvatel.onrender.com` a tu pošleš kamarádům.
+
+Bezplatná služba na Renderu po 15 minutách nečinnosti usne a první načtení pak trvá asi minutu. Hru to jinak neovlivní. Stejně dobře poslouží i Railway, Fly.io nebo vlastní VPS (je potřeba podpora WebSocketů).
+
+## Úprava otázek
+
+Všechny otázky jsou v `questions.json` (přehledně vypsané v `OTAZKY.md`):
+
+- **výběrová otázka:** `{ "c": "sport", "q": "Text otázky?", "a": ["SPRÁVNĚ", "špatně", "špatně", "špatně"] }` – správná odpověď je vždy první a hra možnosti zamíchá,
+- **tipovačka:** `{ "c": "cesko", "q": "Jak vysoká je Sněžka?", "n": 1603, "u": "m n. m." }`.
+
+Nový okruh přidáš do pole `categories`.
+
+## Struktura projektu
+
+| Soubor | Co dělá |
+|---|---|
+| `server.js` | Webový server a Socket.io (místnosti, připojení, obnovení po výpadku) |
+| `game.js` | Pravidla hry, časomíra, bodování, boti |
+| `questions.json` | Okruhy a otázky |
+| `map.json` | Mapa 14 krajů (SVG) a jejich sousedství |
+| `public/` | Klient – HTML, CSS, JS |
+| `tools/simulate.js` | Test: odehraje celou zrychlenou hru (`npm test`) |
+| `tools/build-map.js` | Převod GeoJSON krajů na `map.json` |
+
+## Nápady na další krok (kustomizace)
+
+- účty hráčů a ukládání mincí na server (např. SQLite nebo Postgres),
+- obchod: profilovky, rámečky, barvy hradů, titulky za mince,
+- žebříček a statistiky (úspěšnost podle okruhů),
+- další mapy (okresy, Evropa) a vlastní sady otázek.
